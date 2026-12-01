@@ -2,6 +2,7 @@ plugins {
     kotlin("jvm") version "2.1.20"
     java
     application
+    id("io.kotest").version("6.2.7")
 }
 
 group = "zip.sadan"
@@ -13,11 +14,12 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
+    testImplementation("io.kotest:kotest-runner-junit5:6.2.7")
     implementation(kotlin("reflect"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1")
 }
 
-tasks.test {
+tasks.withType<Test> {
     useJUnitPlatform()
 }
 kotlin {
