@@ -2,7 +2,7 @@ package zip.sadan.util.collections.graph
 
 import java.util.Objects
 
-class DirectedEdge<N>(from: N, to: N) : Edge<N>(from, to) {
+class DirectedEdge<N>(from: Node<N>, to: Node<N>) : Edge<N>(from, to) {
     override fun isDirected(): Boolean = true
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

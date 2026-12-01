@@ -2,7 +2,7 @@ package zip.sadan.util.collections.graph
 
 import java.util.Objects
 
-class UndirectedEdge<N>(a: N, b: N) : Edge<N>(a, b) {
+class UndirectedEdge<N>(a: Node<N>, b: Node<N>) : Edge<N>(a, b) {
     override fun isDirected(): Boolean = false
 
     override fun equals(other: Any?): Boolean {

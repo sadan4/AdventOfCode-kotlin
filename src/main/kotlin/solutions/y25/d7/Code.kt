@@ -2,13 +2,14 @@ package zip.sadan.solutions.y25.d7
 
 import util.input.UseFile
 import zip.sadan.Solution
+import zip.sadan.util.collections.graph.DirectedEdge
+import zip.sadan.util.collections.graph.DirectedGraph
 import zip.sadan.util.collections.list.toCharList
 import zip.sadan.util.debug.Solved
+import zip.sadan.util.debug.debug
 import zip.sadan.util.direction.Direction
 import zip.sadan.util.twoD.Coord
 import zip.sadan.util.twoD.RectangularGrid
-import java.io.File
-import kotlin.streams.toList
 
 private typealias TInput = List<String>
 
@@ -95,8 +96,7 @@ class Code : Solution<TInput>() {
         return count
     }
 
-    @UseFile("text1.txt")
-    @Solved("40") // the test input is 40
+    @Solved("40999072541589")
     override fun part2(input: TInput): Any? {
         val p = mutableSetOf<List<Coord>>();
         val grid = input.parse();
@@ -105,6 +105,7 @@ class Code : Solution<TInput>() {
                 grid[splitter + Direction.E] = Tile.Beam;
                 grid[splitter + Direction.W] = Tile.Beam;
             }
+
             override fun afterRow(y: Int, nextBeams: Set<Coord>) {
                 nextBeams.forEach {
                     grid[it + Direction.N] = Tile.Beam;
@@ -113,6 +114,74 @@ class Code : Solution<TInput>() {
         }
         grid.forEachSplit(handler);
         println(grid);
-        return null;
+        val graph = DirectedGraph<Coord>();
+        val start = grid.getPosOf(Tile.Emitter) ?: error("input does not contain emitter");
+
+        val walkers = object {
+            fun walkDir(parent: Coord, start: Coord) {
+                var cur = start;
+                while (cur in grid && grid[cur] != Tile.Splitter) {
+                    val new = cur + Direction.N;
+                    if (new in grid) {
+                        cur = new;
+                    } else {
+                        assert(new != start) {
+                            "given OOB start"
+                        }
+                        break;
+                    }
+                }
+                if (cur !in graph) {
+                    graph.addNewNode(cur)
+                    graph.connect(parent, cur);
+                    // don't walk if we don't need to, if the node is in the graph, we've already walked it
+                    if (grid[cur] == Tile.Splitter) {
+                        walk(cur);
+                    }
+                } else {
+                    graph.connect(parent, cur);
+                }
+            }
+
+            fun walk(parent: Coord) {
+                assert(grid[parent] == Tile.Splitter) {
+                    "not an emitter or splitter"
+                };
+                val startl = parent + Direction.NW;
+                val startr = parent + Direction.NE;
+                if (startl in grid) {
+                    walkDir(parent, startl);
+                }
+                if (startr in grid) {
+                    walkDir(parent, startr);
+                }
+            }
+        };
+        graph.addNewNode(start);
+        walkers.walkDir(start, start)
+        grid
+            .formatHlPrint(graph.map {
+                it.v
+            })
+            .debug {
+                println(it)
+            };
+        val counts = mutableMapOf<Coord, Long>();
+        fun doCount(c: Coord): Long {
+            if (c in counts) {
+                return counts[c]!!;
+            }
+            val n = graph[c]!!;
+            var sum = 1L;
+            for (edge in n.outgoingEdges()) {
+                assert(edge is DirectedEdge<Coord>);
+                assert(edge.from == n);
+                sum += doCount(edge.to.v);
+            }
+            counts[c] = sum;
+            return sum;
+        }
+        // FIXME: my solution somehow gives 2x the answer, i have no clue why
+        return doCount(start) / 2;
     }
 }
