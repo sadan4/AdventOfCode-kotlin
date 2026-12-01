@@ -5,8 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/solutions/y25/d5/test1.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/solutions/y25/d5/test2.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/util/collections/map/RangeMap.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -64,6 +63,65 @@
   }
 }</component>
   <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="C:\Users\meyer\.gradle\wrapper\dists\gradle-9.1.0-bin\9agqghryom9wkf8r80qlhnts3\gradle-9.1.0" javaHome="C:\Users\meyer\.jdks\jbr-21.0.5" gradleVersion="9.1.0" />
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.000000000211336" />
+      <entry key="MS500" value="1.013681281899608" />
+      <entry key="S2" value="1.5416227938842222" />
+      <entry key="S5" value="2.2054957205427024" />
+      <entry key="S10" value="2.69634635299477" />
+      <entry key="S30" value="3.620813559333522" />
+      <entry key="S60" value="5.097551142783779" />
+      <entry key="M2" value="7.936556940958052" />
+      <entry key="M5" value="21.085445725250953" />
+      <entry key="M10" value="46.92725606261177" />
+      <entry key="M15" value="66.17530582769204" />
+      <entry key="M30" value="96.89908519225385" />
+      <entry key="H1" value="118.84238448106899" />
+      <entry key="H2" value="132.0361114963393" />
+      <entry key="H4" value="139.28149993006676" />
+      <entry key="D1" value="145.67933986316828" />
+      <entry key="W1" value="146.81047689574237" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.045869995887353E-105" />
+      <entry key="S2" value="7.975409309458722E-27" />
+      <entry key="S5" value="3.6366473778069593E-11" />
+      <entry key="S10" value="6.030462152942313E-6" />
+      <entry key="S30" value="0.018201945584195772" />
+      <entry key="S60" value="0.13511700234429957" />
+      <entry key="M2" value="0.3843578782080011" />
+      <entry key="M5" value="1.0540202590143204" />
+      <entry key="M10" value="2.1265283582841374" />
+      <entry key="M15" value="2.8943051129707627" />
+      <entry key="M30" value="4.093077749359662" />
+      <entry key="H1" value="4.934513682767649" />
+      <entry key="H2" value="5.435597320534359" />
+      <entry key="H4" value="5.7093729545543415" />
+      <entry key="D1" value="5.950345773169094" />
+      <entry key="W1" value="5.992876128406142" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.5875182638222992E-6" />
+      <entry key="MS500" value="0.08080592704329453" />
+      <entry key="S2" value="0.9338778206654287" />
+      <entry key="S5" value="1.8490729469854312" />
+      <entry key="S10" value="2.4812216736376556" />
+      <entry key="S30" value="3.5467558314444267" />
+      <entry key="S60" value="5.1703384186057555" />
+      <entry key="M2" value="8.274947963016364" />
+      <entry key="M5" value="22.097873882317707" />
+      <entry key="M10" value="49.00876279400332" />
+      <entry key="M15" value="69.02702011440773" />
+      <entry key="M30" value="100.96056660274637" />
+      <entry key="H1" value="123.75735426958609" />
+      <entry key="H2" value="137.46080061359774" />
+      <entry key="H4" value="144.98510539394726" />
+      <entry key="D1" value="151.6286781399709" />
+      <entry key="W1" value="152.80320792632187" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -92,6 +150,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/meyer/dev/kt/aoc",
@@ -160,8 +219,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>
