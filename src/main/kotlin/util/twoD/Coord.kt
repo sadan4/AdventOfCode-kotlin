@@ -170,7 +170,6 @@ class Coord(val x: Int, val y: Int) {
         return object : CIterator() {
             private var i = 0
             override fun hasNext(): Boolean = i < t
-            // FIXME: this is probably bugged
             override fun next(): Coord = Coord(i * dx, i++ * dy)
         }
     }
