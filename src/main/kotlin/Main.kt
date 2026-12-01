@@ -17,6 +17,21 @@ fun main() {
         .forName("zip.sadan.solutions.y$YEAR.d$DAY.Code")
         .getDeclaredConstructor()
         .newInstance() as Solution<*>
+    val warmupJit = System.getenv("WARMUP_JIT") ?: "";
+    if (warmupJit == "1") {
+        repeat(10) {
+            try {
+                today.runPart1();
+            } catch (_: Exception) {
+                // this bb intentionally left blank
+            }
+            try {
+                today.runPart2()
+            } catch (_: Exception) {
+                // this bb intentionally left blank
+            }
+        }
+    }
     val p1Ret: Pair<Long, Any?> = today.runPart1()
     val p2Ret: Pair<Long, Any?> = today.runPart2()
     println("Part 1 time: ${p1Ret.first.div(1e6)}ms")
