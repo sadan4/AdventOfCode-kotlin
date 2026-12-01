@@ -98,22 +98,7 @@ class Code : Solution<TInput>() {
 
     @Solved("40999072541589")
     override fun part2(input: TInput): Any? {
-        val p = mutableSetOf<List<Coord>>();
         val grid = input.parse();
-        val handler = object : SplitHandler() {
-            override fun handleSplit(splitter: Coord) {
-                grid[splitter + Direction.E] = Tile.Beam;
-                grid[splitter + Direction.W] = Tile.Beam;
-            }
-
-            override fun afterRow(y: Int, nextBeams: Set<Coord>) {
-                nextBeams.forEach {
-                    grid[it + Direction.N] = Tile.Beam;
-                }
-            }
-        }
-        grid.forEachSplit(handler);
-        println(grid);
         val graph = DirectedGraph<Coord>();
         val start = grid.getPosOf(Tile.Emitter) ?: error("input does not contain emitter");
 
@@ -159,13 +144,6 @@ class Code : Solution<TInput>() {
         };
         graph.addNewNode(start);
         walkers.walkDir(start, start)
-        grid
-            .formatHlPrint(graph.map {
-                it.v
-            })
-            .debug {
-                println(it)
-            };
         val counts = mutableMapOf<Coord, Long>();
         fun doCount(c: Coord): Long {
             if (c in counts) {
