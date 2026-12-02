@@ -104,7 +104,7 @@ class Code : Solution<TInput>() {
             .sortedBy(BoxPair::distance)
             .takeWhile {
                 // i have no idea how else to do this
-                graph.networks().size > 1
+                !graph.isOneNetwork()
             }
             .fold(null as BoxPair?) { _, it ->
                 graph.connect(it.a, it.b);

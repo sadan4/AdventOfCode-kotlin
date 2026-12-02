@@ -35,6 +35,20 @@ abstract class Graph<N> : Collection<Node<N>> {
 
     fun edgeIterator(): Iterator<Edge<N>> = edges.iterator();
 
+    fun isOneNetwork(): Boolean {
+        val visited = mutableSetOf<Node<N>>();
+        fun visit(node: Node<N>) {
+            if (!visited.add(node)) {
+                return;
+            }
+            for (r in node.relatedNodes()) {
+                visit(r);
+            }
+        }
+        visit(nodes.first());
+        return visited.size == nodes.size;
+    }
+
     fun networks(): List<Network<N>> {
         val visited = mutableSetOf<Node<N>>();
         val networks = ArrayList<Network<N>>();
