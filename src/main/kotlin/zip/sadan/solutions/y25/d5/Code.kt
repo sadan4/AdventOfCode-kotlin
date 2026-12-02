@@ -8,7 +8,7 @@ import zip.sadan.util.debug.Solved
 
 private typealias TInput = String
 
-data class Thing(val freshRanges: List<Range<Long>>, val ids: List<Long>)
+private data class Thing(val freshRanges: List<Range<Long>>, val ids: List<Long>)
 
 class Code : Solution<TInput>() {
     override val year: Number = 25

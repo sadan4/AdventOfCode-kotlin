@@ -9,7 +9,7 @@ import zip.sadan.util.twoD.Point3
 
 private typealias TInput = List<String>
 
-data class BoxPair(val a: Point3, val b: Point3, val distance: Double);
+private data class BoxPair(val a: Point3, val b: Point3, val distance: Double);
 
 class Code : Solution<TInput>() {
     override val year: Number = 25
