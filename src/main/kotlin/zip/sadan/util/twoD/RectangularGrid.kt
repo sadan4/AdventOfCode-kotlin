@@ -288,6 +288,17 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
         return arr
     }
 
+    fun edgeCoords(): Sequence<Coord> = sequence {
+        for (x in 0 until width) {
+            yield(Coord(x, 0))
+            yield(Coord(x, height - 1))
+        }
+        for (y in 0 until height) {
+            yield(Coord(0, y))
+            yield(Coord(width - 1, y))
+        }
+    }
+
     companion object {
         fun <T, R : RectangularGrid<T>> R.forEachWithCoord(fn: R.(Coord, T) -> Unit) {
             allCoords().forEach {

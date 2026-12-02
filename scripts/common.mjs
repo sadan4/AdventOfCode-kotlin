@@ -4,7 +4,7 @@ import config from "../.env.json" with {type: "json"};
 import {writeFile} from "node:fs/promises";
 
 export const TEMPLATE_FILE = "./scripts/template"
-const BASE_PATH = "./src/main/kotlin/solutions"
+const BASE_PATH = "./src/main/kotlin/zip/sadan/solutions"
 
 /**
  * @param {string} year

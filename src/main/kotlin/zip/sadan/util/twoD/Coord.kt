@@ -4,7 +4,6 @@ import zip.sadan.util.direction.Diagonal
 import zip.sadan.util.direction.IHasShift
 import zip.sadan.util.direction.Linear
 import zip.sadan.util.direction.Quadrant
-import kotlin.collections.ArrayList
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.sign
@@ -18,6 +17,24 @@ public operator fun Int.plus(other: Coord): Coord = other + this
 
 public operator fun Int.minus(other: Coord): Coord {
     return Coord(this - other.x, this - other.y);
+}
+
+/**
+ * normalize a and b so that pair.first is the top left and pair.second is the bottom right
+ */
+tailrec fun normalizeForRect(tr: Coord, bl: Coord): Pair<Coord, Coord> {
+    // normalize so `this` is top right and `bl` is bottom left
+    if (tr.x > bl.x) {
+        val ntr = Coord(bl.x, tr.y);
+        val nbl = Coord(tr.x, bl.y);
+        return normalizeForRect(ntr, nbl)
+    }
+    if (tr.y > bl.y) {
+        val ntr = Coord(tr.x, bl.y);
+        val nbl = Coord(bl.x, tr.y);
+        return normalizeForRect(ntr, nbl);
+    }
+    return Pair(tr, bl);
 }
 
 class Coord(val x: Int, val y: Int) {
@@ -179,17 +196,6 @@ class Coord(val x: Int, val y: Int) {
      * returns an iterable of all the coords bewteen this one, assuming they made a 2d window
      */
     infix fun to(bl: Coord): CIterator {
-        // normalize so `this` is top right and `bl` is bottom left
-        if (x > bl.x) {
-            val ntr = Coord(bl.x, y);
-            val nbl = Coord(x, bl.y);
-            return ntr to nbl;
-        }
-        if (y > bl.y) {
-            val ntr = Coord(x, bl.y);
-            val nbl = Coord(bl.x, y);
-            return ntr to nbl;
-        }
         val (ox, oy) = bl
         val count = with(this) {
             val size = this - bl;

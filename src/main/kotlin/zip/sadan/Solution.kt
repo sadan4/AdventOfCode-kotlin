@@ -22,7 +22,7 @@ abstract class Solution<T> {
         val fileName = (fn.findAnnotation<zip.sadan.util.input.UseFile>() ?: _root_ide_package_.zip.sadan.util.input.UseFile(
             "input.txt"
         )).fileName
-        val f = File("src/main/kotlin/solutions/y$year/d$day/$fileName")
+        val f = File("src/main/kotlin/zip/sadan/solutions/y$year/d$day/$fileName")
         val ret: Any = when (fn.parameters[1].type.jvmErasure) {
             File::class -> f
             String::class -> f.readText()

@@ -1,4 +1,4 @@
-package solutions.y26.d1
+package zip.sadan.solutions.y26.d1
 
 import zip.sadan.Solution
 import zip.sadan.util.debug.Solved
