@@ -1,16 +1,15 @@
 package zip.sadan.solutions.y25.d9
 
-import zip.sadan.util.input.UseFile
 import zip.sadan.Solution
 import zip.sadan.util.collections.list.Fill
-import zip.sadan.util.collections.list.addHead
 import zip.sadan.util.collections.list.uniquePairs
+import zip.sadan.util.collections.pair.map
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.direction.Direction
+import zip.sadan.util.twoD.CIterator
 import zip.sadan.util.twoD.Coord
 import zip.sadan.util.twoD.RectangularGrid
 import zip.sadan.util.twoD.normalizeForRect
-import kotlin.math.absoluteValue
 
 private typealias TInput = List<String>
 
@@ -30,11 +29,17 @@ class Code : Solution<TInput>() {
         .parse()
         .uniquePairs()
         .maxOf {
-            val (tr, bl) = normalizeForRect(it.first, it.second);
-            (tr to (bl + Direction.NE)).count()
+            it
+                .mkRect()
+                .count()
         }
 
-    //    @UseFile("./test1.txt")
+    private fun Pair<Coord, Coord>.mkRect(): CIterator {
+        val (tr, bl) = normalizeForRect(first, second);
+        return tr to (bl + Direction.NE)
+    }
+
+    @Solved("1461987144")
     override fun part2(input: TInput): Any? {
         val coords = input.parse();
         val xs = coords
@@ -44,25 +49,29 @@ class Code : Solution<TInput>() {
             .map(Coord::y)
             .sorted();
         // we can compress the grid to fit it into memory, as long as everything is still in the same place in relation to the real coords
-        val compressed = coords.map {
+        val compressedCoords = coords.map {
             Coord(xs.binarySearch(it.x), ys.binarySearch(it.y))
         }
         val g = RectangularGrid(Fill(xs.size) {
             Fill(ys.size, 'X')
         });
         fun markLines(char: Char) {
-            val guh = compressed
+            val coords = compressedCoords
                 .windowed(2)
                 .toMutableList();
-            guh.add(listOf(compressed.first(), compressed.last()))
-            for ((p1, p2) in guh) {
+            coords.add(listOf(compressedCoords.first(), compressedCoords.last()))
+            for ((p1, p2) in coords) {
                 for (c in p1 lineTo p2) {
                     g[c] = char
                 }
             }
         }
+        // we flood the grid with `X` as an initial value, set up `$` as a barrier
         markLines('$')
+        // because all the coords must form a closed circle, we can go around the edge to mark all the exterior points
+        // worst case senario, it fills the entire grid and we mark nothing
         for (c in g.edgeCoords()) {
+            // we don't need to re-flood
             if (g[c] == '.' || g[c] == '$') {
                 continue
             }
@@ -70,9 +79,35 @@ class Code : Solution<TInput>() {
                 g[c] = '.'
             }
         }
+        // make the lines `X` now so they are the same as the interior
         markLines('X')
 
-        System.err.println(g.formatHlPrint(compressed))
-        return null
+        var max = Long.MIN_VALUE
+        var maxPair = Pair(Coord.ZERO, Coord.ZERO);
+        compressedCoords
+            .uniquePairs()
+            .toList()
+            .forEach { p ->
+                val rect = p.mkRect();
+                // we have over 100 000 pairs to go through, we can't afford to do them all
+                if (rect.count() < max) {
+                    return@forEach
+                }
+                // because we have compressed the coords, we can afford to do a manual check
+                if (rect.any {
+                        g[it] == '.'
+                    }) {
+                    return@forEach
+                }
+                max = rect.count()
+                maxPair = p
+            }
+        return maxPair
+            .map {
+                // re-map back to the original coords
+                Coord(xs[it.x], ys[it.y])
+            }
+            .mkRect()
+            .count()
     }
 }
