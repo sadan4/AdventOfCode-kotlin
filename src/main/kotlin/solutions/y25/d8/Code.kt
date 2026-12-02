@@ -1,40 +1,13 @@
 package zip.sadan.solutions.y25.d8
 
-import util.input.UseFile
 import zip.sadan.Solution
 import zip.sadan.util.collections.graph.UndirectedGraph
 import zip.sadan.util.collections.iterator.product
-import zip.sadan.util.collections.list.pairPermutations
-import zip.sadan.util.collections.list.pop
 import zip.sadan.util.collections.list.uniquePairs
 import zip.sadan.util.debug.Solved
-import java.io.File
-import kotlin.math.pow
-import kotlin.math.roundToInt
-import kotlin.math.sqrt
+import zip.sadan.util.twoD.Point3
 
 private typealias TInput = List<String>
-
-data class Point3(val x: Long, val y: Long, val z: Long) : Comparable<Point3> {
-    override fun compareTo(other: Point3): Int {
-        var a = x.compareTo(other.x);
-        if (a != 0) return a;
-        a = y.compareTo(other.y);
-        if (a != 0) return a;
-        return z.compareTo(other.z);
-    }
-
-    fun distanceTo(other: Point3): Double =
-        sqrt(
-            (x - other.x)
-                .toDouble()
-                .pow(2) + (y - other.y)
-                .toDouble()
-                .pow(2) + (z - other.z)
-                .toDouble()
-                .pow(2)
-        )
-}
 
 data class BoxPair(val a: Point3, val b: Point3, val distance: Double);
 

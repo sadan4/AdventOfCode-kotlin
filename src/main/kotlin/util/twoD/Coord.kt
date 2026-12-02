@@ -6,6 +6,7 @@ import zip.sadan.util.direction.Linear
 import zip.sadan.util.direction.Quadrant
 import kotlin.collections.ArrayList
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.sign
 
 private fun closestButNotZero(ox: Int, oy: Int): Int =
@@ -199,6 +200,7 @@ class Coord(val x: Int, val y: Int) {
         }
     }
 
+    fun distanceTo(other: Coord): Double = hypot((x - other.x).toDouble(), (y - other.y).toDouble())
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
