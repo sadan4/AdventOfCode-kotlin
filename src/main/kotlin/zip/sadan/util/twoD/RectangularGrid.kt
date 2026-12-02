@@ -43,11 +43,35 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
 
     fun coords(): CIterator = (Coord.ZERO to Coord(width - 1, height - 1))
 
-    fun contigiousLinear(start: Coord) = contigiousLinear(start) {
+    /**
+     * collects coords starting at [start] along linear neighbors, where the value is the same as `this[start]`
+     *
+     * ```text
+     * grid     flood(Coord(0, 0))
+     * a a b    # # .
+     * a b a    # . .
+     * a b b    # . .
+     * ```
+     *
+     * @return all reachable coords, including [start]
+     */
+    fun flood(start: Coord) = flood(start) {
         it == this[start]
     }
 
-    fun contigiousLinear(start: Coord, eq: (T) -> Boolean): HashSet<Coord> {
+    /**
+     * collects coords starting at [start] along linear neighbors, predicated on [eq]
+     *
+     * ```text
+     * grid     flood(Coord(0, 0)) { it == 'a' }
+     * a a b    # # .
+     * a b a    # . .
+     * a b b    # . .
+     * ```
+     *
+     * @return all reachable coords, including [start]
+     */
+    fun flood(start: Coord, eq: (T) -> Boolean): HashSet<Coord> {
         val startingVal = this[start]
         val valid = hashSetOf(start)
         val toVisit = Stack<Coord>()

@@ -12,6 +12,12 @@ import zip.sadan.util.twoD.RectangularGrid
 
 private typealias TInput = List<String>
 
+private enum class Tile {
+    Inner,
+    Outer,
+    Line;
+}
+
 class Code : Solution<TInput>() {
     override val year: Number = 25
     override val day: Number = 9
@@ -47,66 +53,56 @@ class Code : Solution<TInput>() {
         val ys = coords
             .map(Coord::y)
             .sorted();
+        fun Coord.compress() = Coord(xs.binarySearch(x), ys.binarySearch(y))
+        fun Coord.decompress() = Coord(xs[x], ys[y])
         // we can compress the grid to fit it into memory, as long as everything is still in the same place in relation to the real coords
-        val compressedCoords = coords.map {
-            Coord(xs.binarySearch(it.x), ys.binarySearch(it.y))
-        }
+        val compressedCoords = coords.map(Coord::compress)
         val g = RectangularGrid(Fill(xs.size) {
-            Fill(ys.size, 'X')
+            Fill(ys.size, Tile.Inner)
         });
-        fun markLines(char: Char) {
+        // we flood the grid with `X` as an initial value, set up `$` as a barrier
+        run {
             val coords = compressedCoords
                 .windowed(2)
                 .toMutableList();
             coords.add(listOf(compressedCoords.first(), compressedCoords.last()))
             for ((p1, p2) in coords) {
                 for (c in p1 lineTo p2) {
-                    g[c] = char
+                    g[c] = Tile.Line
                 }
             }
         }
-        // we flood the grid with `X` as an initial value, set up `$` as a barrier
-        markLines('$')
         // because all the coords must form a closed circle, we can go around the edge to mark all the exterior points
         // worst case senario, it fills the entire grid and we mark nothing
         for (c in g.edgeCoords()) {
             // we don't need to re-flood
-            if (g[c] == '.' || g[c] == '$') {
+            if (g[c] != Tile.Inner) {
                 continue
             }
-            for (c in g.contigiousLinear(c)) {
-                g[c] = '.'
+            for (c in g.flood(c)) {
+                g[c] = Tile.Outer
             }
         }
-        // make the lines `X` now so they are the same as the interior
-        markLines('X')
 
-        var max = Long.MIN_VALUE
-        var maxPair = Pair(Coord.ZERO, Coord.ZERO);
-        compressedCoords
+        return compressedCoords
             .uniquePairs()
-            .toList()
-            .forEach { p ->
-                val rect = p.mkRect();
-                // we have over 100 000 pairs to go through, we can't afford to do them all
-                if (rect.count() < max) {
-                    return@forEach
-                }
-                // because we have compressed the coords, we can afford to do a manual check
-                if (rect.any {
-                        g[it] == '.'
-                    }) {
-                    return@forEach
-                }
-                max = rect.count()
-                maxPair = p
-            }
-        return maxPair
             .map {
-                // re-map back to the original coords
-                Coord(xs[it.x], ys[it.y])
+                it to it
+                    .map(Coord::decompress)
+                    .mkRect()
+                    .count()
             }
-            .mkRect()
-            .count()
+            .sortedByDescending {
+                it.second
+            }
+            .first {
+                // because we have compressed the coords, we can afford to do a manual check
+                it.first
+                    .mkRect()
+                    .none {
+                        g[it] == Tile.Outer
+                    }
+            }
+            .second
     }
 }

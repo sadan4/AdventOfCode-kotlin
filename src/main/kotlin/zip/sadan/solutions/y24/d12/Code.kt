@@ -169,7 +169,7 @@ class Code : Solution<TInput>() {
         val tmpSeen = HashSet<Coord>()
         for (coord in grid.coords()) {
             if (coord in tmpSeen) continue
-            val newCoords = grid.contigiousLinear(coord)
+            val newCoords = grid.flood(coord)
             plots.add(newCoords)
             tmpSeen.addAll(newCoords)
         }
@@ -187,7 +187,7 @@ class Code : Solution<TInput>() {
         val tmpSeen = HashSet<Coord>()
         for (coord in grid.coords()) {
             if (coord in tmpSeen) continue
-            val newCoords = grid.contigiousLinear(coord)
+            val newCoords = grid.flood(coord)
             plots.add(newCoords)
             tmpSeen.addAll(newCoords)
         }
