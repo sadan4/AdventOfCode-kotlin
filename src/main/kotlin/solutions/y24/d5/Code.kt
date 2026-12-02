@@ -37,6 +37,7 @@ class Code : Solution<String>() {
                     .add(isBefore)
             };
         val updates = updatesStr
+            .trim()
             .split("\n")
             .map {
                 it
@@ -89,7 +90,7 @@ class Code : Solution<String>() {
             }
             finalList.add(cur);
         }
-        if(finalList.size != this.size) {
+        if (finalList.size != this.size) {
             error("fixed list does not have the same size as the input list")
         }
         return finalList;
