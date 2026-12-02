@@ -42,13 +42,15 @@ abstract class Graph<N> : Collection<Node<N>> {
             if (!visited.add(node)) {
                 return;
             }
-            visited.add(node);
             n.add(node);
             for (r in node.relatedNodes()) {
                 visit(r, n);
             }
         }
         for (node in nodeMap.values) {
+            if (node in visited) {
+                continue
+            }
             val buf = HashSet<Node<N>>();
             visit(node, buf);
             if (buf.isNotEmpty()) {
