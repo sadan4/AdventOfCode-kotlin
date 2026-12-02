@@ -7,7 +7,7 @@ import java.util.EnumMap
 
 private typealias TInput = String
 
-enum class Color {
+private enum class Color {
     Red,
     Orange,
     Yellow,
