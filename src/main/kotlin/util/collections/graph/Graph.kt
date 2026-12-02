@@ -31,6 +31,33 @@ abstract class Graph<N> : Collection<Node<N>> {
 
     protected abstract fun mkEdge(from: Node<N>, to: Node<N>): Edge<N>;
 
+    public abstract fun toDotRepr(): String;
+
+    fun edgeIterator(): Iterator<Edge<N>> = edges.iterator();
+
+    fun networks(): List<Network<N>> {
+        val visited = mutableSetOf<Node<N>>();
+        val networks = ArrayList<Network<N>>();
+        fun visit(node: Node<N>, n: MutableSet<Node<N>>) {
+            if (!visited.add(node)) {
+                return;
+            }
+            visited.add(node);
+            n.add(node);
+            for (r in node.relatedNodes()) {
+                visit(r, n);
+            }
+        }
+        for (node in nodeMap.values) {
+            val buf = HashSet<Node<N>>();
+            visit(node, buf);
+            if (buf.isNotEmpty()) {
+                networks.add(Network(buf));
+            }
+        }
+        return networks;
+    }
+
     operator fun get(node: N): Node<N>? = nodeMap[node];
 
     @JvmName("containsValue")

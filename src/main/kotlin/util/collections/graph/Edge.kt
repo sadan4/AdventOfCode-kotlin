@@ -11,6 +11,8 @@ abstract class Edge<N>(val from: Node<N>, val to: Node<N>) {
         "Edge($from<->$to)"
     }
 
+    fun isLoop(): Boolean = from == to;
+
     abstract fun isDirected(): Boolean;
 
     abstract override fun equals(other: Any?): Boolean
