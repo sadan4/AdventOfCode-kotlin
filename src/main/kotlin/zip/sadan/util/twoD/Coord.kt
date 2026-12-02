@@ -8,34 +8,7 @@ import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.sign
 
-private fun closestButNotZero(ox: Int, oy: Int): Int =
-    if (ox == 0 || oy == 0) abs(ox + oy) else Math.min(abs(ox), abs(oy))
 
-public operator fun Int.times(other: Coord): Coord = other * this;
-
-public operator fun Int.plus(other: Coord): Coord = other + this
-
-public operator fun Int.minus(other: Coord): Coord {
-    return Coord(this - other.x, this - other.y);
-}
-
-/**
- * normalize a and b so that pair.first is the top left and pair.second is the bottom right
- */
-tailrec fun normalizeForRect(tr: Coord, bl: Coord): Pair<Coord, Coord> {
-    // normalize so `this` is top right and `bl` is bottom left
-    if (tr.x > bl.x) {
-        val ntr = Coord(bl.x, tr.y);
-        val nbl = Coord(tr.x, bl.y);
-        return normalizeForRect(ntr, nbl)
-    }
-    if (tr.y > bl.y) {
-        val ntr = Coord(tr.x, bl.y);
-        val nbl = Coord(bl.x, tr.y);
-        return normalizeForRect(ntr, nbl);
-    }
-    return Pair(tr, bl);
-}
 
 class Coord(val x: Int, val y: Int) {
 
@@ -44,6 +17,33 @@ class Coord(val x: Int, val y: Int) {
 
     companion object {
         val ZERO = Coord(0, 0)
+        /**
+         * normalize a and b so that pair.first is the top left and pair.second is the bottom right
+         */
+        tailrec fun normalizeForRect(tr: Coord, bl: Coord): Pair<Coord, Coord> {
+            // normalize so `this` is top right and `bl` is bottom left
+            if (tr.x > bl.x) {
+                val ntr = Coord(bl.x, tr.y);
+                val nbl = Coord(tr.x, bl.y);
+                return normalizeForRect(ntr, nbl)
+            }
+            if (tr.y > bl.y) {
+                val ntr = Coord(tr.x, bl.y);
+                val nbl = Coord(bl.x, tr.y);
+                return normalizeForRect(ntr, nbl);
+            }
+            return Pair(tr, bl);
+        }
+        private fun closestButNotZero(ox: Int, oy: Int): Int =
+            if (ox == 0 || oy == 0) abs(ox + oy) else Math.min(abs(ox), abs(oy))
+
+        public operator fun Int.times(other: Coord): Coord = other * this;
+
+        public operator fun Int.plus(other: Coord): Coord = other + this
+
+        public operator fun Int.minus(other: Coord): Coord {
+            return Coord(this - other.x, this - other.y);
+        }
     }
 
     operator fun component1(): Int = x

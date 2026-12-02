@@ -9,7 +9,6 @@ import zip.sadan.util.direction.Direction
 import zip.sadan.util.twoD.CIterator
 import zip.sadan.util.twoD.Coord
 import zip.sadan.util.twoD.RectangularGrid
-import zip.sadan.util.twoD.normalizeForRect
 
 private typealias TInput = List<String>
 
@@ -35,7 +34,7 @@ class Code : Solution<TInput>() {
         }
 
     private fun Pair<Coord, Coord>.mkRect(): CIterator {
-        val (tr, bl) = normalizeForRect(first, second);
+        val (tr, bl) = Coord.normalizeForRect(first, second);
         return tr to (bl + Direction.NE)
     }
 

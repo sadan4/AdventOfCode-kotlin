@@ -6,8 +6,8 @@ import zip.sadan.util.collections.list.toCharList
 import zip.sadan.util.collections.list.without
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.twoD.Coord
+import zip.sadan.util.twoD.Coord.Companion.times
 import zip.sadan.util.twoD.RectangularGrid
-import zip.sadan.util.twoD.times
 
 typealias TInput = List<String>
 
