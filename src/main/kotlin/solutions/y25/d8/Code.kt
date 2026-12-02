@@ -87,7 +87,29 @@ class Code : Solution<TInput>() {
             .product()
     }
 
+    @Solved("7017750530")
     override fun part2(input: TInput): Any? {
-        return ""
+        val points = input.parse();
+        val graph = UndirectedGraph(points.iterator());
+        val l = points
+            .uniquePairs()
+            .map {
+                var (a, b) = it;
+                val d = a.distanceTo(b);
+                if (d < 0) {
+                    a = b.also { b = a };
+                }
+                BoxPair(a, b, d);
+            }
+            .sortedBy(BoxPair::distance)
+            .takeWhile {
+                // i have no idea how else to do this
+                graph.networks().size > 1
+            }
+            .fold(null as BoxPair?) { _, it ->
+                graph.connect(it.a, it.b);
+                it
+            }!!
+        return l.a.x * l.b.x
     }
 }
