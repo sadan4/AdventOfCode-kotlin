@@ -4,6 +4,7 @@ import zip.sadan.util.input.UseFile
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.input.makeLines
 import java.io.File
+import java.lang.reflect.InvocationTargetException
 import kotlin.reflect.KFunction
 import kotlin.reflect.full.findAnnotation
 import kotlin.reflect.full.functions
@@ -19,9 +20,10 @@ abstract class Solution<T> {
     abstract fun part2(input: T): Any?
 
     private fun <T> generateInput(fn: KFunction<*>): T {
-        val fileName = (fn.findAnnotation<zip.sadan.util.input.UseFile>() ?: _root_ide_package_.zip.sadan.util.input.UseFile(
-            "input.txt"
-        )).fileName
+        val fileName =
+            (fn.findAnnotation<zip.sadan.util.input.UseFile>() ?: _root_ide_package_.zip.sadan.util.input.UseFile(
+                "input.txt"
+            )).fileName
         val f = File("src/main/kotlin/zip/sadan/solutions/y$year/d$day/$fileName")
         val ret: Any = when (fn.parameters[1].type.jvmErasure) {
             File::class -> f
@@ -59,7 +61,14 @@ abstract class Solution<T> {
                     didPart1Fail = "ERR";
                 }
             } catch (e: Throwable) {
-                ret = "Error running part 1:\n${e.stackTraceToString()}"
+                var err = e;
+                if (e is InvocationTargetException) {
+                    val cause = e.cause;
+                    if (cause != null) {
+                        err = cause
+                    }
+                }
+                ret = "Error running part 1:\n${err.stackTraceToString()}"
                 code++;
             }
         }

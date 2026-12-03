@@ -2,9 +2,42 @@ package zip.sadan.util.collections.graph
 
 class Node<N>(val v: N) {
     val relatedEdges = mutableSetOf<Edge<N>>();
+
+    fun hasOutgoingEdges(): Boolean = relatedEdges.any {
+        !it.isDirected() || it.from == this
+    }
+    fun isSink(): Boolean = !hasOutgoingEdges()
+
     fun outgoingEdges(): List<Edge<N>> = relatedEdges.filter {
         !it.isDirected() || it.from == this
     }
+
+    fun children(): List<Node<N>> = outgoingEdges()
+        .filter {
+            it.isDirected()
+        }
+        .map {
+            it.to
+        }
+
+    fun hasIncomingEdges(): Boolean = relatedEdges.any {
+        !it.isDirected() || it.to == this
+    }
+
+    fun isSource(): Boolean = !hasIncomingEdges()
+
+    fun incomingEdges(): List<Edge<N>> = relatedEdges.filter {
+        !it.isDirected() || it.to == this
+    }
+
+    fun parents(): List<Node<N>> = incomingEdges()
+        .filter {
+            it.isDirected()
+        }
+        .map {
+            it.from
+        }
+
 
     fun relatedNodes(): Sequence<Node<N>> = relatedEdges
         .asSequence()
@@ -40,4 +73,5 @@ class Node<N>(val v: N) {
 
         return true
     }
+
 }

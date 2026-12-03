@@ -99,9 +99,8 @@ class Code : Solution<TInput>() {
     @Solved("40999072541589")
     override fun part2(input: TInput): Any? {
         val grid = input.parse();
-        val graph = DirectedGraph<Coord>();
+        val dag = DirectedGraph<Coord>();
         val start = grid.getPosOf(Tile.Emitter) ?: error("input does not contain emitter");
-
         val walkers = object {
             fun walkDir(parent: Coord, start: Coord) {
                 var cur = start;
@@ -116,15 +115,15 @@ class Code : Solution<TInput>() {
                         break;
                     }
                 }
-                if (cur !in graph) {
-                    graph.addNewNode(cur)
-                    graph.connect(parent, cur);
+                if (cur !in dag) {
+                    dag.addNewNode(cur)
+                    dag.connect(parent, cur);
                     // don't walk if we don't need to, if the node is in the graph, we've already walked it
                     if (grid[cur] == Tile.Splitter) {
                         walk(cur);
                     }
                 } else {
-                    graph.connect(parent, cur);
+                    dag.connect(parent, cur);
                 }
             }
 
@@ -142,24 +141,10 @@ class Code : Solution<TInput>() {
                 }
             }
         };
-        graph.addNewNode(start);
+        dag.addNewNode(start);
         walkers.walkDir(start, start)
-        val counts = mutableMapOf<Coord, Long>();
-        fun doCount(c: Coord): Long {
-            if (c in counts) {
-                return counts[c]!!;
-            }
-            val n = graph[c]!!;
-            var sum = 1L;
-            for (edge in n.outgoingEdges()) {
-                assert(edge is DirectedEdge<Coord>);
-                assert(edge.from == n);
-                sum += doCount(edge.to.v);
-            }
-            counts[c] = sum;
-            return sum;
+        return dag.numUniquePathsBetween(start) {
+            it.isSink()
         }
-        // FIXME: my solution somehow gives 2x the answer, i have no clue why
-        return doCount(start) / 2;
     }
 }
