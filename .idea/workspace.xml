@@ -5,21 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/graph.dot" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/graph.dot.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d10/Code.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d10/input.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/Code.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/input.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/test1.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d12/Code.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d12/input.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/CycleException.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/test2.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Solution.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Solution.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/Code.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d7/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d7/Code.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/DirectedGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/DirectedGraph.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Node.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Node.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -91,41 +80,41 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "CidrDebugProfileConversion": "true",
-    "Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor": "Debug",
-    "Gradle.Build aoc.executor": "Run",
-    "Gradle.day 1.executor": "Debug",
-    "Gradle.day 15.executor": "Debug",
-    "Gradle.day 2.executor": "Debug",
-    "Gradle.day 3.executor": "Debug",
-    "Gradle.day 6.executor": "Debug",
-    "Gradle.debug day.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor": "All Places",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/meyer/dev/kt/aoc",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "pnpm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "editor.preferences.completion.inline",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "/nix/store/s5rmswn4ari3dv3f66j9ysxpqaf15y15-intellij-idea-2026.2.3/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.Build aoc.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.day 1.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 15.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 2.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 3.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 6.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.debug day.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor&quot;: &quot;All Places&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/meyer/dev/kt/aoc&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;pnpm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/nix/store/s5rmswn4ari3dv3f66j9ysxpqaf15y15-intellij-idea-2026.2.3/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
       <recent name="zip.sadan.util.twoD" />

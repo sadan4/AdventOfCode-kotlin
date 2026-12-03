@@ -2,7 +2,10 @@ package zip.sadan.solutions.y25.d11
 
 import zip.sadan.Solution
 import zip.sadan.util.collections.graph.DirectedGraph
+import zip.sadan.util.collections.iterator.product
 import zip.sadan.util.debug.Solved
+import zip.sadan.util.debug.debug
+import zip.sadan.util.input.UseFile
 
 private typealias TInput = List<String>
 
@@ -40,7 +43,19 @@ class Code : Solution<TInput>() {
         .parseDag()
         .numUniquePathsBetween("you", "out")
 
+    @Solved("458618114529380")
     override fun part2(input: TInput): Any? {
-        return ""
+        val dag = input.parseDag();
+        val topsort = dag.topsort();
+        return sequenceOf("svr", "fft", "dac", "out")
+            .map {
+                dag[it]!!
+            }
+            .sortedBy(topsort::indexOf)
+            .windowed(2)
+            .map { (a, b) ->
+                dag.numUniquePathsBetween(a, b)
+            }
+            .product()
     }
 }

@@ -52,7 +52,7 @@ class Node<N>(val v: N) {
         }
 
     override fun toString(): String {
-        return "Node(v=$v, numEdges=${relatedEdges.size}"
+        return "Node(v=$v, numEdges=${relatedEdges.size})"
     }
 
     override fun hashCode(): Int {

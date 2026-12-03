@@ -143,8 +143,8 @@ class Code : Solution<TInput>() {
         };
         dag.addNewNode(start);
         walkers.walkDir(start, start)
-        return dag.numUniquePathsBetween(start) {
+        return dag.numUniquePathsBetween(start = start, isEnd = {
             it.isSink()
-        }
+        })
     }
 }
