@@ -54,26 +54,31 @@ class Code : Solution<TInput>() {
     }
 
     private fun computeSequence(s: List<Color>): Int {
-        val buf = arrayOfNulls<Color>(s.size)
-        badSize@ for (i in 1..s.size) {
-            buf.fill(Color.Wild, fromIndex = 0, toIndex = i)
+        val buf =
+            arrayOfNulls<Color>(s.size) // running buffer, we reuse this, but we keep it here to optimize allocations
+        badSize@ for (i in 1..s.size) { // we will chunk over these indices
+            buf.fill(
+                Color.Wild,
+                fromIndex = 0,
+                toIndex = i
+            ) // our buffer will be filled with junk, fill it with wildcards
             for (chunk in s
                 .asSequence()
                 .chunked(i)) {
                 // xor impl
-                for (idx in 0..<i) {
+                for (idx in 0..<i) { // indices of our running buffer
                     // we may have a short chunk at the end
-                    val curVal = chunk.getOrElse(idx) { Color.Wild }
-                    if (buf[idx] == Color.Wild) {
+                    val curVal = chunk.getOrElse(idx) { Color.Wild } // instead of padding the buffer with Color.Wild, we can just do a nullable get
+                    if (buf[idx] == Color.Wild) { // the current col is wild, so it doesn't matter what curVal is, set it
                         buf[idx] = curVal;
-                    } else if (curVal == Color.Wild || curVal == buf[idx]) {
+                    } else if (curVal == Color.Wild || curVal == buf[idx]) { // we are either a wildcard or we match
                         // noop
                     } else {
-                        continue@badSize
+                        continue@badSize // there is a mismatch, `i` can't be a valid size
                     }
                 }
             }
-            return i
+            return i // because we didn't bail above, we have the correct size. replace this with a slice of buf if you want the instructions themselves
         }
         error("this should never be reached because the s.size case should always work")
     }
