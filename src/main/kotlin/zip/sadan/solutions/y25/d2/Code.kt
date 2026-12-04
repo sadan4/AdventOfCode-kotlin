@@ -83,3 +83,7 @@ class Code : Solution<TInput>() {
             .sum()
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

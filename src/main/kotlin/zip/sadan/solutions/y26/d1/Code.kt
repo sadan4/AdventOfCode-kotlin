@@ -45,3 +45,7 @@ class Code : Solution<TInput>() {
     @Solved("143638748")
     override fun part2(input: TInput): Any = doSolve(input, false)
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

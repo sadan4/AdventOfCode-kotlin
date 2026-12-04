@@ -59,3 +59,7 @@ class Code : Solution<TInput>() {
             .product()
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

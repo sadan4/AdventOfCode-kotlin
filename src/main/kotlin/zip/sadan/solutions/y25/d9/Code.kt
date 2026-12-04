@@ -106,3 +106,7 @@ class Code : Solution<TInput>() {
             .second
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

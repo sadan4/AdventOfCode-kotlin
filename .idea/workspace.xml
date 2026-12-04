@@ -6,6 +6,36 @@
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/template" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/template" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Main.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Main.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d1/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d1/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d11/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d11/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d12/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d12/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d13/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d13/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d14/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d14/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d15/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d15/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d2/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d2/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d3/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d3/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d4/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d4/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d5/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d5/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d6/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d6/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d7/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d7/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d8/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d8/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d9/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y24/d9/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d1/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d1/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d10/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d10/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d11/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d12/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d12/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d2/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d2/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d3/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d3/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d4/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d4/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d6/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d6/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d7/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d7/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d8/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d8/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d9/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d9/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d1/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d1/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d2/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d2/Code.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d3/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d3/Code.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -68,61 +98,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000845193" />
-      <entry key="MS500" value="1.015328446028537" />
-      <entry key="S2" value="1.42567582755458" />
-      <entry key="S5" value="2.196291169988319" />
-      <entry key="S10" value="3.0034833208660556" />
-      <entry key="S30" value="5.6729191491287" />
-      <entry key="S60" value="7.9613134735618045" />
-      <entry key="M2" value="11.362069740159765" />
-      <entry key="M5" value="32.03128880508382" />
-      <entry key="M10" value="85.38437303517414" />
-      <entry key="M15" value="142.78875960451128" />
-      <entry key="M30" value="273.4772498165471" />
-      <entry key="H1" value="399.63635329189566" />
-      <entry key="H2" value="489.6037227560219" />
-      <entry key="H4" value="543.6784252201905" />
-      <entry key="D1" value="594.2333385419902" />
-      <entry key="W1" value="603.4479210929427" />
+      <entry key="MS100" value="2.808557258556904E-13" />
+      <entry key="MS500" value="0.004070818092208252" />
+      <entry key="S2" value="0.4150427624730583" />
+      <entry key="S5" value="1.1479091524127982" />
+      <entry key="S10" value="1.7505274681202803" />
+      <entry key="S30" value="2.5030403901319365" />
+      <entry key="S60" value="3.3709977395839767" />
+      <entry key="M2" value="6.118734924367016" />
+      <entry key="M5" value="22.397039107858262" />
+      <entry key="M10" value="69.51817954474791" />
+      <entry key="M15" value="123.9099348655729" />
+      <entry key="M30" value="254.66586538736095" />
+      <entry key="H1" value="386.3712919418171" />
+      <entry key="H2" value="482.53752357599285" />
+      <entry key="H4" value="541.0605712712994" />
+      <entry key="D1" value="596.2055530697642" />
+      <entry key="W1" value="606.2987076855474" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="4.347332574145072E-26" />
-      <entry key="MS500" value="8.465343262236363E-6" />
-      <entry key="S2" value="0.053940024982952375" />
-      <entry key="S5" value="0.3110029133246172" />
-      <entry key="S10" value="0.5576763517710045" />
-      <entry key="S30" value="0.8231167954488156" />
-      <entry key="S60" value="0.9086966547829907" />
-      <entry key="M2" value="1.0209685558518702" />
-      <entry key="M5" value="1.9446472608469185" />
-      <entry key="M10" value="3.869221298343095" />
-      <entry key="M15" value="5.635361608115859" />
-      <entry key="M30" value="9.432407067787526" />
-      <entry key="H1" value="13.056502830076875" />
-      <entry key="H2" value="15.651145962918703" />
-      <entry key="H4" value="17.217323414294892" />
-      <entry key="D1" value="18.686486278751616" />
-      <entry key="W1" value="18.95479148508407" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.000000000000032" />
+      <entry key="S10" value="1.0000001787070643" />
+      <entry key="S30" value="1.0056326741400408" />
+      <entry key="S60" value="1.0751701663264488" />
+      <entry key="M2" value="1.2936470604494634" />
+      <entry key="M5" value="2.18131618068029" />
+      <entry key="M10" value="4.01568675037935" />
+      <entry key="M15" value="5.772693675724966" />
+      <entry key="M30" value="9.68047361001036" />
+      <entry key="H1" value="13.525276165313006" />
+      <entry key="H2" value="16.32944258695978" />
+      <entry key="H4" value="18.039456893887223" />
+      <entry key="D1" value="19.65417291340468" />
+      <entry key="W1" value="19.950105535651122" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.019167210441803E-10" />
-      <entry key="MS500" value="0.020236518566596005" />
-      <entry key="S2" value="0.7337222937240769" />
-      <entry key="S5" value="2.068425433983694" />
-      <entry key="S10" value="3.298384805158545" />
-      <entry key="S30" value="6.378354673632053" />
-      <entry key="S60" value="8.799280248918377" />
-      <entry key="M2" value="12.334235870393444" />
-      <entry key="M5" value="33.912601793873684" />
-      <entry key="M10" value="89.1627965720572" />
-      <entry key="M15" value="148.3210626807318" />
-      <entry key="M30" value="282.810406399625" />
-      <entry key="H1" value="412.6205875979899" />
-      <entry key="H2" value="505.21074900931643" />
-      <entry key="H4" value="560.871303469766" />
-      <entry key="D1" value="612.9153804006479" />
-      <entry key="W1" value="622.4020680409088" />
+      <entry key="MS100" value="5.432320463838293E-6" />
+      <entry key="MS500" value="0.0910190484914711" />
+      <entry key="S2" value="0.8743200478747217" />
+      <entry key="S5" value="1.820033148122834" />
+      <entry key="S10" value="2.5483756426214685" />
+      <entry key="S30" value="3.4272461062630724" />
+      <entry key="S60" value="4.397860180026673" />
+      <entry key="M2" value="7.376532103809169" />
+      <entry key="M5" value="24.531008862164068" />
+      <entry key="M10" value="73.4586366421204" />
+      <entry key="M15" value="129.59236635812323" />
+      <entry key="M30" value="264.25350775473066" />
+      <entry key="H1" value="399.82649283663267" />
+      <entry key="H2" value="498.8233795806702" />
+      <entry key="H4" value="559.0756486227136" />
+      <entry key="D1" value="615.8552580902335" />
+      <entry key="W1" value="626.2481643920845" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -136,43 +166,43 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "CidrDebugProfileConversion": "true",
-    "CidrDebugProfileConversion262": "true",
-    "Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor": "Debug",
-    "Gradle.Build aoc.executor": "Run",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor": "Run",
-    "Gradle.day 1.executor": "Debug",
-    "Gradle.day 15.executor": "Debug",
-    "Gradle.day 2.executor": "Debug",
-    "Gradle.day 3.executor": "Debug",
-    "Gradle.day 6.executor": "Debug",
-    "Gradle.debug day.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor": "All Places",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/meyer/dev/kt/aoc",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "pnpm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "application.passwordSafe",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "/nix/store/s5rmswn4ari3dv3f66j9ysxpqaf15y15-intellij-idea-2026.2.3/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
+    &quot;Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.Build aoc.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.day 1.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 15.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 2.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 3.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 6.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.debug day.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor&quot;: &quot;All Places&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/meyer/dev/kt/aoc&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;pnpm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;application.passwordSafe&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/nix/store/s5rmswn4ari3dv3f66j9ysxpqaf15y15-intellij-idea-2026.2.3/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
       <recent name="zip.sadan.util.twoD" />

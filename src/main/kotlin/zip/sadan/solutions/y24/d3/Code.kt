@@ -26,3 +26,7 @@ class Code : Solution<String>() {
     @Solved("107069718")
     override fun part2(input: String): Any? = this.part1(input.replace(Regex("don't\\(\\).*?(?:do\\(\\)|$)", "s"), ""))
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

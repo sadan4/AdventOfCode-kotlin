@@ -90,3 +90,7 @@ class Code : Solution<TInput>() {
         return "${i}"
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

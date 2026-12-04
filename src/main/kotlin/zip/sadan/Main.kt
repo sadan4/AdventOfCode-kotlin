@@ -4,19 +4,7 @@ import zip.sadan.solutions.y24.d1.Code
 import kotlin.system.exitProcess
 
 
-val YEAR = System.getProperty("YEAR")
-val DAY = System.getProperty("DAY")
-
-fun main() {
-    if (YEAR == null || DAY == null) {
-        throw RuntimeException("YEAR and DAY must be set. run this code with `pnpm solve -y YEAR -d DAY`")
-    }
-    println("Running year $YEAR day $DAY")
-    val test = Code()
-    val today = Class
-        .forName("zip.sadan.solutions.y$YEAR.d$DAY.Code")
-        .getDeclaredConstructor()
-        .newInstance() as Solution<*>
+fun runWithInstance(today: Solution<*>) {
     val warmupJit = System.getenv("WARMUP_JIT") ?: "";
     if (warmupJit == "1") {
         repeat(10) {
@@ -58,4 +46,18 @@ fun main() {
         }
     }
     exitProcess(status);
+}
+
+fun main() {
+    val year = System.getProperty("YEAR")
+    val day = System.getProperty("DAY")
+    if (year == null || day == null) {
+        throw RuntimeException("YEAR and DAY must be set. run this code with `pnpm solve -y YEAR -d DAY`")
+    }
+    println("Running year $year day $day")
+    val today = Class
+        .forName("zip.sadan.solutions.y$year.d$day.Code")
+        .getDeclaredConstructor()
+        .newInstance() as Solution<*>
+    runWithInstance(today)
 }

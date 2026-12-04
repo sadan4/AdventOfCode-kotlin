@@ -64,3 +64,7 @@ class Code : Solution<TInput>() {
         return u - l;
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

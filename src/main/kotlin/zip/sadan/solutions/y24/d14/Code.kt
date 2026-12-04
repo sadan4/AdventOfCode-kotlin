@@ -140,3 +140,7 @@ class Code : Solution<TInput>() {
         return null
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

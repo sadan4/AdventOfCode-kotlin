@@ -155,3 +155,7 @@ class Code : Solution<TInput>() {
             .checksum();
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

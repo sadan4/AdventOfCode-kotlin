@@ -127,3 +127,7 @@ class Code : Solution<String>() {
             }
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

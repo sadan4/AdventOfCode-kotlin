@@ -47,3 +47,7 @@ class Code : Solution<List<String>>() {
             }
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

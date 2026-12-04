@@ -85,3 +85,7 @@ class Code : Solution<TInput>() {
         return doCount(sorted);
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

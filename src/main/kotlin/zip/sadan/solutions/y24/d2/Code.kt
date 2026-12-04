@@ -38,3 +38,7 @@ class Code : Solution<List<String>>() {
             return@count it.isValid()
         }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

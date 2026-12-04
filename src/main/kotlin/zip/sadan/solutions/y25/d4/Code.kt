@@ -75,3 +75,7 @@ class Code : Solution<TInput>() {
         return totalRemoved
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

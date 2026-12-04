@@ -66,3 +66,7 @@ class Code : Solution<TInput>() {
         return zeroCount;
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

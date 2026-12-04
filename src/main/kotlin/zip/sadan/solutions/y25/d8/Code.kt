@@ -86,3 +86,7 @@ class Code : Solution<TInput>() {
         return l.a.x * l.b.x
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}

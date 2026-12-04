@@ -148,3 +148,7 @@ class Code : Solution<TInput>() {
         })
     }
 }
+
+private fun main() {
+    zip.sadan.runWithInstance(Code())
+}
