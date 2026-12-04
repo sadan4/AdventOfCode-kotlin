@@ -47,7 +47,6 @@ class Code : Solution<TInput>() {
                 return@forEachWithCoord
             }
             for (i in 1..min(width - 1 - coord.x, height - 1 - coord.y)) {
-                if (coord !in this) continue;
                 if (i in treeCache.getOrPut(coord, ::hashMapOf)) continue
                 val trShift = Coord(i, 0)
                 val blShift = Coord(0, i)
