@@ -69,27 +69,7 @@ private class Forest(l: List<List<Tile>>) : RectangularGrid<Tile>(l) {
         }
     }
 
-    val midX = width / 2;
-    val midY = height / 2;
-    private fun quadrantOf(c: Coord): Quadrant {
-        val right = c.x > midX;
-        val bottom = c.y > midY;
-        return if (right) {
-            if (bottom) {
-                Quadrant.IV
-            } else {
-                Quadrant.I
-            }
-        } else {
-            if (bottom) {
-                Quadrant.III
-            } else {
-                Quadrant.II
-            }
-        }
-    }
-
-    internal fun RectangularGrid<Tile>.cacheSquaresAt(c: Coord) {
+    fun RectangularGrid<Tile>.cacheSquaresAt(c: Coord) {
         for (i in 1..min(width - 1 - c.x, height - 1 - c.y)) {
             findSquareAt(c, i, Quadrant.II)
         }
