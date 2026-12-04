@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d4/test1.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/pad.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d3/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d3/Code.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,8 +43,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
-        <option value="Kotlin File" />
         <option value="Kotlin Class" />
+        <option value="Kotlin File" />
       </list>
     </option>
   </component>
@@ -68,61 +69,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0080880072175107" />
-      <entry key="MS500" value="1.3817180417045363" />
-      <entry key="S2" value="1.9729045705171615" />
-      <entry key="S5" value="2.7105201928019103" />
-      <entry key="S10" value="3.618891536966055" />
-      <entry key="S30" value="6.611894234105412" />
-      <entry key="S60" value="8.963484634670126" />
-      <entry key="M2" value="12.782251914736923" />
-      <entry key="M5" value="22.22902463572201" />
-      <entry key="M10" value="30.109340320042747" />
-      <entry key="M15" value="33.8739899035335" />
-      <entry key="M30" value="39.31886236683342" />
-      <entry key="H1" value="65.375264778284" />
-      <entry key="H2" value="175.0002233323341" />
-      <entry key="H4" value="355.4729563958098" />
-      <entry key="D1" value="684.4983713779512" />
-      <entry key="W1" value="768.886474137059" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000283875472" />
+      <entry key="S2" value="1.0160992737100099" />
+      <entry key="S5" value="1.3310351132514309" />
+      <entry key="S10" value="2.238137488629954" />
+      <entry key="S30" value="5.816643553323247" />
+      <entry key="S60" value="9.563039315600001" />
+      <entry key="M2" value="15.866357630315642" />
+      <entry key="M5" value="39.32992195038504" />
+      <entry key="M10" value="79.25254560170063" />
+      <entry key="M15" value="107.52263139925573" />
+      <entry key="M30" value="152.79553287740163" />
+      <entry key="H1" value="197.50207531328846" />
+      <entry key="H2" value="276.18284847445034" />
+      <entry key="H4" value="441.89874209244033" />
+      <entry key="D1" value="916.4505335265326" />
+      <entry key="W1" value="1073.4090713759845" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.2913734890063444E-81" />
-      <entry key="S5" value="6.410010936505004E-33" />
-      <entry key="S10" value="1.1237589030732782E-16" />
-      <entry key="S30" value="7.647282874369995E-6" />
-      <entry key="S60" value="0.0039099943366304665" />
-      <entry key="M2" value="0.0884259922079357" />
-      <entry key="M5" value="0.5744396707769208" />
-      <entry key="M10" value="1.0718556811852236" />
-      <entry key="M15" value="1.3196141362161127" />
-      <entry key="M30" value="1.6508607995315645" />
-      <entry key="H1" value="2.5518703146972057" />
-      <entry key="H2" value="6.0106563295159745" />
-      <entry key="H4" value="11.650416207764357" />
-      <entry key="D1" value="21.902864368003122" />
-      <entry key="W1" value="24.529639173173905" />
+      <entry key="MS500" value="8.039302979686057E-152" />
+      <entry key="S2" value="1.68385464427067E-38" />
+      <entry key="S5" value="7.771804003639865E-16" />
+      <entry key="S10" value="2.7877955455233615E-8" />
+      <entry key="S30" value="0.0030322342112830717" />
+      <entry key="S60" value="0.055421960445306985" />
+      <entry key="M2" value="0.26197250609064" />
+      <entry key="M5" value="0.9878975052027492" />
+      <entry key="M10" value="1.9653599050099473" />
+      <entry key="M15" value="2.6004507041849148" />
+      <entry key="M30" value="3.581556650524157" />
+      <entry key="H1" value="4.582280068410939" />
+      <entry key="H2" value="6.707775224371878" />
+      <entry key="H4" value="11.657019668378103" />
+      <entry key="D1" value="26.234337634683964" />
+      <entry key="W1" value="31.08485689141726" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.01596949198449281" />
-      <entry key="MS500" value="0.6026847092550154" />
-      <entry key="S2" value="1.6221746359435567" />
-      <entry key="S5" value="2.5279418227101225" />
-      <entry key="S10" value="3.4996054119152653" />
-      <entry key="S30" value="6.536302068272813" />
-      <entry key="S60" value="8.914659452342422" />
-      <entry key="M2" value="12.830668515265547" />
-      <entry key="M5" value="22.773489325365713" />
-      <entry key="M10" value="31.16049361974902" />
-      <entry key="M15" value="35.178008205897854" />
-      <entry key="M30" value="40.96057433641215" />
-      <entry key="H1" value="67.91841785171263" />
-      <entry key="H2" value="180.99738331791247" />
-      <entry key="H4" value="367.1090106491412" />
-      <entry key="D1" value="706.3965147007382" />
-      <entry key="W1" value="793.4153533876733" />
+      <entry key="MS100" value="2.90333768311211E-4" />
+      <entry key="MS500" value="0.19614603244995538" />
+      <entry key="S2" value="0.6772489615755528" />
+      <entry key="S5" value="1.1370308250129217" />
+      <entry key="S10" value="2.061779595788746" />
+      <entry key="S30" value="5.648934280511076" />
+      <entry key="S60" value="9.476572890227782" />
+      <entry key="M2" value="16.018931940427912" />
+      <entry key="M5" value="40.22858308123161" />
+      <entry key="M10" value="81.13254589009817" />
+      <entry key="M15" value="110.04543339961018" />
+      <entry key="M30" value="156.3208911578276" />
+      <entry key="H1" value="202.04810092435207" />
+      <entry key="H2" value="282.8660529462481" />
+      <entry key="H4" value="453.53670592382133" />
+      <entry key="D1" value="942.6784096554908" />
+      <entry key="W1" value="1104.4928488403716" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -136,50 +137,51 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
-    &quot;Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.Build aoc.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.day 1.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.day 15.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.day 2.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.day 3.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.day 6.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.debug day.executor&quot;: &quot;Debug&quot;,
-    &quot;Kotlin.CodeKt.executor&quot;: &quot;Profiler#1&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor&quot;: &quot;All Places&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/meyer/dev/kt/aoc&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;pnpm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;application.passwordSafe&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/nix/store/s5rmswn4ari3dv3f66j9ysxpqaf15y15-intellij-idea-2026.2.3/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor": "Debug",
+    "Gradle.Build aoc.executor": "Run",
+    "Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor": "Debug",
+    "Gradle.aoc [:zip.sadan.solutions.y26.d4.CodeKt.main()].executor": "Debug",
+    "Gradle.day 1.executor": "Debug",
+    "Gradle.day 15.executor": "Debug",
+    "Gradle.day 2.executor": "Debug",
+    "Gradle.day 3.executor": "Debug",
+    "Gradle.day 6.executor": "Debug",
+    "Gradle.debug day.executor": "Debug",
+    "Kotlin.CodeKt.executor": "Profiler#1",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor": "All Places",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/meyer/dev/kt/aoc",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "pnpm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "application.passwordSafe",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "/nix/store/s5rmswn4ari3dv3f66j9ysxpqaf15y15-intellij-idea-2026.2.3/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
       <recent name="zip.sadan.util.twoD" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.debug day">
+  <component name="RunManager" selected="Kotlin.CodeKt (1)">
     <configuration name="debug day" type="GradleRunConfiguration" factoryName="Gradle">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -205,6 +207,13 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
+    <configuration name="CodeKt (1)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d4.CodeKt" />
+      <module name="aoc.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="CodeKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d3.CodeKt" />
       <module name="aoc.main" />
@@ -214,10 +223,12 @@
     </configuration>
     <list>
       <item itemvalue="Gradle.debug day" />
+      <item itemvalue="Kotlin.CodeKt (1)" />
       <item itemvalue="Kotlin.CodeKt" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Kotlin.CodeKt (1)" />
         <item itemvalue="Kotlin.CodeKt" />
       </list>
     </recent_temporary>
