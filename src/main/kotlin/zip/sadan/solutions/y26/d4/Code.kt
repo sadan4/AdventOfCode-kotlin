@@ -53,9 +53,9 @@ class Code : Solution<TInput>() {
             .map(Color::parse)
     }
 
-    private fun computeSequence(s: List<Color>): Array<Color> {
+    private fun computeSequence(s: List<Color>): Int {
+        val buf = arrayOfNulls<Color>(s.size)
         badSize@ for (i in 1..s.size) {
-            val buf = arrayOfNulls<Color>(i)
             buf.fill(Color.Wild)
             for (chunk in s
                 .asSequence()
@@ -74,8 +74,7 @@ class Code : Solution<TInput>() {
                     }
                 }
             }
-            @Suppress("UNCHECKED_CAST")
-            return buf as Array<Color>;
+            return i
         }
         error("this should never be reached because the s.size case should always work")
     }
@@ -84,13 +83,11 @@ class Code : Solution<TInput>() {
     override fun part1(input: TInput): Any? = input
         .parse()
         .sumOf {
-            computeSequence(it).size
+            computeSequence(it)
         }
 
     @Solved("1844")
-    override fun part2(input: TInput): Any? {
-        return part1(listOf(input.joinToString(separator = "")))
-    }
+    override fun part2(input: TInput): Any? = part1(listOf(input.joinToString(separator = "")))
 }
 
 private fun main() {
