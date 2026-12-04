@@ -3,7 +3,6 @@ package zip.sadan.solutions.y26.d3
 import zip.sadan.Solution
 import zip.sadan.util.collections.list.toCharList
 import zip.sadan.util.debug.Solved
-import zip.sadan.util.direction.Quadrant
 import zip.sadan.util.twoD.Coord
 import zip.sadan.util.twoD.RectangularGrid
 import zip.sadan.util.twoD.RectangularGrid.Companion.forEachWithCoord
@@ -28,69 +27,11 @@ private enum class Tile {
     }
 }
 
-private class Forest(l: List<List<Tile>>) : RectangularGrid<Tile>(l) {
-    /**
-     * top left -> length -> coord?
-     */
-    private val treeCache = hashMapOf<Coord, MutableMap<Int, Coord?>>();
-
-    /**
-     * returns the top left coord if there is a square with a corner at [c] with a length of [l]
-     *
-     * if there is no coord, returns null
-     */
-    private fun findSquareAt(c: Coord, l: Int, q: Quadrant) {
-        val trShift = Coord(l, 0);
-        val blShift = Coord(0, l);
-        val brShift = Coord(l, l);
-        val tl = when (q) {
-            Quadrant.I -> c - trShift
-            Quadrant.II -> c
-            Quadrant.III -> c - blShift
-            Quadrant.IV -> c - brShift
-        };
-        if (tl in this
-            && this[tl] == Tile.Tree
-            && l !in treeCache.getOrPut(tl, ::hashMapOf)
-        ) {
-            treeCache[tl]!![l] = if (arrayOf(trShift, blShift, brShift).all {
-                    val c = tl + it;
-                    c in this && this[c] == Tile.Tree
-                }) {
-                tl
-            } else {
-                null
-            }
-        }
-    }
-
-    fun cacheSquaresAt(c: Coord) {
-        for (i in 1..min(width - 1 - c.x, height - 1 - c.y)) {
-            findSquareAt(c, i, Quadrant.II)
-        }
-        for (i in 1..min(c.x, c.y)) {
-            findSquareAt(c, i, Quadrant.IV)
-        }
-        for (i in 1..min(c.x, height - 1 - c.y)) {
-            findSquareAt(c, i, Quadrant.I)
-        }
-        for (i in 1..min(height - 1 - c.x, c.y)) {
-            findSquareAt(c, i, Quadrant.III);
-        }
-    }
-
-    fun countSquares(): Int = treeCache.values.sumOf {
-        it.values.count {
-            it != null
-        }
-    }
-}
-
 class Code : Solution<TInput>() {
     override val year: Number = 26
     override val day: Number = 3
 
-    private fun TInput.parse(): Forest = Forest(map {
+    private fun TInput.parse(): RectangularGrid<Tile> = RectangularGrid(map {
         it
             .toCharList()
             .map(Tile::parse)
@@ -100,12 +41,32 @@ class Code : Solution<TInput>() {
     @Solved("281")
     override fun part1(input: TInput): Any? {
         val grid = input.parse()
+        val treeCache = hashMapOf<Coord, MutableMap<Int, Coord?>>();
         grid.forEachWithCoord { coord, tile ->
-            if (tile == Tile.Tree) {
-                cacheSquaresAt(coord)
+            if (tile != Tile.Tree) {
+                return@forEachWithCoord
+            }
+            for (i in 1..min(width - 1 - coord.x, height - 1 - coord.y)) {
+                if (coord !in this) continue;
+                if (i in treeCache.getOrPut(coord, ::hashMapOf)) continue
+                val trShift = Coord(i, 0)
+                val blShift = Coord(0, i)
+                val brShift = Coord(i, i)
+                treeCache[coord]!![i] = if (arrayOf(trShift, blShift, brShift).all {
+                        val c = coord + it;
+                        c in this && this[c] == Tile.Tree
+                    }) {
+                    coord
+                } else {
+                    null
+                }
             }
         }
-        return grid.countSquares()
+        return treeCache.values.sumOf {
+            it.values.count {
+                it != null
+            }
+        }
     }
 
     override fun part2(input: TInput): Any? {
