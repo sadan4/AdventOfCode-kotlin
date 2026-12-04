@@ -41,31 +41,24 @@ class Code : Solution<TInput>() {
     @Solved("281")
     override fun part1(input: TInput): Any? {
         val grid = input.parse()
-        val treeCache = hashMapOf<Coord, MutableMap<Int, Coord?>>();
+        var count = 0;
         grid.forEachWithCoord { coord, tile ->
             if (tile != Tile.Tree) {
                 return@forEachWithCoord
             }
             for (i in 1..min(width - 1 - coord.x, height - 1 - coord.y)) {
-                if (i in treeCache.getOrPut(coord, ::hashMapOf)) continue
                 val trShift = Coord(i, 0)
                 val blShift = Coord(0, i)
                 val brShift = Coord(i, i)
-                treeCache[coord]!![i] = if (arrayOf(trShift, blShift, brShift).all {
+                if (arrayOf(trShift, blShift, brShift).all {
                         val c = coord + it;
                         c in this && this[c] == Tile.Tree
                     }) {
-                    coord
-                } else {
-                    null
+                    ++count;
                 }
             }
         }
-        return treeCache.values.sumOf {
-            it.values.count {
-                it != null
-            }
-        }
+        return count
     }
 
     override fun part2(input: TInput): Any? {
