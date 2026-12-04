@@ -15,7 +15,15 @@ class Coord(val x: Int, val y: Int) {
     constructor(a: Int) : this(a, a)
     constructor(a: Pair<Int, Int>) : this(a.first, a.second)
 
+    fun pack(): Long {
+        val x = x.toLong()
+        return (x shl 32) or (y.toLong() and 0xFFFFFFFFL)
+    }
+
     companion object {
+        fun unpack(packed: Long): Coord {
+            return Coord((packed ushr 32).toInt(), (packed and 0xFFFFFFFFL).toInt())
+        }
         val ZERO = Coord(0, 0)
         /**
          * normalize a and b so that pair.first is the top left and pair.second is the bottom right

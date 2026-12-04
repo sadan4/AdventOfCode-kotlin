@@ -324,7 +324,7 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
     }
 
     companion object {
-        fun <T, R : RectangularGrid<T>> R.forEachWithCoord(fn: R.(Coord, T) -> Unit) {
+        inline fun <T, R : RectangularGrid<T>> R.forEachWithCoord(fn: R.(Coord, T) -> Unit) {
             allCoords().forEach {
                 fn(it, this[it])
             }

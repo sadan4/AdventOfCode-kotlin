@@ -4,7 +4,6 @@ import zip.sadan.Solution
 import zip.sadan.util.collections.list.toCharList
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.direction.Quadrant
-import zip.sadan.util.input.UseFile
 import zip.sadan.util.twoD.Coord
 import zip.sadan.util.twoD.RectangularGrid
 import zip.sadan.util.twoD.RectangularGrid.Companion.forEachWithCoord
@@ -13,9 +12,7 @@ import kotlin.math.min
 private typealias TInput = List<String>
 
 private enum class Tile {
-    Tree,
-    Ground,
-    ;
+    Tree, Ground, ;
 
     override fun toString(): String = when (this) {
         Tree -> "#"
@@ -31,20 +28,18 @@ private enum class Tile {
     }
 }
 
-data class MaybeSquare(val c: Coord, val l: Int);
-
 private class Forest(l: List<List<Tile>>) : RectangularGrid<Tile>(l) {
     /**
      * top left -> length -> coord?
      */
-    private val treeCache = hashMapOf<MaybeSquare, MutableMap<Int, Coord?>>();
+    private val treeCache = hashMapOf<Coord, MutableMap<Int, Coord?>>();
 
     /**
      * returns the top left coord if there is a square with a corner at [c] with a length of [l]
      *
      * if there is no coord, returns null
      */
-    private fun RectangularGrid<Tile>.findSquareAt(c: Coord, l: Int, q: Quadrant) {
+    private fun findSquareAt(c: Coord, l: Int, q: Quadrant) {
         val trShift = Coord(l, 0);
         val blShift = Coord(0, l);
         val brShift = Coord(l, l);
@@ -54,13 +49,13 @@ private class Forest(l: List<List<Tile>>) : RectangularGrid<Tile>(l) {
             Quadrant.III -> c - blShift
             Quadrant.IV -> c - brShift
         };
-        val ms = MaybeSquare(tl, l);
-        if (l !in treeCache.getOrPut(ms, ::mutableMapOf)) {
-            val corners = listOf(trShift, blShift, brShift).map {
-                tl + it
-            } + tl;
-            treeCache[ms]!![l] = if (corners.all {
-                    it in this && this[it] == Tile.Tree
+        if (tl in this
+            && this[tl] == Tile.Tree
+            && l !in treeCache.getOrPut(tl, ::hashMapOf)
+        ) {
+            treeCache[tl]!![l] = if (arrayOf(trShift, blShift, brShift).all {
+                    val c = tl + it;
+                    c in this && this[c] == Tile.Tree
                 }) {
                 tl
             } else {
@@ -69,7 +64,7 @@ private class Forest(l: List<List<Tile>>) : RectangularGrid<Tile>(l) {
         }
     }
 
-    fun RectangularGrid<Tile>.cacheSquaresAt(c: Coord) {
+    fun cacheSquaresAt(c: Coord) {
         for (i in 1..min(width - 1 - c.x, height - 1 - c.y)) {
             findSquareAt(c, i, Quadrant.II)
         }

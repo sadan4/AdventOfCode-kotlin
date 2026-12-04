@@ -21,7 +21,7 @@ abstract class Solution<T> {
 
     private fun <T> generateInput(fn: KFunction<*>): T {
         val fileName =
-            (fn.findAnnotation<zip.sadan.util.input.UseFile>() ?: _root_ide_package_.zip.sadan.util.input.UseFile(
+            (fn.findAnnotation<UseFile>() ?: UseFile(
                 "input.txt"
             )).fileName
         val f = File("src/main/kotlin/zip/sadan/solutions/y$year/d$day/$fileName")
