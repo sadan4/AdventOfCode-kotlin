@@ -44,33 +44,35 @@ abstract class Solution<T> {
         } ?: throw RuntimeException("part1 not found")
         val args = this.generateInput<Any>(fn)
         var ret: Any?
-        val time = measureNanoTime {
+        var time = -1L;
+        try {
+            time = measureNanoTime {
+                @Suppress("UNCHECKED_CAST")
+                ret = part1(args as T)
+            }
             try {
-                ret = fn.call(this, args)
-                try {
-                    val expected = fn.findAnnotation<Solved>()?.answer;
-                    if (expected != null) {
-                        if (ret?.toString() != expected) {
-                            didPart1Fail = "Expected $expected, but got ${ret?.toString()}";
-                        } else {
-                            didPart1Fail = "OK"
-                        }
+                val expected = fn.findAnnotation<Solved>()?.answer;
+                if (expected != null) {
+                    if (ret?.toString() != expected) {
+                        didPart1Fail = "Expected $expected, but got ${ret?.toString()}";
+                    } else {
+                        didPart1Fail = "OK"
                     }
-                } catch (e: Throwable) {
-                    ret = "Error checking part 1:\n${e.stackTraceToString()}"
-                    didPart1Fail = "ERR";
                 }
             } catch (e: Throwable) {
-                var err = e;
-                if (e is InvocationTargetException) {
-                    val cause = e.cause;
-                    if (cause != null) {
-                        err = cause
-                    }
-                }
-                ret = "Error running part 1:\n${err.stackTraceToString()}"
-                code++;
+                ret = "Error checking part 1:\n${e.stackTraceToString()}"
+                didPart1Fail = "ERR";
             }
+        } catch (e: Throwable) {
+            var err = e;
+            if (e is InvocationTargetException) {
+                val cause = e.cause;
+                if (cause != null) {
+                    err = cause
+                }
+            }
+            ret = "Error running part 1:\n${err.stackTraceToString()}"
+            code++;
         }
         return time to ret
     }
@@ -83,26 +85,28 @@ abstract class Solution<T> {
         } ?: throw RuntimeException("part2 not found")
         val args = this.generateInput<Any>(fn)
         var ret: Any?
-        val time = measureNanoTime {
+        var time = -1L;
+        try {
+            time = measureNanoTime {
+                @Suppress("UNCHECKED_CAST")
+                ret = part2(args as T)
+            }
             try {
-                ret = fn.call(this, args)
-                try {
-                    val expected = fn.findAnnotation<Solved>()?.answer;
-                    if (expected != null) {
-                        if (ret?.toString() != expected) {
-                            didPart2Fail = "Expected $expected, but got ${ret?.toString()}";
-                        } else {
-                            didPart2Fail = "OK"
-                        }
+                val expected = fn.findAnnotation<Solved>()?.answer;
+                if (expected != null) {
+                    if (ret?.toString() != expected) {
+                        didPart2Fail = "Expected $expected, but got ${ret?.toString()}";
+                    } else {
+                        didPart2Fail = "OK"
                     }
-                } catch (e: Throwable) {
-                    ret = "Error checking part 2:\n${e.stackTraceToString()}"
-                    didPart2Fail = "ERR";
                 }
             } catch (e: Throwable) {
-                ret = "Error running part 2:\n${e.stackTraceToString()}"
-                code++;
+                ret = "Error checking part 2:\n${e.stackTraceToString()}"
+                didPart2Fail = "ERR";
             }
+        } catch (e: Throwable) {
+            ret = "Error running part 2:\n${e.stackTraceToString()}"
+            code++;
         }
         return time to ret
     }

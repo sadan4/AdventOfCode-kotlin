@@ -56,18 +56,17 @@ class Code : Solution<TInput>() {
     private fun computeSequence(s: List<Color>): Int {
         val buf = arrayOfNulls<Color>(s.size)
         badSize@ for (i in 1..s.size) {
-            buf.fill(Color.Wild)
+            buf.fill(Color.Wild, fromIndex = 0, toIndex = i)
             for (chunk in s
                 .asSequence()
-                .chunked(i)
-                .map { it.toMutableList() }) {
-                // we may have a short chunk at the end
-                chunk.padRightTo(i, Color.Wild)
+                .chunked(i)) {
                 // xor impl
                 for (idx in 0..<i) {
+                    // we may have a short chunk at the end
+                    val curVal = chunk.getOrElse(idx) { Color.Wild }
                     if (buf[idx] == Color.Wild) {
-                        buf[idx] = chunk[idx];
-                    } else if (chunk[idx] == Color.Wild || chunk[idx] == buf[idx]) {
+                        buf[idx] = curVal;
+                    } else if (curVal == Color.Wild || curVal == buf[idx]) {
                         // noop
                     } else {
                         continue@badSize
