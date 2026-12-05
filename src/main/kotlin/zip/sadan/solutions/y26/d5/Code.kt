@@ -1,13 +1,12 @@
 package zip.sadan.solutions.y26.d5
 
 import zip.sadan.Solution
-import zip.sadan.util.collections.list.pairPermutations
-import zip.sadan.util.collections.list.permutations
 import zip.sadan.util.collections.list.permutationsWithReplacement
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.input.UseFile
+import zip.sadan.util.math.countDigits
 import zip.sadan.util.math.mapDigits
-import java.io.File
+import zip.sadan.util.math.pow
 
 private typealias TInput = String
 
@@ -70,6 +69,7 @@ class Code : Solution<TInput>() {
             }
         } == 444L)
         check(Bksp.apply(26L) == 2L)
+        check(Replace(0L, 5L).apply(0L) == 5L)
     }
 
     private fun TInput.parse(): List<Op> = trim()
@@ -121,15 +121,26 @@ class Code : Solution<TInput>() {
         return seen.sum()
     }
 
+    @Solved("40180768")
     override fun part2(input: TInput): Any? {
         val instrs = input.parse();
-        val seen = hashSetOf(0L)
-        for (seq in instrs.permutationsWithReplacement()) {
-            var cur = 0L;
-            for (instr in seq) {
-                cur = instr.apply(cur)
-                seen.add(cur)
+        val seen = hashSetOf(0L);
+        // seed
+        for (i in instrs) {
+            seen += i.apply(0L);
+        }
+        fun dfs(o: Long) {
+            for (i in instrs) {
+                val n = i.apply(o);
+                if (n > 9999L || n in seen) {
+                    continue;
+                }
+                seen += n;
+                dfs(n);
             }
+        }
+        for (seed in seen.toList()) {
+            dfs(seed)
         }
         return seen.sum()
     }

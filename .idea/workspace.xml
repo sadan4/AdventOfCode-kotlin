@@ -5,18 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/Code.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/input.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/test.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/test2.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/ty.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/duplicatePermutations.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/kotlinc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/kotlinc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/permutations.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/permutations.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/pop.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/pop.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/digits.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/digits.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/Code.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,61 +69,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000001333360777" />
-      <entry key="S10" value="1.0007154055025815" />
-      <entry key="S30" value="1.3193704819715404" />
-      <entry key="S60" value="3.164251723753092" />
-      <entry key="M2" value="9.811839098594445" />
-      <entry key="M5" value="30.628420863439604" />
-      <entry key="M10" value="65.14354084092058" />
-      <entry key="M15" value="108.75958298524709" />
-      <entry key="M30" value="258.1685969166743" />
-      <entry key="H1" value="568.3489693893215" />
-      <entry key="H2" value="1109.8073609418936" />
-      <entry key="H4" value="1800.1674676299747" />
-      <entry key="D1" value="3264.671470174784" />
-      <entry key="W1" value="3744.9287767698897" />
+      <entry key="MS100" value="1.0000054423424622" />
+      <entry key="MS500" value="1.1318181194560406" />
+      <entry key="S2" value="2.7154413198728298" />
+      <entry key="S5" value="4.202743160267877" />
+      <entry key="S10" value="5.030772410371569" />
+      <entry key="S30" value="7.863847851565738" />
+      <entry key="S60" value="14.813679060157185" />
+      <entry key="M2" value="28.571323127550016" />
+      <entry key="M5" value="51.684495509897125" />
+      <entry key="M10" value="67.32410246378906" />
+      <entry key="M15" value="77.80399739202544" />
+      <entry key="M30" value="123.0702842497967" />
+      <entry key="H1" value="300.74810538497957" />
+      <entry key="H2" value="764.2872608674427" />
+      <entry key="H4" value="1499.411108142614" />
+      <entry key="D1" value="3259.80654437204" />
+      <entry key="W1" value="3864.087238176336" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="5.289159739225193E-69" />
-      <entry key="MS500" value="2.2114510800162678E-14" />
-      <entry key="S2" value="3.8562868742733896E-4" />
-      <entry key="S5" value="0.043099053595438204" />
-      <entry key="S10" value="0.20760311557257086" />
-      <entry key="S30" value="0.5921221249195447" />
-      <entry key="S60" value="0.7695126655382816" />
-      <entry key="M2" value="0.886626703828142" />
-      <entry key="M5" value="1.4112538816844618" />
-      <entry key="M10" value="2.9560130601953296" />
-      <entry key="M15" value="4.535783005535095" />
-      <entry key="M30" value="9.015154237744884" />
-      <entry key="H1" value="17.22956461311383" />
-      <entry key="H2" value="29.99075663773754" />
-      <entry key="H4" value="45.80325053861356" />
-      <entry key="D1" value="81.93742786917876" />
-      <entry key="W1" value="94.55003832807435" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.5032829141331528E-225" />
+      <entry key="S2" value="7.073388040456763E-57" />
+      <entry key="S5" value="3.466179054065685E-23" />
+      <entry key="S10" value="5.887426478577615E-12" />
+      <entry key="S30" value="1.805684342741114E-4" />
+      <entry key="S60" value="0.013437575461150578" />
+      <entry key="M2" value="0.1159205811217712" />
+      <entry key="M5" value="0.42408592989927085" />
+      <entry key="M10" value="0.7259980051585277" />
+      <entry key="M15" value="1.0546058283438469" />
+      <entry key="M30" value="2.717248299929437" />
+      <entry key="H1" value="8.237108994486361" />
+      <entry key="H2" value="20.40516114488656" />
+      <entry key="H4" value="38.27934155056032" />
+      <entry key="D1" value="82.16372114018606" />
+      <entry key="W1" value="97.91747668483357" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.400959797414053E-4" />
-      <entry key="MS500" value="0.23651441168142048" />
-      <entry key="S2" value="0.6977549308792539" />
-      <entry key="S5" value="0.9087223743787285" />
-      <entry key="S10" value="1.138477810107628" />
-      <entry key="S30" value="1.8848314899900875" />
-      <entry key="S60" value="3.9117555875114376" />
-      <entry key="M2" value="10.670534515857886" />
-      <entry key="M5" value="32.005032152822345" />
-      <entry key="M10" value="68.05658337910691" />
-      <entry key="M15" value="113.2429918155962" />
-      <entry key="M30" value="267.1165264983594" />
-      <entry key="H1" value="585.503698672537" />
-      <entry key="H2" value="1139.7253780280957" />
-      <entry key="H4" value="1845.91126200378" />
-      <entry key="D1" value="3346.590227250151" />
-      <entry key="W1" value="3839.4757176382172" />
+      <entry key="MS100" value="1.8996351541943564E-4" />
+      <entry key="MS500" value="0.3020005766875122" />
+      <entry key="S2" value="2.224725216320336" />
+      <entry key="S5" value="3.9066913327694306" />
+      <entry key="S10" value="4.853894450102583" />
+      <entry key="S30" value="7.779234845148662" />
+      <entry key="S60" value="14.750820240486126" />
+      <entry key="M2" value="28.606945895779578" />
+      <entry key="M5" value="52.04432018810782" />
+      <entry key="M10" value="68.00696545742177" />
+      <entry key="M15" value="78.82521442831388" />
+      <entry key="M30" value="125.76014541557613" />
+      <entry key="H1" value="308.94876556599644" />
+      <entry key="H2" value="784.6441348125071" />
+      <entry key="H4" value="1537.641947692106" />
+      <entry key="D1" value="3341.9518368472973" />
+      <entry key="W1" value="3962.001551317403" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -446,6 +436,11 @@
           <properties class="java.lang.NullPointerException" package="java.lang" />
           <option name="timeStamp" value="8" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d5/Code.kt</url>
+          <line>55</line>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
