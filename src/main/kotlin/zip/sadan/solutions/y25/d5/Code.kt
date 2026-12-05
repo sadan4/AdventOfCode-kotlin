@@ -1,14 +1,12 @@
 package zip.sadan.solutions.y25.d5
 
-import com.google.common.collect.BoundType
-import com.google.common.collect.Range
-import com.google.common.collect.TreeRangeSet
 import zip.sadan.Solution
+import zip.sadan.util.collections.set.LongRangeSet
 import zip.sadan.util.debug.Solved
 
 private typealias TInput = String
 
-private data class Thing(val freshRanges: List<Range<Long>>, val ids: List<Long>)
+private data class Thing(val freshRanges: List<LongRange>, val ids: List<Long>)
 
 class Code : Solution<TInput>() {
     override val year: Number = 25
@@ -21,7 +19,7 @@ class Code : Solution<TInput>() {
                 .lines()
                 .map {
                     val (from, to) = it.split("-");
-                    Range.closed(from.toLong(), to.toLong())
+                    from.toLong()..to.toLong()
                 },
             ids = ids
                 .lines()
@@ -35,33 +33,13 @@ class Code : Solution<TInput>() {
     @Solved("874")
     override fun part1(input: TInput): Any? {
         val i = input.parse();
-        val fresh = TreeRangeSet.create(i.freshRanges);
+        val fresh = LongRangeSet(i.freshRanges.iterator());
         return i.ids.count { it in fresh }
     }
 
     @Solved("348548952146313")
-    override fun part2(input: TInput) = TreeRangeSet
-        .create(input.parse().freshRanges)
-        .asRanges()
-        .sumOf {
-            it.size()
-        }
-
-    private fun Range<Long>.size(): Long {
-        check(hasUpperBound() && hasLowerBound());
-        var l = lowerEndpoint();
-        when (lowerBoundType()) {
-            BoundType.OPEN -> ++l
-            BoundType.CLOSED -> {}
-        }
-        var u = upperEndpoint();
-        when (upperBoundType()) {
-            BoundType.CLOSED -> ++u
-            BoundType.OPEN -> {
-            }
-        }
-        check(u >= l);
-        return u - l;
+    override fun part2(input: TInput) = LongRangeSet(input.parse().freshRanges.iterator()).ranges().sumOf {
+        it.endExclusive - it.first
     }
 }
 

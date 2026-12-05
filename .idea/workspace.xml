@@ -5,9 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/IntRangeMap.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/LongRangeMap.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/set/IntRangeSet.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/set/LongRangeSet.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Solution.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Solution.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d4/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d4/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,8 +49,9 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
-        <option value="Kotlin Class" />
         <option value="Kotlin File" />
+        <option value="Kotlin JUnit5 Test Class" />
+        <option value="Kotlin Class" />
       </list>
     </option>
   </component>
@@ -69,61 +76,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000367230667194" />
-      <entry key="S2" value="1.2528811548562082" />
-      <entry key="S5" value="2.3090629306903825" />
-      <entry key="S10" value="3.4791265385884755" />
-      <entry key="S30" value="5.297370466925722" />
-      <entry key="S60" value="7.884114080793287" />
-      <entry key="M2" value="13.820893530727343" />
-      <entry key="M5" value="24.856141646388703" />
-      <entry key="M10" value="35.41844101768591" />
-      <entry key="M15" value="48.623883620352146" />
-      <entry key="M30" value="94.38796358685657" />
-      <entry key="H1" value="163.18359061496292" />
-      <entry key="H2" value="262.91058045013386" />
-      <entry key="H4" value="440.53074588857504" />
-      <entry key="D1" value="953.8003024128825" />
-      <entry key="W1" value="1128.7603150841808" />
+      <entry key="MS100" value="1.0000000015492692" />
+      <entry key="MS500" value="1.0253841432373387" />
+      <entry key="S2" value="1.666032163839663" />
+      <entry key="S5" value="2.5410301282334595" />
+      <entry key="S10" value="4.120091914070569" />
+      <entry key="S30" value="10.632953384827118" />
+      <entry key="S60" value="19.086876040381075" />
+      <entry key="M2" value="31.187611932609016" />
+      <entry key="M5" value="61.824074985026584" />
+      <entry key="M10" value="118.87708037156948" />
+      <entry key="M15" value="177.13776248594064" />
+      <entry key="M30" value="353.19054989826714" />
+      <entry key="H1" value="687.5757448114115" />
+      <entry key="H2" value="1157.500731026052" />
+      <entry key="H4" value="1670.3183032828515" />
+      <entry key="D1" value="2712.167203574571" />
+      <entry key="W1" value="3049.6140634841267" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.8533437194177494E-26" />
-      <entry key="MS500" value="7.138240797663876E-6" />
-      <entry key="S2" value="0.05168896052770409" />
-      <entry key="S5" value="0.3057448281386592" />
-      <entry key="S10" value="0.5529419753813769" />
-      <entry key="S30" value="0.8207795360022702" />
-      <entry key="S60" value="0.9059688383259091" />
-      <entry key="M2" value="0.9518268740729929" />
-      <entry key="M5" value="0.9876986481337778" />
-      <entry key="M10" value="1.1354332614577216" />
-      <entry key="M15" value="1.449971016184414" />
-      <entry key="M30" value="2.586339638734275" />
-      <entry key="H1" value="4.262390408525418" />
-      <entry key="H2" value="6.87039595106383" />
-      <entry key="H4" value="12.025933750253357" />
-      <entry key="D1" value="27.608721371697545" />
-      <entry key="W1" value="32.978367815928415" />
+      <entry key="MS100" value="2.7836799108255445E-14" />
+      <entry key="MS500" value="0.0019450190490126142" />
+      <entry key="S2" value="0.21003074221917295" />
+      <entry key="S5" value="0.5501137772739524" />
+      <entry key="S10" value="0.8521577242258991" />
+      <entry key="S30" value="1.4560116253410997" />
+      <entry key="S60" value="2.0036258649825567" />
+      <entry key="M2" value="2.764541196138103" />
+      <entry key="M5" value="4.721667129275301" />
+      <entry key="M10" value="7.199399480386522" />
+      <entry key="M15" value="9.012640617994146" />
+      <entry key="M30" value="12.957495371160988" />
+      <entry key="H1" value="19.16675658111097" />
+      <entry key="H2" value="28.094341374830012" />
+      <entry key="H4" value="38.96853552831956" />
+      <entry key="D1" value="65.0763653625636" />
+      <entry key="W1" value="74.22996122824847" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.598692334607307E-18" />
-      <entry key="MS500" value="4.4779372073656487E-4" />
-      <entry key="S2" value="0.37273232158944664" />
-      <entry key="S5" value="1.9251538486699413" />
-      <entry key="S10" value="3.5752982834184692" />
-      <entry key="S30" value="5.912375597373664" />
-      <entry key="S60" value="8.646276576977334" />
-      <entry key="M2" value="14.662368271462032" />
-      <entry key="M5" value="25.774855986039533" />
-      <entry key="M10" value="36.50755357458125" />
-      <entry key="M15" value="50.03294497195034" />
-      <entry key="M30" value="96.93639488272493" />
-      <entry key="H1" value="167.41415286467821" />
-      <entry key="H2" value="269.75640613191194" />
-      <entry key="H4" value="452.5369861450809" />
-      <entry key="D1" value="981.4021698821998" />
-      <entry key="W1" value="1161.737529144664" />
+      <entry key="MS100" value="0.0052262795636627375" />
+      <entry key="MS500" value="0.36433575859944417" />
+      <entry key="S2" value="1.3565559005856223" />
+      <entry key="S5" value="2.414225155795662" />
+      <entry key="S10" value="4.252167550877152" />
+      <entry key="S30" value="11.532039885229677" />
+      <entry key="S60" value="20.680428024940568" />
+      <entry key="M2" value="33.669215896181925" />
+      <entry key="M5" value="66.37257286438297" />
+      <entry key="M10" value="125.94452526325931" />
+      <entry key="M15" value="186.0333837527467" />
+      <entry key="M30" value="366.0473529912563" />
+      <entry key="H1" value="706.651575240857" />
+      <entry key="H2" value="1185.5196605798903" />
+      <entry key="H4" value="1709.2316560751826" />
+      <entry key="D1" value="2777.227895901247" />
+      <entry key="W1" value="3123.841472431654" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -143,8 +150,15 @@
     "CidrDebugProfileConversion262": "true",
     "Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor": "Debug",
     "Gradle.Build aoc.executor": "Run",
+    "Gradle.IntRangeMapTest.inserting at the edge of existing range.executor": "Run",
+    "Gradle.IntRangeMapTest.inserting into middle of existing range.executor": "Run",
+    "Gradle.IntRangeMapTest.iterator yields ranges in order.executor": "Debug",
+    "Gradle.IntRangeMapTest.overwriting ranges.executor": "Run",
+    "Gradle.IntRangeMapTest.string repr.executor": "Debug",
+    "Gradle.RangeMapTest.basic lookup works.executor": "Debug",
     "Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor": "Debug",
     "Gradle.aoc [:zip.sadan.solutions.y26.d4.CodeKt.main()].executor": "Debug",
+    "Gradle.aoc [:zip.sadan.util.collections.set.RangeSetKt.main()].executor": "Run",
     "Gradle.day 1.executor": "Debug",
     "Gradle.day 15.executor": "Debug",
     "Gradle.day 2.executor": "Debug",
@@ -158,6 +172,8 @@
     "SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor": "All Places",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
@@ -170,18 +186,163 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "pnpm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "application.passwordSafe",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.uml",
     "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "/nix/store/s5rmswn4ari3dv3f66j9ysxpqaf15y15-intellij-idea-2026.2.3/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external",
+    "ts.external.directory.path": "/nix/store/vq6m89vv2y3k3iq2yv65apa2f89q1p94-intellij-idea-2026.3.0.1/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="zip.sadan.util.collections.set" />
+    </key>
+    <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
+      <recent name="zip.sadan.util.collections.map" />
+      <recent name="zip.sadan.util.collections.set" />
+    </key>
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
       <recent name="zip.sadan.util.twoD" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.CodeKt (1)">
+  <component name="RunManager" selected="Gradle.IntRangeMapTest.iterator yields ranges in order">
+    <configuration name="IntRangeMapTest.inserting at the edge of existing range" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.inserting at the edge of existing range&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="IntRangeMapTest.inserting into middle of existing range" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.inserting into middle of existing range&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="IntRangeMapTest.iterator yields ranges in order" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.iterator yields ranges in order&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="IntRangeMapTest.overwriting ranges" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.overwriting ranges&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="IntRangeMapTest.string repr" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.string repr&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
     <configuration name="debug day" type="GradleRunConfiguration" factoryName="Gradle">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -207,29 +368,21 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="CodeKt (1)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d4.CodeKt" />
-      <module name="aoc.main" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="CodeKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d3.CodeKt" />
-      <module name="aoc.main" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <list>
       <item itemvalue="Gradle.debug day" />
-      <item itemvalue="Kotlin.CodeKt (1)" />
-      <item itemvalue="Kotlin.CodeKt" />
+      <item itemvalue="Gradle.IntRangeMapTest.inserting at the edge of existing range" />
+      <item itemvalue="Gradle.IntRangeMapTest.inserting into middle of existing range" />
+      <item itemvalue="Gradle.IntRangeMapTest.iterator yields ranges in order" />
+      <item itemvalue="Gradle.IntRangeMapTest.overwriting ranges" />
+      <item itemvalue="Gradle.IntRangeMapTest.string repr" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Kotlin.CodeKt (1)" />
-        <item itemvalue="Kotlin.CodeKt" />
+        <item itemvalue="Gradle.IntRangeMapTest.iterator yields ranges in order" />
+        <item itemvalue="Gradle.IntRangeMapTest.string repr" />
+        <item itemvalue="Gradle.IntRangeMapTest.overwriting ranges" />
+        <item itemvalue="Gradle.IntRangeMapTest.inserting into middle of existing range" />
+        <item itemvalue="Gradle.IntRangeMapTest.inserting at the edge of existing range" />
       </list>
     </recent_temporary>
   </component>
@@ -306,6 +459,11 @@
           <properties class="java.lang.NullPointerException" package="java.lang" />
           <option name="timeStamp" value="8" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt</url>
+          <line>95</line>
+          <option name="timeStamp" value="16" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
