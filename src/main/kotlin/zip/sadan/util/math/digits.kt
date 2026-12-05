@@ -3,20 +3,20 @@ package zip.sadan.util.math
 import kotlin.math.absoluteValue
 import kotlin.math.sign
 
-fun countDigits(i: Long): Int {
-    var cur = i / 10;
+fun countDigits(i: Long, radix: Int = 10): Int {
+    var cur = i / radix;
     var count = 1;
 
     while (cur != 0L) {
         count++;
-        cur /= 10;
+        cur /= radix;
     }
 
     return count;
 }
 
-fun countDigits(i: Int): Int {
-    var cur = i;
+fun countDigits(i: Int, radix: Int = 10): Int {
+    var cur = i / radix;
     var count = 1;
 
     while (cur != 0) {
@@ -27,36 +27,41 @@ fun countDigits(i: Int): Int {
     return count;
 }
 
-fun pow(base: Long, exp: Long): Long {
-    var result = 1L;
-    var e = exp;
-    while (e != 0L) {
-        result *= base;
-        --e;
-    }
-    return result;
-}
 
-fun pow(base: Long, exp: Int): Long {
-    var result = 1L;
-    var e = exp;
-    while (e != 0) {
-        result *= base;
-        --e;
-    }
-    return result;
-}
-
-inline fun Long.mapDigits(f: (Long) -> Long): Long {
-    var cur = this.absoluteValue;
-    var new = 0L;
-    var n = countDigits(cur);
+inline fun <T> Long.leftFoldDigits(init: T, radix: Int = 10, f: (T, Long) -> T): T {
+    var cur = absoluteValue;
+    var n = countDigits(cur, radix = radix)
+    var r = init;
     while (n > 0) {
-        new *= 10;
-        val d = cur / pow(10L, n - 1);
-        new += f(d);
-        cur %= pow(10L, n - 1);
-        --n;
+        val mask = pow(radix, --n);
+        val d = cur / mask;
+        r = f(r, d);
+        cur %= mask;
     }
-    return new * sign;
+    return r;
+}
+
+inline fun <T> Int.leftFoldDigits(init: T, radix: Int = 10, f: (T, Int) -> T): T {
+    var cur = absoluteValue;
+    var n = countDigits(cur, radix = radix)
+    var r = init;
+    while (n > 0) {
+        val mask = pow(radix, --n);
+        val d = cur / mask;
+        r = f(r, d);
+        cur %= mask;
+    }
+    return r;
+}
+
+inline fun <T> Long.rightFoldDigits(init: T, f: (T, Long) -> T): T {
+    TODO()
+}
+
+inline fun Long.mapDigits(f: (Long) -> Long): Long = leftFoldDigits(0L) { acc, cur ->
+    acc * 10 + f(cur)
+}
+
+inline fun Int.mapDigits(f: (Int) -> Int): Int = leftFoldDigits(0) { acc, cur ->
+    acc * 10 + f(cur)
 }

@@ -2,6 +2,7 @@ package zip.sadan
 
 import zip.sadan.solutions.y24.d1.Code
 import kotlin.system.exitProcess
+import kotlin.time.Duration.Companion.nanoseconds
 
 
 fun runWithInstance(today: Solution<*>) {
@@ -22,9 +23,9 @@ fun runWithInstance(today: Solution<*>) {
     }
     val p1Ret: Pair<Long, Any?> = today.runPart1()
     val p2Ret: Pair<Long, Any?> = today.runPart2()
-    println("Part 1 time: ${p1Ret.first.div(1e6)}ms")
+    println("Part 1 time: ${p1Ret.first.nanoseconds}")
     println("Part 1: \n${p1Ret.second ?: "null"}")
-    println("Part 2 time: ${p2Ret.first.div(1e6)}ms")
+    println("Part 2 time: ${p2Ret.first.nanoseconds}")
     println("Part 2: \n${p2Ret.second ?: "null"}")
     var status = today.code;
     when (today.didPart1Fail) {
