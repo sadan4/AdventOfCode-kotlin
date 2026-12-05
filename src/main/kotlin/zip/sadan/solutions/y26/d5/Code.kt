@@ -36,10 +36,9 @@ private data class Replace(val from: Int, val to: Int) : Op {
 }
 
 private object Oct : Op {
-//    override fun apply(cur: Int): Int = cur.leftFoldDigits(init = 0, radix = 8) { cur, d ->
-//        cur * 10 + d
-//    }
-    override fun apply(cur: Int): Int = cur.toString(8).toInt()
+    override fun apply(cur: Int): Int = cur.leftFoldDigits(init = 0, radix = 8) { cur, d ->
+        cur * 10 + d
+    }
 }
 
 private object Bksp : Op {

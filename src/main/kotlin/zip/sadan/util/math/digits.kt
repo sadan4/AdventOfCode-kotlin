@@ -21,7 +21,7 @@ fun countDigits(i: Int, radix: Int = 10): Int {
 
     while (cur != 0) {
         count++;
-        cur /= 10;
+        cur /= radix;
     }
 
     return count;
