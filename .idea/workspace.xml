@@ -5,15 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/IntRangeMap.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/LongRangeMap.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/set/IntRangeSet.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/set/LongRangeSet.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,61 +70,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000015492692" />
-      <entry key="MS500" value="1.0253841432373387" />
-      <entry key="S2" value="1.666032163839663" />
-      <entry key="S5" value="2.5410301282334595" />
-      <entry key="S10" value="4.120091914070569" />
-      <entry key="S30" value="10.632953384827118" />
-      <entry key="S60" value="19.086876040381075" />
-      <entry key="M2" value="31.187611932609016" />
-      <entry key="M5" value="61.824074985026584" />
-      <entry key="M10" value="118.87708037156948" />
-      <entry key="M15" value="177.13776248594064" />
-      <entry key="M30" value="353.19054989826714" />
-      <entry key="H1" value="687.5757448114115" />
-      <entry key="H2" value="1157.500731026052" />
-      <entry key="H4" value="1670.3183032828515" />
-      <entry key="D1" value="2712.167203574571" />
-      <entry key="W1" value="3049.6140634841267" />
+      <entry key="MS100" value="1.0476956002800175" />
+      <entry key="MS500" value="1.5441619711195402" />
+      <entry key="S2" value="2.035112332924033" />
+      <entry key="S5" value="3.3049702406030352" />
+      <entry key="S10" value="6.593084122455971" />
+      <entry key="S30" value="16.951783541284513" />
+      <entry key="S60" value="23.838837507564218" />
+      <entry key="M2" value="32.702456984926556" />
+      <entry key="M5" value="51.117689281497476" />
+      <entry key="M10" value="82.72014066478616" />
+      <entry key="M15" value="123.33241202758516" />
+      <entry key="M30" value="272.6520784320985" />
+      <entry key="H1" value="593.543483272796" />
+      <entry key="H2" value="1083.368310565074" />
+      <entry key="H4" value="1638.214014130133" />
+      <entry key="D1" value="2768.258883134598" />
+      <entry key="W1" value="3134.1430763684543" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.7836799108255445E-14" />
-      <entry key="MS500" value="0.0019450190490126142" />
-      <entry key="S2" value="0.21003074221917295" />
-      <entry key="S5" value="0.5501137772739524" />
-      <entry key="S10" value="0.8521577242258991" />
-      <entry key="S30" value="1.4560116253410997" />
-      <entry key="S60" value="2.0036258649825567" />
-      <entry key="M2" value="2.764541196138103" />
-      <entry key="M5" value="4.721667129275301" />
-      <entry key="M10" value="7.199399480386522" />
-      <entry key="M15" value="9.012640617994146" />
-      <entry key="M30" value="12.957495371160988" />
-      <entry key="H1" value="19.16675658111097" />
-      <entry key="H2" value="28.094341374830012" />
-      <entry key="H4" value="38.96853552831956" />
-      <entry key="D1" value="65.0763653625636" />
-      <entry key="W1" value="74.22996122824847" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.517914402845669E-110" />
+      <entry key="S2" value="3.510038018199075E-28" />
+      <entry key="S5" value="1.0426168230865005E-11" />
+      <entry key="S10" value="3.228957762322855E-6" />
+      <entry key="S30" value="0.014780443692706114" />
+      <entry key="S60" value="0.12160362611922597" />
+      <entry key="M2" value="0.35620644713193467" />
+      <entry key="M5" value="0.9933072028541546" />
+      <entry key="M10" value="2.6459844181682786" />
+      <entry key="M15" value="4.526279481061049" />
+      <entry key="M30" value="9.419139640788819" />
+      <entry key="H1" value="16.825857486129852" />
+      <entry key="H2" value="26.988394216243098" />
+      <entry key="H4" value="39.05570622986671" />
+      <entry key="D1" value="67.2520279030774" />
+      <entry key="W1" value="77.09526772546877" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0052262795636627375" />
-      <entry key="MS500" value="0.36433575859944417" />
-      <entry key="S2" value="1.3565559005856223" />
-      <entry key="S5" value="2.414225155795662" />
-      <entry key="S10" value="4.252167550877152" />
-      <entry key="S30" value="11.532039885229677" />
-      <entry key="S60" value="20.680428024940568" />
-      <entry key="M2" value="33.669215896181925" />
-      <entry key="M5" value="66.37257286438297" />
-      <entry key="M10" value="125.94452526325931" />
-      <entry key="M15" value="186.0333837527467" />
-      <entry key="M30" value="366.0473529912563" />
-      <entry key="H1" value="706.651575240857" />
-      <entry key="H2" value="1185.5196605798903" />
-      <entry key="H4" value="1709.2316560751826" />
-      <entry key="D1" value="2777.227895901247" />
-      <entry key="W1" value="3123.841472431654" />
+      <entry key="MS100" value="0.08203847621748349" />
+      <entry key="MS500" value="1.0283077317321285" />
+      <entry key="S2" value="1.8390991386230267" />
+      <entry key="S5" value="3.1483710082516265" />
+      <entry key="S10" value="6.470533136076177" />
+      <entry key="S30" value="16.90600489882745" />
+      <entry key="S60" value="23.920412001111384" />
+      <entry key="M2" value="33.02173332233128" />
+      <entry key="M5" value="52.0720239772325" />
+      <entry key="M10" value="85.31741397896783" />
+      <entry key="M15" value="127.80194518309084" />
+      <entry key="M30" value="282.00283695787806" />
+      <entry key="H1" value="610.2946839658489" />
+      <entry key="H2" value="1110.2879445751048" />
+      <entry key="H4" value="1677.2165460223919" />
+      <entry key="D1" value="2835.4950957765855" />
+      <entry key="W1" value="3211.2357480770434" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -150,6 +144,8 @@
     "CidrDebugProfileConversion262": "true",
     "Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor": "Debug",
     "Gradle.Build aoc.executor": "Run",
+    "Gradle.IntRangeMapTest.equal values merge when the new range ends inside an existing range.executor": "Debug",
+    "Gradle.IntRangeMapTest.executor": "Run",
     "Gradle.IntRangeMapTest.inserting at the edge of existing range.executor": "Run",
     "Gradle.IntRangeMapTest.inserting into middle of existing range.executor": "Run",
     "Gradle.IntRangeMapTest.iterator yields ranges in order.executor": "Debug",
@@ -207,8 +203,8 @@
       <recent name="zip.sadan.util.twoD" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.IntRangeMapTest.iterator yields ranges in order">
-    <configuration name="IntRangeMapTest.inserting at the edge of existing range" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.IntRangeMapTest">
+    <configuration name="IntRangeMapTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -221,7 +217,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.inserting at the edge of existing range&quot;" />
+            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -235,7 +231,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="IntRangeMapTest.inserting into middle of existing range" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="IntRangeMapTest.equal values merge when the new range ends inside an existing range" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -248,7 +244,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.inserting into middle of existing range&quot;" />
+            <option value="&quot;zip.sadan.util.collections.map.IntRangeMapTest.equal values merge when the new range ends inside an existing range&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -370,19 +366,19 @@
     </configuration>
     <list>
       <item itemvalue="Gradle.debug day" />
-      <item itemvalue="Gradle.IntRangeMapTest.inserting at the edge of existing range" />
-      <item itemvalue="Gradle.IntRangeMapTest.inserting into middle of existing range" />
+      <item itemvalue="Gradle.IntRangeMapTest" />
+      <item itemvalue="Gradle.IntRangeMapTest.equal values merge when the new range ends inside an existing range" />
       <item itemvalue="Gradle.IntRangeMapTest.iterator yields ranges in order" />
       <item itemvalue="Gradle.IntRangeMapTest.overwriting ranges" />
       <item itemvalue="Gradle.IntRangeMapTest.string repr" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.IntRangeMapTest" />
+        <item itemvalue="Gradle.IntRangeMapTest.equal values merge when the new range ends inside an existing range" />
         <item itemvalue="Gradle.IntRangeMapTest.iterator yields ranges in order" />
         <item itemvalue="Gradle.IntRangeMapTest.string repr" />
         <item itemvalue="Gradle.IntRangeMapTest.overwriting ranges" />
-        <item itemvalue="Gradle.IntRangeMapTest.inserting into middle of existing range" />
-        <item itemvalue="Gradle.IntRangeMapTest.inserting at the edge of existing range" />
       </list>
     </recent_temporary>
   </component>
@@ -461,8 +457,13 @@
         </breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt</url>
-          <line>95</line>
+          <line>130</line>
           <option name="timeStamp" value="16" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt</url>
+          <line>105</line>
+          <option name="timeStamp" value="30" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

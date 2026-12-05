@@ -61,6 +61,10 @@ class IntRangeMapTest {
             this[6..7] = "b";
             assertEquals(listOf("2..<4=a", "6..<8=b"), entries(), "ranges with gap")
         }
+    }
+
+    @Test
+    fun `equal values merge when the new range ends inside an existing range`() {
         // gaps between ranges are skipped
         //   key:  0123456789
         //   a:      aa
@@ -82,6 +86,37 @@ class IntRangeMapTest {
             this[6..7] = "a";
             this[4..5] = "a";
             assertEquals(listOf("2..<8=a"), entries(), "merged ranges");
+        }
+        //   key:  0123456789
+        //   a:    aaaaaaaaaa
+        //   a:       aa
+        //   =     aaaaaaaaaa  (one range)
+        IntRangeMap<String>().apply {
+            this[0..9] = "a";
+            this[3..4] = "a";
+            assertEquals(listOf("0..<10=a"), entries(), "same value inside");
+        }
+
+        //   key:  0123456789
+        //   a:        aaaaaa
+        //   a:       aaa
+        //   =        aaaaaaa  (one range)
+        IntRangeMap<String>().apply {
+            this[4..9] = "a";
+            this[3..5] = "a";
+            assertEquals(listOf("3..<10=a"), entries(), "same value overlapping start");
+        }
+
+        //   key:  0123456789
+        //   a:     aa
+        //   a:            aa
+        //   a:      aaaaaaa
+        //   =      aaaaaaaaa  (one range)
+        IntRangeMap<String>().apply {
+            this[1..2] = "a";
+            this[8..9] = "a";
+            this[2..8] = "a";
+            assertEquals(listOf("1..<10=a"), entries(), "same value bridging ranges");
         }
     }
 

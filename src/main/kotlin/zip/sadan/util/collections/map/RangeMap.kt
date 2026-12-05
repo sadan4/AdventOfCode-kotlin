@@ -10,12 +10,19 @@ private class Marker<T> private constructor(val isMarker: Boolean, value: T?) {
             @Suppress("UNCHECKED_CAST") return v as T
         }
 
-    constructor() : this(true, null)
+    private constructor() : this(true, null)
     constructor(value: T) : this(false, value)
 
     fun getOrNull(): T? = v
 
     override fun toString(): String = if (isMarker) "Marker" else "Marker($v)"
+
+    companion object {
+        private val INSTANCE: Marker<*> = Marker<Unit>();
+
+        @Suppress("UNCHECKED_CAST")
+        fun <T> empty(): Marker<T> = INSTANCE as Marker<T>
+    }
 }
 
 // FIXME: wrap keys in a type that also contains the bounds so we don't have to be abstract over add and sub operations
@@ -80,6 +87,11 @@ abstract class RangeMap<K, V>
             }
             val nv = map.higherEntry(e);
             removeAllIn(s..from)
+        } else if (e in this && this[e] == v) {
+            // if rng is 3..5 and we are inserting into 4..10
+            // we still have to clear everything in 3..5
+            removeAllIn(s..e)
+            isEndStartOfOtherRange = true;
         } else {
             // inserting into an existing range
             val pe = map.lowerEntry(e);
@@ -105,7 +117,7 @@ abstract class RangeMap<K, V>
             map[s] = Marker(v);
         }
         if (!isEndStartOfOtherRange) {
-            map[e] = Marker();
+            map[e] = Marker.empty();
         }
     }
 
@@ -134,13 +146,13 @@ abstract class RangeMap<K, V>
     }
 
     /**
-     * return a key strictly before [key] such that no suck K exists where  ret < K < [key]
+     * return a key strictly before [key] such that no such K exists where  ret < K < [key]
      */
     // TODO: make sure there are tests that excersize this code path at integer limits
     protected abstract fun prevKey(key: K): K;
 
     /**
-     * return a key strictly after [key] such that no suck K exists where  [key] < K < ret
+     * return a key strictly after [key] such that no such K exists where  [key] < K < ret
      */
     // TODO: make sure there are tests that excersize this code path at integer limits
     protected abstract fun nextKey(key: K): K;
