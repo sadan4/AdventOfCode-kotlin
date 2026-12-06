@@ -53,7 +53,7 @@ class Code : Solution<TInput>() {
             }
             .sortedBy(topsort::indexOf)
             .windowed(2)
-            .map { (a, b) ->
+            .map { [a, b] ->
                 dag.numUniquePathsBetween(a, b)
             }
             .product()

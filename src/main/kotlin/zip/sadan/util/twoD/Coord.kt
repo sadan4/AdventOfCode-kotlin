@@ -26,7 +26,7 @@ class Coord(val x: Int, val y: Int) {
         }
         val ZERO = Coord(0, 0)
         /**
-         * normalize a and b so that pair.first is the top left and pair.second is the bottom right
+         * normalize [tr] and [bl] so that [Pair.first] is the top left and [Pair.second] is the bottom right
          */
         tailrec fun normalizeForRect(tr: Coord, bl: Coord): Pair<Coord, Coord> {
             // normalize so `this` is top right and `bl` is bottom left

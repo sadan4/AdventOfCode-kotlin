@@ -35,9 +35,10 @@ class DirectedGraph<N> : Graph<N>() {
      *
      * @returns the graph sink nodes.
      */
-    fun sinks() = filter {
-        it.isSink()
-    }
+    fun sinks() = asSequence()
+        .filter {
+            it.isSink()
+        }
 
     /**
      * implementation of a [Topological sort](https://en.wikipedia.org/wiki/Topological_sorting)
@@ -59,11 +60,8 @@ class DirectedGraph<N> : Graph<N>() {
                 stack.add(node)
                 visited.add(node)
                 node
-                    .incomingEdges()
-                    .forEach {
-                        check(it.to === node)
-                        visit(it.from)
-                    }
+                    .parents()
+                    .forEach(::visit)
                 stack.remove(node);
                 results.add(node);
             }
