@@ -1,8 +1,5 @@
 package zip.sadan.util.collections.graph
 
-import zip.sadan.util.collections.stack.toStack
-import java.util.Stack
-
 abstract class Graph<N> : Collection<Node<N>> {
     protected val nodes = mutableSetOf<Node<N>>();
     protected val edges = mutableSetOf<Edge<N>>();
@@ -134,6 +131,29 @@ abstract class Graph<N> : Collection<Node<N>> {
 
     override fun iterator(): Iterator<Node<N>> {
         return nodes.iterator()
+    }
+
+    fun bfs(start: Node<N>, handleNode: (Node<N>, Int) -> Boolean) {
+        if (handleNode(start, 0)) {
+            return;
+        };
+        val q = ArrayDeque<Pair<Node<N>, Int>>();
+        val visited = HashSet<Node<N>>();
+        q.add(start to 0);
+        while (!q.isEmpty()) {
+            val [n, d] = q.removeFirst();
+            val nd = d + 1;
+            for (c in n.relatedNodes()) {
+                if (c in visited) {
+                    continue;
+                }
+                visited += c;
+                if (handleNode(c, nd)) {
+                    return;
+                }
+                q.add(c to nd);
+            }
+        }
     }
 
     fun remove(node: Node<N>) {
