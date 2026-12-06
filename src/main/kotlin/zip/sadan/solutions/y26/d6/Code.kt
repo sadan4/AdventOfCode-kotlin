@@ -65,7 +65,6 @@ fun <T> SquareUndirectedGraph<T>.triangulate(
             .iterator()
             .next()
     } else {
-        println(guh);
         null
     }
 }
