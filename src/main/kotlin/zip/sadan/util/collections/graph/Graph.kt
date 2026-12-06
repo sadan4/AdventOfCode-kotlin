@@ -20,6 +20,12 @@ abstract class Graph<N> : Collection<Node<N>> {
         nTo.relatedEdges.add(edge);
     };
 
+    fun addNode(node: N) {
+        if (node !in this) {
+            addNewNode(node)
+        }
+    }
+
     fun addNewNode(node: N) {
         if (node in nodeMap) {
             throw IllegalArgumentException("Duplicate node $node")
@@ -133,10 +139,13 @@ abstract class Graph<N> : Collection<Node<N>> {
         return nodes.iterator()
     }
 
-    fun bfs(start: Node<N>, handleNode: (Node<N>, Int) -> Boolean) {
-        if (handleNode(start, 0)) {
-            return;
-        };
+    fun <T : Any> bfs(start: Node<N>, handleNode: (Node<N>, Int) -> T?): T? {
+        run {
+            val t0 = handleNode(start, 0);
+            if (t0 != null) {
+                return t0;
+            }
+        }
         val q = ArrayDeque<Pair<Node<N>, Int>>();
         val visited = HashSet<Node<N>>();
         q.add(start to 0);
@@ -148,12 +157,14 @@ abstract class Graph<N> : Collection<Node<N>> {
                     continue;
                 }
                 visited += c;
-                if (handleNode(c, nd)) {
-                    return;
+                val r = handleNode(c, nd);
+                if (r != null) {
+                    return r;
                 }
                 q.add(c to nd);
             }
         }
+        return null;
     }
 
     fun remove(node: Node<N>) {

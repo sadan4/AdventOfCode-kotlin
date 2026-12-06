@@ -1,6 +1,6 @@
 package zip.sadan.util.collections.graph
 
-class UndirectedGraph<N>() : Graph<N>() {
+open class UndirectedGraph<N>() : Graph<N>() {
     constructor(nodes: Iterator<N>) : this() {
         for (n in nodes) {
             if (n !in this) {

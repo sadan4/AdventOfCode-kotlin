@@ -9,7 +9,6 @@ import kotlin.math.hypot
 import kotlin.math.sign
 
 
-
 class Coord(val x: Int, val y: Int) {
 
     constructor(a: Int) : this(a, a)
@@ -24,7 +23,9 @@ class Coord(val x: Int, val y: Int) {
         fun unpack(packed: Long): Coord {
             return Coord((packed ushr 32).toInt(), (packed and 0xFFFFFFFFL).toInt())
         }
+
         val ZERO = Coord(0, 0)
+
         /**
          * normalize [tr] and [bl] so that [Pair.first] is the top left and [Pair.second] is the bottom right
          */
@@ -42,6 +43,7 @@ class Coord(val x: Int, val y: Int) {
             }
             return Pair(tr, bl);
         }
+
         private fun closestButNotZero(ox: Int, oy: Int): Int =
             if (ox == 0 || oy == 0) abs(ox + oy) else Math.min(abs(ox), abs(oy))
 
@@ -56,6 +58,22 @@ class Coord(val x: Int, val y: Int) {
 
     operator fun component1(): Int = x
     operator fun component2(): Int = y
+
+    fun withManhattanRadius(r: Int): Sequence<Coord> = sequence {
+        require(r >= 0) { "negative radius" };
+        val (x, y) = this@Coord;
+        if (r == 0) {
+            yield(this@Coord);
+        }
+        for (i in 0 until r) {
+            val j = r - i;
+            yield(Coord(x + i, y + j)) // NE
+            yield(Coord(x + j, y - i)) // SE
+            yield(Coord(x - i, y - j)) // SW
+            yield(Coord(x - j, y + i)) // NW
+        }
+
+    }
 
     fun linearNeighborsWithDir(): List<Pair<Linear, Coord>> {
         return listOf(
