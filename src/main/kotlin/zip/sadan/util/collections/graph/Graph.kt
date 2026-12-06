@@ -139,6 +139,7 @@ abstract class Graph<N> : Collection<Node<N>> {
         return nodes.iterator()
     }
 
+    // FIXME: add preorder and postorder visit functions
     fun <T : Any> bfs(start: Node<N>, handleNode: (Node<N>, Int) -> T?): T? {
         run {
             val t0 = handleNode(start, 0);
