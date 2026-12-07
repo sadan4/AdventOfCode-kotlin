@@ -53,3 +53,6 @@ hs_err_pid*.log
 ## Graphviz
 /*.dot
 /*.dot.{png,svg}
+/DUMP_LAMBDA_PROXY_CLASS_FILES
+/jit.xml
+/jit.log

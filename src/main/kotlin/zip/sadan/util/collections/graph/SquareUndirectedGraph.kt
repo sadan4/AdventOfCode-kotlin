@@ -16,6 +16,7 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
     fun triangulate(
         points: Map<Node<N>, Coord>,
         goal: Node<N>,
+        distMap: Map<Node<N>, Int> = makeDistMap(goal)
     ): Coord? {
         require(points.size >= 3) {
             "must have at least 3 points"
@@ -24,7 +25,7 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
         val set = it
             .next()
             .run {
-                val d = distanceBetween(key, goal);
+                val d = distMap[key]!!;
                 HashSet
                     .newHashSet<Coord>(d * 4)
                     .apply {
@@ -36,7 +37,7 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
         val buf = ArrayList<Coord>();
         for ((node, coord) in it) {
             buf.clear();
-            val d = distanceBetween(node, goal);
+            val d = distMap[node]!!;
             buf.ensureCapacity(d * 4)
             for (c in coord.withManhattanRadius(d)) {
                 buf += c;
