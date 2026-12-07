@@ -18,6 +18,7 @@ abstract class Graph<N> : Collection<Node<N>> {
         // it's a set so this shouldn't matter if it's already connected
         nFrom.relatedEdges.add(edge);
         nTo.relatedEdges.add(edge);
+        onMutate()
     };
 
     fun addNode(node: N) {
@@ -33,9 +34,13 @@ abstract class Graph<N> : Collection<Node<N>> {
         val n = Node(node);
         nodes.add(n);
         nodeMap[node] = n;
+        onMutate()
     }
 
     protected abstract fun mkEdge(from: Node<N>, to: Node<N>): Edge<N>;
+    protected open fun onMutate() {
+
+    }
 
     public abstract fun toDotRepr(): String;
 
@@ -149,7 +154,6 @@ abstract class Graph<N> : Collection<Node<N>> {
         }
         val q = ArrayDeque<Pair<Node<N>, Int>>();
         val visited = HashSet<Node<N>>(size);
-        var max = 0;
         q.add(start to 0);
         while (!q.isEmpty()) {
             val [n, d] = q.removeFirst();
@@ -192,6 +196,7 @@ abstract class Graph<N> : Collection<Node<N>> {
                 error("unreachable")
             }
         }
+        onMutate()
     }
 
     fun remove(node: N) = remove(this[node] ?: error("node $node not in this graph"))

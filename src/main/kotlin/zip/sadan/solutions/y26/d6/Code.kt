@@ -5,7 +5,9 @@ package zip.sadan.solutions.y26.d6
 import zip.sadan.Solution
 import zip.sadan.util.collections.graph.Node
 import zip.sadan.util.collections.graph.SquareUndirectedGraph
+import zip.sadan.util.collections.list.padRightTo
 import zip.sadan.util.debug.Solved
+import zip.sadan.util.input.UseFile
 import zip.sadan.util.twoD.Coord
 
 private typealias TInput = List<String>
@@ -47,15 +49,19 @@ class Code : Solution<TInput>() {
         for (c in g.corners()) {
             g.bfs(c) { node, depth ->
                 distMap
-                    .getOrPut(node.v, ::ArrayList)
+                    .getOrPut(node.v) {
+                        ArrayList(4)
+                    }
                     .add(depth)
                 null
             }
         }
-        return distMap.entries.first { [_, v] ->
-            val d = v[0];
-            v.allEqual()
-        }.key
+        return distMap
+            .entries
+            .first { [_, v] ->
+                v.allEqual()
+            }
+            .key
     }
 
     @Solved("(31, 38)")
@@ -68,8 +74,8 @@ class Code : Solution<TInput>() {
         )
         // build out our known points to triangulate with
         repeat(4) {
-            for (k in knownPoints.toList()) {
-                for (goal in k.first.relatedNodes()) {
+            for (k in knownPoints.keys.toList()) {
+                for (goal in k.relatedNodes()) {
                     if (goal in knownPoints) {
                         continue
                     }

@@ -24,13 +24,7 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
         val set = it
             .next()
             .run {
-                val d = bfs(key) { node, depth ->
-                    if (node === goal) {
-                        depth
-                    } else {
-                        null
-                    }
-                }!!
+                val d = distanceBetween(key, goal);
                 HashSet
                     .newHashSet<Coord>(d * 4)
                     .apply {
@@ -42,13 +36,7 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
         val buf = ArrayList<Coord>();
         for ((node, coord) in it) {
             buf.clear();
-            val d = bfs(node) { node, depth ->
-                if (node === goal) {
-                    depth
-                } else {
-                    null
-                }
-            }!!;
+            val d = distanceBetween(node, goal);
             buf.ensureCapacity(d * 4)
             for (c in coord.withManhattanRadius(d)) {
                 buf += c;

@@ -25,4 +25,22 @@ open class UndirectedGraph<N>() : Graph<N>() {
         sb.append("}");
         return sb.toString();
     }
+
+    override fun onMutate() {
+        distanceCache.clear()
+    }
+
+    private val distanceCache = HashMap<UndirectedEdge<N>, Int>();
+
+    fun distanceBetween(from: Node<N>, to: Node<N>): Int {
+        return distanceCache.getOrPut(UndirectedEdge(from, to)) {
+            bfs(from) { node, depth ->
+                if (node === to) {
+                    depth
+                } else {
+                    null
+                }
+            }!!
+        }
+    }
 }
