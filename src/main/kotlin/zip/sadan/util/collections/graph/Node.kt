@@ -44,7 +44,7 @@ class Node<N>(val v: N) {
         .mapNotNull {
             if (it.isLoop()) {
                 null
-            } else if (it.from == this) {
+            } else if (it.from === this) {
                 it.to
             } else {
                 it.from

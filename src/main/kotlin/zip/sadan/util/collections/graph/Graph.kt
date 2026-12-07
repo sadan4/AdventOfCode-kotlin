@@ -148,7 +148,8 @@ abstract class Graph<N> : Collection<Node<N>> {
             }
         }
         val q = ArrayDeque<Pair<Node<N>, Int>>();
-        val visited = HashSet<Node<N>>();
+        val visited = HashSet<Node<N>>(size);
+        var max = 0;
         q.add(start to 0);
         while (!q.isEmpty()) {
             val [n, d] = q.removeFirst();

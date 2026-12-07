@@ -12,39 +12,56 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
         }
         return corners;
     }
+
     fun triangulate(
         points: Map<Node<N>, Coord>,
         goal: Node<N>,
     ): Coord? {
-        val sets = Array(points.size) {
-            HashSet<Coord>()
+        require(points.size >= 3) {
+            "must have at least 3 points"
         }
-        val ds = points.map {
-            it to bfs(it.key) { node, depth ->
+        val it = points.iterator()
+        val set = it
+            .next()
+            .run {
+                val d = bfs(key) { node, depth ->
+                    if (node === goal) {
+                        depth
+                    } else {
+                        null
+                    }
+                }!!
+                HashSet
+                    .newHashSet<Coord>(d * 4)
+                    .apply {
+                        for (c in value.withManhattanRadius(d)) {
+                            add(c)
+                        }
+                    }
+            }
+        val buf = ArrayList<Coord>();
+        for ((node, coord) in it) {
+            buf.clear();
+            val d = bfs(node) { node, depth ->
                 if (node === goal) {
                     depth
                 } else {
                     null
                 }
-            }!!
-        };
-        for (i in ds.zip(sets)) {
-            val coord = i.first.first.value;
-            val d = i.first.second;
-            val points = i.second;
+            }!!;
+            buf.ensureCapacity(d * 4)
             for (c in coord.withManhattanRadius(d)) {
-                points += c
+                buf += c;
+            }
+            set.retainAll(buf)
+            when (set.size) {
+                0 -> return null
+                1 -> return set
+                    .iterator()
+                    .next()
             }
         }
-        val guh = sets.reduce<Set<Coord>, HashSet<Coord>> { acc, cur ->
-            acc intersect cur
-        };
-        return if (guh.size == 1) {
-            guh
-                .iterator()
-                .next()
-        } else {
-            null
-        }
+        check(set.size != 1)
+        return null;
     }
 }

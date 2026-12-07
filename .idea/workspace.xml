@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="" />
+    <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d6/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d6/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Edge.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Edge.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Node.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Node.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/SquareUndirectedGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/SquareUndirectedGraph.kt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -66,61 +73,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.000000007820242" />
-      <entry key="S10" value="1.0002903134771899" />
-      <entry key="S30" value="1.3496776979113496" />
-      <entry key="S60" value="3.1616763156424064" />
-      <entry key="M2" value="6.566345470558759" />
-      <entry key="M5" value="14.524813585483448" />
-      <entry key="M10" value="39.340683956121126" />
-      <entry key="M15" value="75.90491197821869" />
-      <entry key="M30" value="198.6198791644419" />
-      <entry key="H1" value="394.72216252350563" />
-      <entry key="H2" value="683.1084782821831" />
-      <entry key="H4" value="1275.2766193527564" />
-      <entry key="D1" value="3908.9482207275446" />
-      <entry key="W1" value="5153.907268352665" />
+      <entry key="MS100" value="1.0000000000006846" />
+      <entry key="MS500" value="1.003690418614388" />
+      <entry key="S2" value="1.2603063041340095" />
+      <entry key="S5" value="2.245499122612032" />
+      <entry key="S10" value="4.6745528178839315" />
+      <entry key="S30" value="10.548723327986037" />
+      <entry key="S60" value="13.708791754000073" />
+      <entry key="M2" value="17.559936446090152" />
+      <entry key="M5" value="31.094502889602854" />
+      <entry key="M10" value="56.364226451430106" />
+      <entry key="M15" value="79.43322252062815" />
+      <entry key="M30" value="136.81301254939908" />
+      <entry key="H1" value="263.9970264297983" />
+      <entry key="H2" value="535.000366737389" />
+      <entry key="H4" value="1112.0696371281197" />
+      <entry key="D1" value="3908.873635046977" />
+      <entry key="W1" value="5326.749779306655" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.518714007669298E-165" />
-      <entry key="S5" value="2.3558607427544292E-66" />
-      <entry key="S10" value="1.5348813448454001E-33" />
-      <entry key="S30" value="1.1535200955078705E-11" />
-      <entry key="S60" value="3.3999015688300504E-6" />
-      <entry key="M2" value="0.001941000852033755" />
-      <entry key="M5" value="0.1458808210736294" />
-      <entry key="M10" value="1.0405406364319558" />
-      <entry key="M15" value="2.3641085856036463" />
-      <entry key="M30" value="6.737575966113495" />
-      <entry key="H1" value="14.059450804604241" />
-      <entry key="H2" value="24.585185499002307" />
-      <entry key="H4" value="42.66436842222724" />
-      <entry key="D1" value="113.27265131642156" />
-      <entry key="W1" value="146.16518511253153" />
+      <entry key="MS500" value="5.80642773498281E-283" />
+      <entry key="S2" value="2.760433290641927E-71" />
+      <entry key="S5" value="5.975729118088099E-29" />
+      <entry key="S10" value="7.730284029771757E-15" />
+      <entry key="S30" value="1.9774262267824158E-5" />
+      <entry key="S60" value="0.004486663811608213" />
+      <entry key="M2" value="0.07314654044746678" />
+      <entry key="M5" value="0.5061822235155155" />
+      <entry key="M10" value="1.2330593985362293" />
+      <entry key="M15" value="1.8266987552791905" />
+      <entry key="M30" value="3.346956589436603" />
+      <entry key="H1" value="7.4519282758589" />
+      <entry key="H2" value="16.933157043314683" />
+      <entry key="H4" value="35.20538477680455" />
+      <entry key="D1" value="112.08510867460308" />
+      <entry key="W1" value="150.00000038378397" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.5497375911140396E-4" />
-      <entry key="MS500" value="0.2041922477775057" />
-      <entry key="S2" value="0.6722174970763131" />
-      <entry key="S5" value="0.8531078318591295" />
-      <entry key="S10" value="0.9239283116500981" />
-      <entry key="S30" value="1.3233112247090548" />
-      <entry key="S60" value="3.147540280492235" />
-      <entry key="M2" value="6.559617928982445" />
-      <entry key="M5" value="14.657688069624395" />
-      <entry key="M10" value="40.352619421494275" />
-      <entry key="M15" value="78.2285092106669" />
-      <entry key="M30" value="205.30172995122464" />
-      <entry key="H1" value="408.72554474015465" />
-      <entry key="H2" value="707.6458078496546" />
-      <entry key="H4" value="1317.8976507940702" />
-      <entry key="D1" value="4022.1988068006717" />
-      <entry key="W1" value="5300.0682613953095" />
+      <entry key="MS100" value="0.03146736093935802" />
+      <entry key="MS500" value="0.5031283960014766" />
+      <entry key="S2" value="1.0747347300636145" />
+      <entry key="S5" value="2.108026517182317" />
+      <entry key="S10" value="4.522542446459927" />
+      <entry key="S30" value="10.424842695541725" />
+      <entry key="S60" value="13.628340102652734" />
+      <entry key="M2" value="17.576237349041673" />
+      <entry key="M5" value="31.556928971650027" />
+      <entry key="M10" value="57.55270063457182" />
+      <entry key="M15" value="81.21563885253593" />
+      <entry key="M30" value="140.11988489468152" />
+      <entry key="H1" value="271.41006433016764" />
+      <entry key="H2" value="551.894914941584" />
+      <entry key="H4" value="1147.2363782344214" />
+      <entry key="D1" value="4020.9365182066954" />
+      <entry key="W1" value="5476.74542518837" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -154,6 +161,7 @@
     "Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor": "Debug",
     "Gradle.aoc [:zip.sadan.solutions.y26.d4.CodeKt.main()].executor": "Debug",
     "Gradle.aoc [:zip.sadan.solutions.y26.d5.CodeKt.main()].executor": "Debug",
+    "Gradle.aoc [:zip.sadan.solutions.y26.d6.CodeKt.main()].executor": "Run",
     "Gradle.aoc [:zip.sadan.util.collections.set.RangeSetKt.main()].executor": "Run",
     "Gradle.day 1.executor": "Debug",
     "Gradle.day 15.executor": "Debug",

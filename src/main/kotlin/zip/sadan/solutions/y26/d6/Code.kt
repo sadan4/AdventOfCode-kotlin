@@ -61,7 +61,7 @@ class Code : Solution<TInput>() {
     @Solved("(31, 38)")
     override fun part2(input: TInput): Any? {
         val g = buildGraph(input);
-        val knownPoints = hashMapOf(
+        val knownPoints = linkedMapOf(
             g[1]!! to Coord(47, 30),
             g[2]!! to Coord(29, 59),
             g[3]!! to Coord(56, 35),
