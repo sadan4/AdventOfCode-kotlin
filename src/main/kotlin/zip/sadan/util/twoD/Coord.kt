@@ -59,6 +59,8 @@ class Coord(val x: Int, val y: Int) {
     operator fun component1(): Int = x
     operator fun component2(): Int = y
 
+    fun manhattanDistanceTo(other: Coord): Int = abs(x - other.x) + abs(y - other.y)
+
     fun withManhattanRadius(r: Int): Sequence<Coord> = sequence {
         require(r >= 0) { "negative radius" };
         val (x, y) = this@Coord;

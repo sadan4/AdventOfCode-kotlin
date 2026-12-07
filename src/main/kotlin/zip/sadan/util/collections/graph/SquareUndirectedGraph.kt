@@ -26,7 +26,7 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
             .next()
             .run {
                 val d = distMap[key]!!;
-                HashSet
+                LinkedHashSet
                     .newHashSet<Coord>(d * 4)
                     .apply {
                         for (c in value.withManhattanRadius(d)) {
@@ -34,15 +34,11 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
                         }
                     }
             }
-        val buf = ArrayList<Coord>();
         for ((node, coord) in it) {
-            buf.clear();
             val d = distMap[node]!!;
-            buf.ensureCapacity(d * 4)
-            for (c in coord.withManhattanRadius(d)) {
-                buf += c;
+            set.retainAll {
+                it.manhattanDistanceTo(coord) == d
             }
-            set.retainAll(buf)
             when (set.size) {
                 0 -> return null
                 1 -> return set
