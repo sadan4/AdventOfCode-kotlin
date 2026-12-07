@@ -5,6 +5,45 @@ abstract class Graph<N> : Collection<Node<N>> {
     protected val edges = mutableSetOf<Edge<N>>();
     protected val nodeMap = mutableMapOf<N, Node<N>>();
 
+    @PublishedApi
+    internal var indexedNodes: Array<Node<N>>? = null
+        private set
+
+    @PublishedApi
+    internal var relatedEdgeMap: Array<IntArray>? = null
+        private set
+
+    @PublishedApi
+    internal fun ensureIndexed(): Array<IntArray> {
+        relatedEdgeMap?.let {
+            return it
+        }
+        val nodeMap = nodes.toTypedArray();
+        for (i in nodeMap.indices) {
+            nodeMap[i].idx = i
+        }
+        val related = Array(nodeMap.size) { idx ->
+            nodeMap[idx]
+                .relatedNodes()
+                .map { it.idx }
+                .toList()
+                .toIntArray()
+        }
+        indexedNodes = nodeMap
+        relatedEdgeMap = related
+        return related
+    }
+
+    @PublishedApi
+    internal fun indexOf(node: Node<N>): Int {
+        ensureIndexed()
+        val i = node.idx;
+        require(indexedNodes!![i] === node) {
+            "not in this graph"
+        }
+        return i
+    }
+
     fun connect(from: N, to: N) = connect(from, to, 1.0)
     fun connect(from: N, to: N, weight: Double) {
         if (!(from in this && to in this)) {
@@ -38,8 +77,13 @@ abstract class Graph<N> : Collection<Node<N>> {
     }
 
     protected abstract fun mkEdge(from: Node<N>, to: Node<N>): Edge<N>;
-    protected open fun onMutate() {
 
+    /**
+     * implementers *MUST* call super()
+     */
+    protected open fun onMutate() {
+        indexedNodes = null;
+        relatedEdgeMap = null;
     }
 
     public abstract fun toDotRepr(): String;
@@ -145,29 +189,32 @@ abstract class Graph<N> : Collection<Node<N>> {
     }
 
     // FIXME: add preorder and postorder visit functions
-    fun <T : Any> bfs(start: Node<N>, handleNode: (Node<N>, Int) -> T?): T? {
-        run {
-            val t0 = handleNode(start, 0);
-            if (t0 != null) {
-                return t0;
-            }
+    inline fun <T : Any> bfs(start: Node<N>, handleNode: (Node<N>, Int) -> T?): T? {
+        val relMap = ensureIndexed();
+        val nodeMap = indexedNodes!!;
+        handleNode(start, 0)?.let {
+            return it;
         }
-        val q = ArrayDeque<Pair<Node<N>, Int>>();
-        val visited = HashSet<Node<N>>(size);
-        q.add(start to 0);
-        while (!q.isEmpty()) {
-            val [n, d] = q.removeFirst();
-            val nd = d + 1;
-            for (c in n.relatedNodes()) {
-                if (c in visited) {
+        // hand-roll arrayDeque to avoid foced boxing via generics
+        val queue = IntArray(size);
+        val depth = IntArray(size);
+        depth.fill(-1);
+        var head = 0;
+        var tail = 0;
+        depth[start.idx] = 0;
+        queue[tail++] = start.idx;
+        while (head != tail) {
+            val n = queue[head++];
+            val nd = depth[n] + 1;
+            for (c in relMap[n]) {
+                if (depth[c] != -1) {
                     continue;
                 }
-                visited += c;
-                val r = handleNode(c, nd);
-                if (r != null) {
-                    return r;
+                depth[c] = nd;
+                handleNode(nodeMap[c], nd)?.let {
+                    return it;
                 }
-                q.add(c to nd);
+                queue[tail++] = c;
             }
         }
         return null;

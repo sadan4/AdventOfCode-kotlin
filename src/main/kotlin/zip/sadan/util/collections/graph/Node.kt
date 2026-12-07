@@ -3,6 +3,9 @@ package zip.sadan.util.collections.graph
 class Node<N>(val v: N) {
     val relatedEdges = mutableSetOf<Edge<N>>();
 
+    @PublishedApi
+    internal var idx: Int = -1;
+
     fun hasOutgoingEdges(): Boolean = relatedEdges.any {
         !it.isDirected() || it.from == this
     }
