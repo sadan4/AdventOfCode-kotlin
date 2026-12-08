@@ -51,6 +51,7 @@ class Code : Solution<TInput>() {
         val cur = StringBuilder(p.seed);
         while (cur.length < p.start + p.len) {
             val toAppend = cur.substring(N..N + N)
+//            println(toAppend.map(p.seed::indexOf))
             cur.append(toAppend.reversed());
             ++N;
         }
@@ -80,7 +81,6 @@ class Code : Solution<TInput>() {
             val offset = idx - fci;
             final.append(seqBuf[offset.toInt()]);
         }
-        println()
         return final.toString();
     }
 }
