@@ -74,12 +74,11 @@ class Code : Solution<TInput>() {
         val buf = cur.toString()
         for (idx in p.start - 1..<p.start - 1 + p.len) {
             val seqNo = findSeqNo(p.seed.length.toLong(), idx)
-            val seqBuf = buf
-                .substring(seqNo.toInt() - 1..(seqNo.toInt() - 1) * 2)
-                .reversed();
+            // absolute index instead of copying seqNo-1..(seqNo-1)*2 and reversing then indexing by offset
+            val seqEnd = 2 * (seqNo - 1)
             val fci = (p.seed.length + sumSeq(seqNo - 1))
             val offset = idx - fci;
-            final.append(seqBuf[offset.toInt()]);
+            final.append(buf[(seqEnd - offset).toInt()]);
         }
         return final.toString();
     }
