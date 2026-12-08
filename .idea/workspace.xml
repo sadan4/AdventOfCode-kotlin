@@ -75,61 +75,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0283647406606424" />
-      <entry key="MS500" value="1.6022071498195727" />
-      <entry key="S2" value="3.1725290255748844" />
-      <entry key="S5" value="4.494887262947181" />
-      <entry key="S10" value="5.737791965102133" />
-      <entry key="S30" value="9.788366908128587" />
-      <entry key="S60" value="12.540146556962998" />
-      <entry key="M2" value="14.498681399226212" />
-      <entry key="M5" value="15.925428046213332" />
-      <entry key="M10" value="16.648944489611786" />
-      <entry key="M15" value="18.599212644166524" />
-      <entry key="M30" value="41.604049427749295" />
-      <entry key="H1" value="123.92332846346271" />
-      <entry key="H2" value="292.0176260207415" />
-      <entry key="H4" value="706.1461805620274" />
-      <entry key="D1" value="4564.330012335463" />
-      <entry key="W1" value="7881.999623331971" />
+      <entry key="MS100" value="1.0000001819442859" />
+      <entry key="MS500" value="1.0464552559009026" />
+      <entry key="S2" value="1.729647004536345" />
+      <entry key="S5" value="2.9096316861453846" />
+      <entry key="S10" value="3.973542592956256" />
+      <entry key="S30" value="5.436235461232884" />
+      <entry key="S60" value="7.634070174148851" />
+      <entry key="M2" value="11.669585359022873" />
+      <entry key="M5" value="17.019486281452192" />
+      <entry key="M10" value="19.86053213393517" />
+      <entry key="M15" value="22.465457620247598" />
+      <entry key="M30" value="45.16613405539998" />
+      <entry key="H1" value="126.2536979782142" />
+      <entry key="H2" value="293.6668968554189" />
+      <entry key="H4" value="706.8688363959844" />
+      <entry key="D1" value="4564.628794384679" />
+      <entry key="W1" value="7886.592438316778" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="3.62692782414089E-169" />
-      <entry key="S30" value="7.131727555299806E-57" />
-      <entry key="S60" value="8.498316883996442E-29" />
-      <entry key="M2" value="1.0169682957744258E-14" />
-      <entry key="M5" value="4.251312448169795E-6" />
-      <entry key="M10" value="0.004341108384413117" />
-      <entry key="M15" value="0.05187882798341328" />
-      <entry key="M30" value="0.8311279513205723" />
-      <entry key="H1" value="4.099188250646648" />
-      <entry key="H2" value="11.031930039271144" />
-      <entry key="H4" value="25.513856017110218" />
-      <entry key="D1" value="136.7149279832513" />
-      <entry key="W1" value="228.4189098744092" />
+      <entry key="MS100" value="3.848633208039294E-23" />
+      <entry key="MS500" value="3.288980545177217E-5" />
+      <entry key="S2" value="0.07572954127689017" />
+      <entry key="S5" value="0.3562100189201341" />
+      <entry key="S10" value="0.5968333259127995" />
+      <entry key="S30" value="0.8419462269870464" />
+      <entry key="S60" value="0.9175762785660091" />
+      <entry key="M2" value="0.9579020192932141" />
+      <entry key="M5" value="0.9829461954927077" />
+      <entry key="M10" value="0.9950610421645384" />
+      <entry key="M15" value="1.0402950904013386" />
+      <entry key="M30" value="1.7798714716347293" />
+      <entry key="H1" value="4.976626260496779" />
+      <entry key="H2" value="11.866996695292343" />
+      <entry key="H4" value="26.322891303911227" />
+      <entry key="D1" value="137.54410990505178" />
+      <entry key="W1" value="229.37812271344615" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9796591429717636" />
-      <entry key="MS500" value="1.5859613588869477" />
-      <entry key="S2" value="3.1626977856610208" />
-      <entry key="S5" value="4.4888649662874" />
-      <entry key="S10" value="5.733807690033945" />
-      <entry key="S30" value="9.786002940512324" />
-      <entry key="S60" value="12.538613470060813" />
-      <entry key="M2" value="14.497789856622681" />
-      <entry key="M5" value="15.925038496900598" />
-      <entry key="M10" value="16.652877690754714" />
-      <entry key="M15" value="18.649618851812527" />
-      <entry key="M30" value="42.42701990483711" />
-      <entry key="H1" value="128.00572251197593" />
-      <entry key="H2" value="303.0282106075788" />
-      <entry key="H4" value="731.633122935455" />
-      <entry key="D1" value="4701.0169100292715" />
-      <entry key="W1" value="8110.411706845888" />
+      <entry key="MS100" value="0.9012506323708422" />
+      <entry key="MS500" value="1.0241808288740475" />
+      <entry key="S2" value="1.6868934252936112" />
+      <entry key="S5" value="3.026286879973699" />
+      <entry key="S10" value="4.350800236187772" />
+      <entry key="S30" value="6.166697469404426" />
+      <entry key="S60" value="8.489393997455066" />
+      <entry key="M2" value="12.594413288641412" />
+      <entry key="M5" value="17.988642980995444" />
+      <entry key="M10" value="20.84842174207458" />
+      <entry key="M15" value="23.499876356335758" />
+      <entry key="M30" value="46.93602967118968" />
+      <entry key="H1" value="131.2128775523135" />
+      <entry key="H2" value="305.51229094739216" />
+      <entry key="H4" value="733.1647275452658" />
+      <entry key="D1" value="4702.144861063302" />
+      <entry key="W1" value="8115.963729038385" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -437,6 +437,9 @@
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/aoc$CodeKt.exec" NAME="CodeKt Coverage Results" MODIFIED="1796718660026" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="jacoco" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

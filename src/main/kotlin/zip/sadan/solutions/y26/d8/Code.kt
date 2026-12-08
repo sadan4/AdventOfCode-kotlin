@@ -66,6 +66,7 @@ class Code : Solution<TInput>() {
         var cur = StringBuilder(p.seed);
         var N = 0;
         val maxSeqNo = findSeqNo(p.seed.length.toLong(), p.start - 2 + p.len)
+        cur.ensureCapacity((maxSeqNo * 2 + 2).toInt())
         while (cur.length < (maxSeqNo * 2) + 1) {
             val toAppend = cur.substring(N..N + N)
             cur.append(toAppend.reversed())
