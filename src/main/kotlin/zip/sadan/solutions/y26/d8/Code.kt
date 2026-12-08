@@ -8,6 +8,7 @@ import zip.sadan.util.math.solveQuadratic
 import java.io.File
 import kotlin.math.ceil
 import kotlin.math.max
+import kotlin.text.map
 
 private typealias TInput = List<String>
 
@@ -24,9 +25,15 @@ private fun findSeqNo(seedLen: Long, idx: Long): Long {
     return ceil(solveQuadratic(1.0, 1.0, (-2 * n).toDouble()).max()).toLong()
 }
 
+private fun sumSeq(n: Long): Long = n * (n + 1) / 2;
+
 class Code : Solution<TInput>() {
     override val year: Number = 26
     override val day: Number = 8
+
+    init {
+        check(sumSeq(10L) == 55L);
+    }
 
     private fun TInput.parse(): Params = Params(
         seed = this[0]
@@ -41,21 +48,40 @@ class Code : Solution<TInput>() {
     override fun part1(input: TInput): Any? {
         val p = input.parse();
         var N = 0;
-        var cur = p.seed;
+        val cur = StringBuilder(p.seed);
         while (cur.length < p.start + p.len) {
             val toAppend = cur.substring(N..N + N)
-            println(toAppend.map(p.seed::indexOf))
-            cur += toAppend.reversed()
+            cur.append(toAppend.reversed());
             ++N;
         }
         return cur.substring(p.start.toInt() - 1..<p.start.toInt() - 1 + p.len);
     }
 
-    @UseFile("test.txt")
+    @Solved("frwhsgfdqfrwgsdh")
     override fun part2(input: TInput): Any? {
         val p = input.parse();
-        println(findSeqNo(p.seed.length.toLong(), p.start - 2 + p.len))
-        return null
+        p.start += 100000000000000;
+        val final = StringBuilder(p.len);
+        var cur = StringBuilder(p.seed);
+        var N = 0;
+        val maxSeqNo = findSeqNo(p.seed.length.toLong(), p.start - 2 + p.len)
+        while (cur.length < (maxSeqNo * 2) + 1) {
+            val toAppend = cur.substring(N..N + N)
+            cur.append(toAppend.reversed())
+            ++N;
+        }
+        val buf = cur.toString()
+        for (idx in p.start - 1..<p.start - 1 + p.len) {
+            val seqNo = findSeqNo(p.seed.length.toLong(), idx)
+            val seqBuf = buf
+                .substring(seqNo.toInt() - 1..(seqNo.toInt() - 1) * 2)
+                .reversed();
+            val fci = (p.seed.length + sumSeq(seqNo - 1))
+            val offset = idx - fci;
+            final.append(seqBuf[offset.toInt()]);
+        }
+        println()
+        return final.toString();
     }
 }
 
