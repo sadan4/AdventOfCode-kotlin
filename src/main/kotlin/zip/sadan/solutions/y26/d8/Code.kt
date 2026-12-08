@@ -62,26 +62,32 @@ class Code : Solution<TInput>() {
     override fun part2(input: TInput): Any? {
         val p = input.parse();
         p.start += 100000000000000;
-        val final = StringBuilder(p.len);
-        var cur = StringBuilder(p.seed);
+        val final = ByteArray(p.len);
+        var finalSize = 0;
         var N = 0;
         val maxSeqNo = findSeqNo(p.seed.length.toLong(), p.start - 2 + p.len)
-        cur.ensureCapacity((maxSeqNo * 2 + 2).toInt())
-        while (cur.length < (maxSeqNo * 2) + 1) {
-            val toAppend = cur.substring(N..N + N)
-            cur.append(toAppend.reversed())
+        // it's faster to allocate 2x what we need and not break early
+        // than to add a break in the hot loop
+        val buf = ByteArray(maxSeqNo.toInt() * 4);
+        var size = 0;
+        for (b in p.seed.toByteArray(Charsets.US_ASCII)) {
+            buf[size++] = b;
+        }
+        while (size < (maxSeqNo * 2) + 1) {
+            for (i in N + N downTo N) {
+                buf[size++] = buf[i];
+            }
             ++N;
         }
-        val buf = cur.toString()
         for (idx in p.start - 1..<p.start - 1 + p.len) {
             val seqNo = findSeqNo(p.seed.length.toLong(), idx)
             // absolute index instead of copying seqNo-1..(seqNo-1)*2 and reversing then indexing by offset
             val seqEnd = 2 * (seqNo - 1)
             val fci = (p.seed.length + sumSeq(seqNo - 1))
             val offset = idx - fci;
-            final.append(buf[(seqEnd - offset).toInt()]);
+            final[finalSize++] = buf[(seqEnd - offset).toInt()];
         }
-        return final.toString();
+        return String(final);
     }
 }
 
