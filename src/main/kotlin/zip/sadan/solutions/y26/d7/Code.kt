@@ -1,8 +1,11 @@
 package zip.sadan.solutions.y26.d7
 
+import com.microsoft.z3.IntNum
 import zip.sadan.Solution
 import zip.sadan.util.collections.graph.DirectedGraph
 import zip.sadan.util.debug.Solved
+import zip.sadan.util.math.z3.Z3Context
+import zip.sadan.util.math.z3.z3
 import zip.sadan.util.regex.capture
 import zip.sadan.util.twoD.Coord
 import kotlin.math.max
@@ -47,14 +50,13 @@ class Code : Solution<TInput>() {
 
     @Solved("(14174, 16656)")
     override fun part1(input: TInput): Any? {
-        // happens to work for our input, got lucky
+        // happens to work for our input(some have duplicate LHS entries), got lucky
         val p = input
             .parse()
             .toMap();
         val resolved = HashMap<String, Coord>();
         fun resolve(node: String): Coord = resolved.getOrPut(node) {
-            val i = p[node]!!
-            when (i) {
+            when (val i = p[node]!!) {
                 is Abs -> i.pos
                 is Between -> {
                     val a = resolve(i.a)
@@ -71,171 +73,54 @@ class Code : Solution<TInput>() {
         return resolve("SHOVEL")
     }
 
+    @Solved("(11427, 19352)")
     override fun part2(input: TInput): Any? {
-        val p = input
-            .parse()
-            .fold(mutableMapOf<String, ArrayList<Rule>>()) { acc, (id, rule) ->
-                acc.getOrPut(id, ::ArrayList) += rule;
-                acc
-            };
-        goAgain@ while (true) {
-            for (v in p.values) {
-                val a = ArrayList<Pair<String, String>>();
-                doRename@ for (i in v) {
-                    when (i) {
-                        is Abs -> {}
-                        is Between -> {
-                            for (j in v) {
-                                j as? Between ?: continue;
-                                if (i.a == j.a && i.b != j.b) {
-                                    a += i.b to j.b;
-                                    break@doRename;
-                                } else if (i.b == j.b && i.a != j.a) {
-                                    a += i.a to j.a;
-                                    break@doRename;
-                                }
-                            }
-                        }
-
-                        is Delta -> {
-                            for (j in v) {
-                                j as? Delta ?: continue;
-                                if (i.d == j.d && i.from != j.from) {
-                                    a += i.from to j.from;
-                                    break@doRename;
-                                }
-                            }
-                        }
+        val p = input.parse()
+        var x = 0;
+        var y = 0;
+        z3 {
+            for ([lhsStr, rhs] in p) {
+                val lhs = mkVar(lhsStr)
+                when (rhs) {
+                    is Abs -> {
+                        add(lhs eq rhs.pos.x)
                     }
-                }
-                if (a.isNotEmpty()) {
-                    check(a.size == 1);
-                    val [a, b] = a[0];
-                    if (p[b]?.isNotEmpty() == true) {
-                        p.getOrPut(a, ::ArrayList) += p[b]!!;
+
+                    is Between -> {
+                        // lhs == (a + b) / 2
+                        // rearrange to avoid division
+                        add(lhs * 2 eq mkVar(rhs.a) + mkVar(rhs.b))
                     }
-                    p.remove(b);
-                    for (v in p.values.flatten()) {
-                        when (v) {
-                            is Abs -> {}
-                            is Between -> {
-                                if (v.a == b) {
-                                    v.a = a
-                                }
-                                if (v.b == b) {
-                                    v.b = a
-                                }
-                            }
 
-                            is Delta -> {
-                                if (v.from == b) {
-                                    v.from = a
-                                }
-                            }
-                        }
-                    }
-                    continue@goAgain;
-                }
-            }
-            break;
-        }
-        val reverseRuleMap = HashMap<String, ArrayList<Pair<String, Op>>>();
-        for ([id, rule] in input.parse()) {
-            when (rule) {
-                is Abs -> {}
-                is Between -> {
-                    reverseRuleMap.getOrPut(rule.a, ::ArrayList) += id to rule;
-                    reverseRuleMap.getOrPut(rule.b, ::ArrayList) += id to rule;
-                }
-
-                is Delta -> {
-                    reverseRuleMap.getOrPut(rule.from, ::ArrayList) += id to rule;
-                }
-            }
-        }
-        val resolved = HashMap<String, Coord>();
-
-        fun tryResolve(node: String): Coord? = resolved.getOrPut(node) {
-            val i = p[node]
-                ?.asSequence()
-                ?.minBy {
-                    if (it is Abs) {
-                        0
-                    } else {
-                        1
-                    }
-                } ?: return null;
-            return@getOrPut when (i) {
-                is Abs -> i.pos
-                is Between -> {
-                    val a = tryResolve(i.a) ?: return null;
-                    val b = tryResolve(i.b) ?: return null;
-                    (a + b) / 2
-                }
-
-                is Delta -> {
-                    val o = tryResolve(i.from) ?: return null;
-                    o + i.d
-                }
-            }
-        }
-        for (k in p.keys) {
-            tryResolve(k)
-        }
-        val unresolvedKeys = LinkedHashSet<String>();
-        for (k in p.keys) {
-            if (k !in resolved) {
-                unresolvedKeys += k;
-            }
-        }
-        var prevSize = unresolvedKeys.size + 1;
-        while (unresolvedKeys.isNotEmpty()) {
-            if (unresolvedKeys.size == prevSize) {
-                return "cycle detected";
-            }
-            prevSize = unresolvedKeys.size;
-            val toAdd = HashSet<String>();
-            for (k in unresolvedKeys) {
-                if (tryResolve(k) != null) {
-                    toAdd += k;
-                    continue;
-                }
-                for ([lhs, op] in reverseRuleMap[k] ?: continue) {
-                    when (op) {
-                        is Between -> {
-                            val (a, b) = op;
-                            val lhs = tryResolve(lhs) ?: continue;
-                            if (k == a) {
-                                val cb = tryResolve(b) ?: continue;
-                                val ca = lhs - (cb - lhs);
-                                resolved[k] = cb
-                                toAdd += k;
-                            } else {
-                                check(k == b);
-                                val ca = tryResolve(a) ?: continue;
-                                val cb = lhs + (lhs - ca);
-                                resolved[k] = cb;
-                                toAdd += k;
-                            }
-                            break
-                        }
-
-                        is Delta -> {
-                            val (d, ok) = op;
-                            check(ok == k);
-                            val o = tryResolve(lhs) ?: continue;
-                            resolved[k] = o - d;
-                            toAdd += k;
-                            break;
-                        }
+                    is Delta -> {
+                        add(lhs eq mkVar(rhs.from) + rhs.d.x)
                     }
                 }
             }
-            unresolvedKeys.removeAll(toAdd);
+            x = solveInt("X")!!;
         }
+            .close()
+        z3 {
+            for ([lhsStr, rhs] in p) {
+                val lhs = mkVar(lhsStr)
+                when (rhs) {
+                    is Abs -> {
+                        add(lhs eq rhs.pos.y)
+                    }
 
+                    is Between -> {
+                        add(lhs eq (mkVar(rhs.a) + mkVar(rhs.b)) / 2)
+                    }
 
-        return resolved["X"]
+                    is Delta -> {
+                        add(lhs eq mkVar(rhs.from) + rhs.d.y)
+                    }
+                }
+            }
+            y = solveInt("X")!!;
+        }
+            .close()
+        return Coord(x, y);
     }
 }
 
