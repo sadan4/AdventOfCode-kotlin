@@ -2,7 +2,11 @@ package zip.sadan.util.collections.graph
 
 import zip.sadan.util.twoD.Coord
 
+/** undirected graph laid out as a 4-connected rectangular grid with no gaps. */
 class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
+    /**
+     * the corners of the grid
+     */
     fun corners(): List<Node<N>> {
         val corners = nodes.filter {
             it.relatedEdges.size == 2
@@ -13,6 +17,12 @@ class SquareUndirectedGraph<N> : UndirectedGraph<N>() {
         return corners;
     }
 
+    /**
+     * finds the coordinate of [goal] from the known coordinates in [points], distance is measured as 1 per edge.
+     * every point must reach [goal].
+     *
+     * returns the first unique candidate without checking the remaining points!
+     */
     fun triangulate(
         points: Map<Node<N>, Coord>,
         goal: Node<N>,

@@ -1,5 +1,8 @@
 package zip.sadan.util.collections.graph
 
+/**
+ * A graph keyed by node value: each [N] maps to a [Node].
+ */
 abstract class Graph<N> : Collection<Node<N>> {
     protected val nodes = mutableSetOf<Node<N>>();
     protected val edges = mutableSetOf<Edge<N>>();
@@ -13,6 +16,10 @@ abstract class Graph<N> : Collection<Node<N>> {
     internal var relatedEdgeMap: Array<IntArray>? = null
         private set
 
+    /**
+     * Assigns each node a dense [Node.idx] and returns its neighbor indices, ignoring direction and self-loops.
+     * Cached until the next mutation.
+     */
     @PublishedApi
     internal fun ensureIndexed(): Array<IntArray> {
         relatedEdgeMap?.let {
@@ -44,6 +51,10 @@ abstract class Graph<N> : Collection<Node<N>> {
         return i
     }
 
+    /**
+     * Both values must already be nodes. Edge equality ignores weight, so reconnecting
+     * an existing pair keeps the original edge and drops the new [weight].
+     */
     fun connect(from: N, to: N) = connect(from, to, 1.0)
     fun connect(from: N, to: N, weight: Double) {
         if (!(from in this && to in this)) {
@@ -54,12 +65,12 @@ abstract class Graph<N> : Collection<Node<N>> {
         val edge = mkEdge(nFrom, nTo);
         edge.weight = weight;
         edges.add(edge)
-        // it's a set so this shouldn't matter if it's already connected
         nFrom.relatedEdges.add(edge);
         nTo.relatedEdges.add(edge);
         onMutate()
     };
 
+    /** No-op if [node] already exists; see [addNewNode] for the strict version. */
     fun addNode(node: N) {
         if (node !in this) {
             addNewNode(node)
@@ -79,7 +90,7 @@ abstract class Graph<N> : Collection<Node<N>> {
     protected abstract fun mkEdge(from: Node<N>, to: Node<N>): Edge<N>;
 
     /**
-     * implementers *MUST* call super()
+     * Drops the index cache used by [bfs]. Implementers *MUST* call super().
      */
     protected open fun onMutate() {
         indexedNodes = null;
@@ -90,6 +101,9 @@ abstract class Graph<N> : Collection<Node<N>> {
 
     fun edgeIterator(): Iterator<Edge<N>> = edges.iterator();
 
+    /**
+     * True if every node is reachable from every other, ignoring direction.
+     */
     fun isOneNetwork(): Boolean {
         val visited = mutableSetOf<Node<N>>();
         fun visit(node: Node<N>) {
@@ -104,6 +118,7 @@ abstract class Graph<N> : Collection<Node<N>> {
         return visited.size == nodes.size;
     }
 
+    /** Connected components, ignoring direction. Recursive, like [isOneNetwork]. */
     fun networks(): List<Network<N>> {
         val visited = mutableSetOf<Node<N>>();
         val networks = ArrayList<Network<N>>();
@@ -129,44 +144,6 @@ abstract class Graph<N> : Collection<Node<N>> {
         return networks;
     }
 
-    fun numUniquePathsBetween(start: N, end: N): Long = numUniquePathsBetween(this[start]!!, this[end]!!);
-    fun numUniquePathsBetween(start: Node<N>, end: Node<N>): Long = numUniquePathsBetween(start) {
-        it == end
-    }
-
-    fun numUniquePathsBetween(start: N, isEnd: (Node<N>) -> Boolean): Long =
-        numUniquePathsBetween(this[start]!!, isEnd);
-
-    fun numUniquePathsBetween(start: Node<N>, isEnd: (Node<N>) -> Boolean): Long {
-        var count = 0L;
-        val cache = HashMap<Node<N>, Long>();
-        fun dfs(stack: HashSet<Node<N>>, parent: Node<N>) {
-            val b4 = count;
-            for (node in parent.children()) {
-                if (stack.contains(node)) {
-                    continue;
-                }
-                if (node in cache) {
-                    count += cache[node]!!
-                    continue;
-                }
-                if (isEnd(node)) {
-                    ++count;
-                } else {
-                    stack.add(node);
-                    dfs(stack, node);
-                    stack.remove(node);
-                }
-            }
-            cache[parent] = count - b4;
-        }
-        if (isEnd(start)) {
-            return 1;
-        }
-        dfs(hashSetOf(start), start)
-        return count;
-    }
-
     operator fun get(node: N): Node<N>? = nodeMap[node];
 
     @JvmName("containsValue")
@@ -189,13 +166,17 @@ abstract class Graph<N> : Collection<Node<N>> {
     }
 
     // FIXME: add preorder and postorder visit functions
+    /**
+     * Breadth first search from [start], ignoring direction. [handleNode] gets each node with its depth from [start]
+     * (start is 0); the first non-null result stops the search and is returned.
+     */
     inline fun <T : Any> bfs(start: Node<N>, handleNode: (Node<N>, Int) -> T?): T? {
         val relMap = ensureIndexed();
         val nodeMap = indexedNodes!!;
         handleNode(start, 0)?.let {
             return it;
         }
-        // hand-roll arrayDeque to avoid foced boxing via generics
+        // hand-roll arrayDeque to avoid forced boxing via generics
         val queue = IntArray(size);
         val depth = IntArray(size);
         depth.fill(-1);
@@ -220,6 +201,7 @@ abstract class Graph<N> : Collection<Node<N>> {
         return null;
     }
 
+    /** Removes [node] and every edge touching it. */
     fun remove(node: Node<N>) {
         check(node in this) {
             "node($node) not in this graph"

@@ -3,6 +3,9 @@ package zip.sadan.util.math
 // https://en.wikipedia.org/wiki/Exponentiation_by_squaring
 // https://stackoverflow.com/a/101613
 
+/**
+ * raise [base] to [exp]
+ */
 fun pow(base: Long, exp: Int): Long {
     var b = base;
     var result = 1L;
@@ -20,6 +23,9 @@ fun pow(base: Long, exp: Int): Long {
     return result;
 }
 
+/**
+ * raise [base] to [exp]
+ */
 fun pow(base: Int, exp: Int): Int {
     var b = base;
     var result = 1;

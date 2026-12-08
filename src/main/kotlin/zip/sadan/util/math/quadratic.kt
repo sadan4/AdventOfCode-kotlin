@@ -3,7 +3,9 @@ package zip.sadan.util.math
 import kotlin.math.sqrt
 
 /**
- * solves a quadratc equation given the coefficients a, b and c
+ * solves a quadratic equation given the coefficients [a], [b] and [c]
+ *
+ * [Pair.first] is the positive answer, [Pair.second] is the negative answer
  */
 fun solveQuadratic(a: Double, b: Double, c: Double): Pair<Double, Double> {
     // x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}

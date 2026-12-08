@@ -123,7 +123,7 @@ open class RangeMap<K, V>
     }
 
     private fun removeAllIn(rng: ClosedRange<K>) {
-        var s = rng.start;
+        val s = rng.start;
         var e: K? = rng.endInclusive;
         map.remove(s);
         while (e != null && e > s) {
@@ -136,11 +136,9 @@ open class RangeMap<K, V>
         val sb = StringBuilder();
         sb.append("RangeMap(");
         sb.append(
-            iterator()
-                .map { [rng, v] ->
-                    "$rng -> $v"
-                }
-                .joinToString()
+            iterator().joinToString { [rng, v] ->
+                "$rng -> $v"
+            }
         )
         sb.append(")")
         return sb.toString()

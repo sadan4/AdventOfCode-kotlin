@@ -1,7 +1,10 @@
 package zip.sadan.util.input
 
-fun makeLines(x: String): List<String> {
-    return x.split("\n").dropLastWhile {
+/**
+ * split [x] by lines, dropping blank lines at the end
+ */
+fun makeLines(x: String): List<String> = x
+    .split("\n")
+    .dropLastWhile {
         it.isEmpty()
     }
-}

@@ -1,5 +1,8 @@
 package zip.sadan.util.collections.graph
 
+/**
+ * Throw when a cycle is detected in a graph in an algorthim that caannot handle cycles
+ */
 class CycleException private constructor(msg: String) : Exception(msg) {
     var a: Node<*>? = null
         private set

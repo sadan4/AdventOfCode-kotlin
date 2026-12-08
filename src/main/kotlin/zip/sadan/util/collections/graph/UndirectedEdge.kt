@@ -1,5 +1,8 @@
 package zip.sadan.util.collections.graph
 
+/**
+ * a connection between two nodes where the order does not matter `UndirectedEdge(a, b) == UndirectedEdge(b, a)`
+ */
 class UndirectedEdge<N>(a: Node<N>, b: Node<N>) : Edge<N>(a, b) {
     override fun isDirected(): Boolean = false
 

@@ -1,6 +1,12 @@
 package zip.sadan.util.collections.graph
 
+/**
+ * a [Graph] where edges go both ways
+ *
+ * SEE: [DirectedGraph]
+ */
 open class UndirectedGraph<N>() : Graph<N>() {
+    /** Adds each distinct value from [nodes] as an unconnected node. */
     constructor(nodes: Iterator<N>) : this() {
         for (n in nodes) {
             if (n !in this) {
@@ -26,6 +32,10 @@ open class UndirectedGraph<N>() : Graph<N>() {
         return sb.toString();
     }
 
+    /**
+     * bfs depth count from [goal] to every node. indexed by [Node.idx].
+     * unreachable nodes get -1.
+     */
     fun makeDistMap(goal: Node<N>): IntArray {
         val relMap = ensureIndexed();
         val size = this.size;

@@ -5,15 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/set/RangeSet.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y25/d5/Code.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/IntRangeMap.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/LongRangeMap.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/CycleException.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/CycleException.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/DirectedEdge.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/DirectedEdge.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/DirectedGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/DirectedGraph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Edge.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Edge.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/SquareUndirectedGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/SquareUndirectedGraph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/UndirectedEdge.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/UndirectedEdge.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/UndirectedGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/UndirectedGraph.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/set/IntRangeSet.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/set/LongRangeSet.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/IntRangeMapTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/zip/sadan/util/collections/map/RangeMapTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/input/makeLines.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/input/makeLines.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/digits.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/digits.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/pow.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/pow.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/quadratic.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/quadratic.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,61 +88,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000004389281139" />
-      <entry key="S2" value="1.0352412136221985" />
-      <entry key="S5" value="1.396981505545336" />
-      <entry key="S10" value="2.0193156675712287" />
-      <entry key="S30" value="4.224430735780622" />
-      <entry key="S60" value="9.814851728308305" />
-      <entry key="M2" value="21.861593110548714" />
-      <entry key="M5" value="47.94203456903558" />
-      <entry key="M10" value="75.8356954588142" />
-      <entry key="M15" value="98.86290670563679" />
-      <entry key="M30" value="169.6408417803234" />
-      <entry key="H1" value="298.6468095469396" />
-      <entry key="H2" value="509.0683199433334" />
-      <entry key="H4" value="927.0477358274569" />
-      <entry key="D1" value="4803.697418833114" />
-      <entry key="W1" value="8352.141426070635" />
+      <entry key="MS100" value="1.0000008519043495" />
+      <entry key="MS500" value="1.1328165842751048" />
+      <entry key="S2" value="3.682833097023836" />
+      <entry key="S5" value="6.975650912688934" />
+      <entry key="S10" value="10.023552087282823" />
+      <entry key="S30" value="20.403268515856947" />
+      <entry key="S60" value="33.671419214233424" />
+      <entry key="M2" value="55.05587574105478" />
+      <entry key="M5" value="93.69656761771445" />
+      <entry key="M10" value="133.97389196622157" />
+      <entry key="M15" value="167.04610875089105" />
+      <entry key="M30" value="252.5403864448669" />
+      <entry key="H1" value="396.8078372651958" />
+      <entry key="H2" value="626.2993393170798" />
+      <entry key="H4" value="1055.5200225561957" />
+      <entry key="D1" value="4947.898932098856" />
+      <entry key="W1" value="8563.052565806229" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="8.631115766541965E-201" />
-      <entry key="S2" value="9.638661652457688E-51" />
-      <entry key="S5" value="9.85386695391795E-21" />
-      <entry key="S10" value="9.926664572714216E-11" />
-      <entry key="S30" value="4.630224436292351E-4" />
-      <entry key="S60" value="0.021549370203345682" />
-      <entry key="M2" value="0.15229678755128467" />
-      <entry key="M5" value="0.5908457886696973" />
-      <entry key="M10" value="1.106555183037508" />
-      <entry key="M15" value="1.618965962807792" />
-      <entry key="M30" value="3.705464264824437" />
-      <entry key="H1" value="8.353252154011116" />
-      <entry key="H2" value="16.686796089542415" />
-      <entry key="H4" value="32.03228059283841" />
-      <entry key="D1" value="146.27423763207153" />
-      <entry key="W1" value="245.1804896827123" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.1887447686674371E-158" />
+      <entry key="S10" value="1.0902957253275084E-79" />
+      <entry key="S30" value="4.77729833784169E-27" />
+      <entry key="S60" value="6.921890782650862E-14" />
+      <entry key="M2" value="2.7295171217571596E-7" />
+      <entry key="M5" value="0.002970517918688227" />
+      <entry key="M10" value="0.0784606845218828" />
+      <entry key="M15" value="0.27734716370621754" />
+      <entry key="M30" value="1.5336831093874939" />
+      <entry key="H1" value="5.374054841457034" />
+      <entry key="H2" value="13.384316882775584" />
+      <entry key="H4" value="28.687948049926113" />
+      <entry key="D1" value="143.61058376094155" />
+      <entry key="W1" value="244.53763557143367" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.037681494615336264" />
-      <entry key="MS500" value="0.5190700358365966" />
-      <entry key="S2" value="0.8804577974073294" />
-      <entry key="S5" value="1.3080129630464172" />
-      <entry key="S10" value="1.946176683010312" />
-      <entry key="S30" value="4.155747982596032" />
-      <entry key="S60" value="9.741077769046536" />
-      <entry key="M2" value="21.902259983726545" />
-      <entry key="M5" value="48.43422707143118" />
-      <entry key="M10" value="76.86315202735031" />
-      <entry key="M15" value="100.41268626179323" />
-      <entry key="M30" value="173.28769126048525" />
-      <entry key="H1" value="306.95002882538796" />
-      <entry key="H2" value="525.7136623226072" />
-      <entry key="H4" value="959.042942041216" />
-      <entry key="D1" value="4949.941717912994" />
-      <entry key="W1" value="8597.314612022998" />
+      <entry key="MS100" value="0.8467460894490086" />
+      <entry key="MS500" value="1.0974634676555972" />
+      <entry key="S2" value="3.6595617525094877" />
+      <entry key="S5" value="6.9477918871660265" />
+      <entry key="S10" value="9.983779172895089" />
+      <entry key="S30" value="20.361270461163343" />
+      <entry key="S60" value="33.63665668096098" />
+      <entry key="M2" value="55.02867808055009" />
+      <entry key="M5" value="93.68096945638746" />
+      <entry key="M10" value="134.034203275014" />
+      <entry key="M15" value="167.30177941095357" />
+      <entry key="M30" value="254.04379215247192" />
+      <entry key="H1" value="402.14631042173954" />
+      <entry key="H2" value="639.6485953687106" />
+      <entry key="H4" value="1084.17382999171" />
+      <entry key="D1" value="5091.479961713258" />
+      <entry key="W1" value="8807.582893713172" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

@@ -2,6 +2,9 @@ package zip.sadan.util.collections.graph
 
 import java.util.Objects
 
+/**
+ * an [Edge] where the order of nodes matters
+ */
 class DirectedEdge<N>(from: Node<N>, to: Node<N>) : Edge<N>(from, to) {
     override fun isDirected(): Boolean = true
     override fun equals(other: Any?): Boolean {
