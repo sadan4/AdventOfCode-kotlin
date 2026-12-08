@@ -1,51 +1,49 @@
 package zip.sadan.util.collections.map
 
-import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
-private fun IntRangeMap<String>.render(origin: Int, len: Int): String =
+private fun RangeMap<Int, String>.render(origin: Int, len: Int): String =
     (0 until len)
         .map { this[origin + it]?.single() ?: '.' }
         .joinToString("")
 
-private fun IntRangeMap<String>.assertLayout(origin: Int, layout: String) {
+private fun RangeMap<Int, String>.assertLayout(origin: Int, layout: String) {
     val actual = render(origin, layout.length)
     assertEquals(layout, actual, "layout starting at key $origin")
 }
 
-private fun IntRangeMap<String>.entries(): List<String> =
+private fun RangeMap<Int, String>.entries(): List<String> =
     iterator()
         .map { (rng, v) -> "${rng.start}..<${rng.endExclusive}=$v" }
         .toList()
 
-class IntRangeMapTest {
+class RangeMapTest {
     @Test
     fun `iterator yields ranges in order`() {
-        assertEquals(emptyList(), IntRangeMap<String>().entries(), "empty map")
+        assertEquals(emptyList(), RangeMap<Int, String>().entries(), "empty map")
 
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[3..5] = "a";
             assertEquals(listOf("3..<6=a"), entries(), "single range")
         }
 
         // adjacent ranges share a boundary key
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[5..9] = "b";
             this[2..4] = "a";
             assertEquals(listOf("2..<5=a", "5..<10=b"), entries(), "adjacent ranges")
         }
 
         // split one range into three
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[0..9] = "a";
             this[3..5] = "b";
             assertEquals(listOf("0..<3=a", "3..<6=b", "6..<10=a"), entries(), "split range")
         }
 
         // overwritten ranges disappear
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..3] = "a";
             this[6..7] = "b";
             this[1..9] = "c";
@@ -56,7 +54,7 @@ class IntRangeMapTest {
         //   key:  0123456789
         //   a:      aa
         //   b:          bb
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..3] = "a";
             this[6..7] = "b";
             assertEquals(listOf("2..<4=a", "6..<8=b"), entries(), "ranges with gap")
@@ -70,7 +68,7 @@ class IntRangeMapTest {
         //   a:      aa
         //   a:        aa
         //   a:          aa
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..3] = "a";
             this[4..5] = "a";
             this[6..7] = "a";
@@ -81,7 +79,7 @@ class IntRangeMapTest {
         //   a:      aa
         //   a:          aa
         //   a:        aa
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..3] = "a";
             this[6..7] = "a";
             this[4..5] = "a";
@@ -91,7 +89,7 @@ class IntRangeMapTest {
         //   a:    aaaaaaaaaa
         //   a:       aa
         //   =     aaaaaaaaaa  (one range)
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[0..9] = "a";
             this[3..4] = "a";
             assertEquals(listOf("0..<10=a"), entries(), "same value inside");
@@ -101,7 +99,7 @@ class IntRangeMapTest {
         //   a:        aaaaaa
         //   a:       aaa
         //   =        aaaaaaa  (one range)
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[4..9] = "a";
             this[3..5] = "a";
             assertEquals(listOf("3..<10=a"), entries(), "same value overlapping start");
@@ -112,7 +110,7 @@ class IntRangeMapTest {
         //   a:            aa
         //   a:      aaaaaaa
         //   =      aaaaaaaaa  (one range)
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[1..2] = "a";
             this[8..9] = "a";
             this[2..8] = "a";
@@ -122,7 +120,7 @@ class IntRangeMapTest {
 
     @Test
     fun `string repr`() {
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[3..5] = "a";
             this[5..9] = "b";
             this[1000..2000] = "b";
@@ -136,7 +134,7 @@ class IntRangeMapTest {
     fun `basic lookup works`() {
         val rng = 3..5;
         val v = "foobar";
-        val map = IntRangeMap<String>();
+        val map = RangeMap<Int, String>();
         map[rng] = v;
         for (i in rng) {
             assert(map[i] == v) {
@@ -153,7 +151,7 @@ class IntRangeMapTest {
         //   a:      aaaa
         //   b:      bbbb
         //   =     ..bbbb....
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..5] = "a";
             this[2..5] = "b";
             assertLayout(0, "..bbbb....");
@@ -164,7 +162,7 @@ class IntRangeMapTest {
         //   b:          bb
         //   c:     ccccccccc
         //   =     .ccccccccc..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..3] = "a";
             this[6..7] = "b";
             assertLayout(0, "..aa..bb....");
@@ -176,7 +174,7 @@ class IntRangeMapTest {
         //   a:        aaaaa
         //   b:      bbbb
         //   =     ..bbbbaaa...
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[4..8] = "a";
             this[2..5] = "b";
             assertLayout(0, "..bbbbaaa...");
@@ -186,7 +184,7 @@ class IntRangeMapTest {
         //   a:      aaaaa
         //   b:         bbbbb
         //   =     ..aaabbbbb..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..6] = "a";
             this[5..9] = "b";
             assertLayout(0, "..aaabbbbb..");
@@ -197,7 +195,7 @@ class IntRangeMapTest {
         //   b:           bbbb
         //   c:       ccccc
         //   =     .aacccccbbb.
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[1..4] = "a";
             this[7..10] = "b";
             this[3..7] = "c";
@@ -212,7 +210,7 @@ class IntRangeMapTest {
         //   a:    aaaaaaaaaa
         //   b:       bbb
         //   =     aaabbbaaaa..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[0..9] = "a";
             this[3..5] = "b";
             assertLayout(0, "aaabbbaaaa..");
@@ -224,7 +222,7 @@ class IntRangeMapTest {
         //   b:       bbb
         //   c:        c
         //   =     aaabcbaaaa..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[0..9] = "a";
             this[3..5] = "b";
             this[4..4] = "c";
@@ -236,7 +234,7 @@ class IntRangeMapTest {
         //   a:    aaaaaaaaaa
         //   b:         b
         //   =     aaaaabaaaa..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[0..9] = "a";
             this[5..5] = "b";
             assertLayout(0, "aaaaabaaaa..");
@@ -249,7 +247,7 @@ class IntRangeMapTest {
         //   a:      aaaaaaaa
         //   b:      bbb
         //   =     ..bbbaaaaa..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..9] = "a";
             this[2..4] = "b";
             assertLayout(0, "..bbbaaaaa..");
@@ -259,7 +257,7 @@ class IntRangeMapTest {
         //   a:      aaaaaaaa
         //   b:           bbb
         //   =     ..aaaaabbb..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..9] = "a";
             this[7..9] = "b";
             assertLayout(0, "..aaaaabbb..");
@@ -269,7 +267,7 @@ class IntRangeMapTest {
         //   a:         aaaaa
         //   b:      bbb
         //   =     ..bbbaaaaa..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[5..9] = "a";
             this[2..4] = "b";
             assertLayout(0, "..bbbaaaaa..");
@@ -279,7 +277,7 @@ class IntRangeMapTest {
         //   a:      aaa
         //   b:         bbbbb
         //   =     ..aaabbbbb..
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[2..4] = "a";
             this[5..9] = "b";
             assertLayout(0, "..aaabbbbb..");
@@ -290,7 +288,7 @@ class IntRangeMapTest {
         //   c:          cc
         //   b:       bbb
         //   =     .aabbbcc....
-        IntRangeMap<String>().apply {
+        RangeMap<Int, String>().apply {
             this[1..2] = "a";
             this[6..7] = "c";
             this[3..5] = "b";

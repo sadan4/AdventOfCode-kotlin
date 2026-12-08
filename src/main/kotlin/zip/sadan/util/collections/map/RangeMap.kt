@@ -2,32 +2,32 @@ package zip.sadan.util.collections.map
 
 import java.util.TreeMap
 
-private class Marker<T> private constructor(val isMarker: Boolean, value: T?) {
-    private val v: T? = value
-    val value: T
-        get() {
-            check(!isMarker)
-            @Suppress("UNCHECKED_CAST") return v as T
-        }
 
-    private constructor() : this(true, null)
-    constructor(value: T) : this(false, value)
-
-    fun getOrNull(): T? = v
-
-    override fun toString(): String = if (isMarker) "Marker" else "Marker($v)"
-
-    companion object {
-        private val INSTANCE: Marker<*> = Marker<Unit>();
-
-        @Suppress("UNCHECKED_CAST")
-        fun <T> empty(): Marker<T> = INSTANCE as Marker<T>
-    }
-}
-
-// FIXME: wrap keys in a type that also contains the bounds so we don't have to be abstract over add and sub operations
-abstract class RangeMap<K, V>
+open class RangeMap<K, V>
     where K : Comparable<K> {
+    private class Marker<T> private constructor(val isMarker: Boolean, value: T?) {
+        private val v: T? = value
+        val value: T
+            get() {
+                check(!isMarker)
+                @Suppress("UNCHECKED_CAST") return v as T
+            }
+
+        private constructor() : this(true, null)
+        constructor(value: T) : this(false, value)
+
+        fun getOrNull(): T? = v
+
+        override fun toString(): String = if (isMarker) "Marker" else "Marker($v)"
+
+        companion object {
+            private val INSTANCE: Marker<*> = Marker<Unit>();
+
+            @Suppress("UNCHECKED_CAST")
+            fun <T> empty(): Marker<T> = INSTANCE as Marker<T>
+        }
+    }
+
     /**
      * start(inclusive)
      * end(exclusive)
@@ -38,10 +38,6 @@ abstract class RangeMap<K, V>
     fun isNotEmpty(): Boolean = !isEmpty();
 
     operator fun get(k: K): V? = map.floorEntry(k)?.value?.getOrNull();
-
-    operator fun set(k: ClosedRange<K>, v: V) {
-        this[k.start..<nextKey(k.endInclusive)] = v
-    }
 
     operator fun contains(k: K): Boolean {
         val e = map.floorEntry(k) ?: return false
@@ -58,35 +54,33 @@ abstract class RangeMap<K, V>
         // case 1: map[s].isMarker -> end will still be marked by our start value
         // case 2: !map[s].isMarker -> s is the start of a range, we would fully overwrite it, rewriting the end is handled by below
         run {
-            val pk = prevKey(s);
-            if (pk in this && this[pk] == v) {
+            val pe = map.lowerEntry(s);
+            if (pe != null && !pe.value.isMarker && pe.value.value == v) {
                 shouldMergeWithPrevious = true;
             }
         }
         if (e in map) {
             val ev = map[e]!!;
-            val from = if (!ev.isMarker) {
+            val removeInclusive = if (!ev.isMarker) {
                 // say the map looks like this
                 // [5..10]
                 // and we are inserting something from 3..<5
                 // we will use the starting marker for 5..10 as the ending marker for 3..<5
                 // so we shouldn't delete it when making room for this entry
                 isEndStartOfOtherRange = true;
-                if (ev.value == v) {
-                    // merge equal ranges
-                    e
-                } else {
-                    prevKey(e)
-                }
+                ev.value == v
             } else {
                 // say the map looks like this
                 // [5..<10]
                 // and we are inserting something from 3..<10
                 // we need to also delete the ending marker for 5..10
-                e
+                true
             }
-            val nv = map.higherEntry(e);
-            removeAllIn(s..from)
+            if (removeInclusive) {
+                removeAllIn(s..e)
+            } else {
+                removeAllIn(s..<e)
+            }
         } else if (e in this && this[e] == v) {
             // if rng is 3..5 and we are inserting into 4..10
             // we still have to clear everything in 3..5
@@ -96,12 +90,10 @@ abstract class RangeMap<K, V>
             // inserting into an existing range
             val pe = map.lowerEntry(e);
             val ne = map.higherEntry(e);
-            var from = e;
             if (pe != null) {
                 // setting 1..2 in a map that already has a mapping for 1..10
                 if (!pe.value.isMarker) {
                     map[e] = pe.value;
-                    from = prevKey(e);
                     isEndStartOfOtherRange = true;
                 }
                 // setting 4..5 in a map that already has 1..8
@@ -111,7 +103,7 @@ abstract class RangeMap<K, V>
                     "first map entry is a marker"
                 }
             }
-            removeAllIn(s..from);
+            removeAllIn(s..<e);
         }
         if (!shouldMergeWithPrevious) {
             map[s] = Marker(v);
@@ -119,6 +111,15 @@ abstract class RangeMap<K, V>
         if (!isEndStartOfOtherRange) {
             map[e] = Marker.empty();
         }
+    }
+
+    private fun removeAllIn(rng: OpenEndRange<K>) {
+        map.remove(rng.start);
+        map
+            .lowerKey(rng.endExclusive)
+            ?.let {
+                removeAllIn(rng.start..it)
+            }
     }
 
     private fun removeAllIn(rng: ClosedRange<K>) {
@@ -136,7 +137,7 @@ abstract class RangeMap<K, V>
         sb.append("RangeMap(");
         sb.append(
             iterator()
-                .map { (rng, v) ->
+                .map { [rng, v] ->
                     "$rng -> $v"
                 }
                 .joinToString()
@@ -144,18 +145,6 @@ abstract class RangeMap<K, V>
         sb.append(")")
         return sb.toString()
     }
-
-    /**
-     * return a key strictly before [key] such that no such K exists where  ret < K < [key]
-     */
-    // TODO: make sure there are tests that excersize this code path at integer limits
-    protected abstract fun prevKey(key: K): K;
-
-    /**
-     * return a key strictly after [key] such that no such K exists where  [key] < K < ret
-     */
-    // TODO: make sure there are tests that excersize this code path at integer limits
-    protected abstract fun nextKey(key: K): K;
 
     fun iterator(): Sequence<Pair<OpenEndRange<K>, V>> = sequence {
         val self = this@RangeMap;

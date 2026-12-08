@@ -1,7 +1,7 @@
 package zip.sadan.solutions.y25.d5
 
 import zip.sadan.Solution
-import zip.sadan.util.collections.set.LongRangeSet
+import zip.sadan.util.collections.set.RangeSet
 import zip.sadan.util.debug.Solved
 
 private typealias TInput = String
@@ -33,14 +33,16 @@ class Code : Solution<TInput>() {
     @Solved("874")
     override fun part1(input: TInput): Any? {
         val i = input.parse();
-        val fresh = LongRangeSet(i.freshRanges.iterator());
+        val fresh = RangeSet(i.freshRanges);
         return i.ids.count { it in fresh }
     }
 
     @Solved("348548952146313")
-    override fun part2(input: TInput) = LongRangeSet(input.parse().freshRanges.iterator()).ranges().sumOf {
-        it.endExclusive - it.first
-    }
+    override fun part2(input: TInput) = RangeSet(input.parse().freshRanges)
+        .ranges()
+        .sumOf {
+            it.endExclusive - it.start
+        }
 }
 
 private fun main() {
