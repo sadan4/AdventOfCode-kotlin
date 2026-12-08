@@ -28,16 +28,15 @@ open class UndirectedGraph<N>() : Graph<N>() {
 
     fun makeDistMap(goal: Node<N>): IntArray {
         val relMap = ensureIndexed();
+        val size = this.size;
         val dist = IntArray(size);
         dist.fill(-1);
         val queue = IntArray(size);
         var head = 0;
         var tail = 0;
-        run {
-            val si = goal.idx;
-            dist[si] = 0;
-            queue[tail++] = si;
-        }
+        val si = goal.idx;
+        dist[si] = 0;
+        queue[tail++] = si;
         while (head != tail) {
             val n = queue[head++];
             val nd = dist[n] + 1;
