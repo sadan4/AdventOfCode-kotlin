@@ -3,6 +3,7 @@ package zip.sadan.solutions.y26.d7
 import com.microsoft.z3.IntNum
 import zip.sadan.Solution
 import zip.sadan.util.collections.graph.DirectedGraph
+import zip.sadan.util.collections.pair.map
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.math.z3.Z3Context
 import zip.sadan.util.math.z3.z3
@@ -28,8 +29,7 @@ class Code : Solution<TInput>() {
 
     private fun TInput.parse(): List<Pair<String, Rule>> = filter {
         it.isNotBlank()
-    }
-        .map {
+    }.map {
             it
                 .capture(ABS_REGEX)
                 ?.let { [name, x, y] ->
@@ -76,51 +76,30 @@ class Code : Solution<TInput>() {
     @Solved("(11427, 19352)")
     override fun part2(input: TInput): Any? {
         val p = input.parse()
-        var x = 0;
-        var y = 0;
-        z3 {
-            for ([lhsStr, rhs] in p) {
-                val lhs = mkVar(lhsStr)
-                when (rhs) {
-                    is Abs -> {
-                        add(lhs eq rhs.pos.x)
-                    }
+        return Coord(
+            Pair(Coord::x, Coord::y).map {
+                z3 {
+                    for ([lhsStr, rhs] in p) {
+                        val lhs = mkVar(lhsStr)
+                        when (rhs) {
+                            is Abs -> {
+                                add(lhs eq it(rhs.pos))
+                            }
 
-                    is Between -> {
-                        // lhs == (a + b) / 2
-                        // rearrange to avoid division
-                        add(lhs * 2 eq mkVar(rhs.a) + mkVar(rhs.b))
-                    }
+                            is Between -> {
+                                // lhs == (a + b) / 2
+                                // rearrange to avoid division
+                                add(lhs * 2 eq mkVar(rhs.a) + mkVar(rhs.b))
+                            }
 
-                    is Delta -> {
-                        add(lhs eq mkVar(rhs.from) + rhs.d.x)
+                            is Delta -> {
+                                add(lhs eq mkVar(rhs.from) + it(rhs.d))
+                            }
+                        }
                     }
+                    solveInt("X")!!
                 }
-            }
-            x = solveInt("X")!!;
-        }
-            .close()
-        z3 {
-            for ([lhsStr, rhs] in p) {
-                val lhs = mkVar(lhsStr)
-                when (rhs) {
-                    is Abs -> {
-                        add(lhs eq rhs.pos.y)
-                    }
-
-                    is Between -> {
-                        add(lhs eq (mkVar(rhs.a) + mkVar(rhs.b)) / 2)
-                    }
-
-                    is Delta -> {
-                        add(lhs eq mkVar(rhs.from) + rhs.d.y)
-                    }
-                }
-            }
-            y = solveInt("X")!!;
-        }
-            .close()
-        return Coord(x, y);
+            })
     }
 }
 
