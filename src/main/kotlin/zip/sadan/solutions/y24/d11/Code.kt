@@ -7,12 +7,13 @@ typealias TInput = String
 typealias TCache25 = HashMap<Long, List<Long>>
 typealias TCache50 = HashMap<Long, Long>
 
-private val cache25: TCache25 = HashMap()
-private val cache50: TCache50 = HashMap()
-
 class Code : Solution<TInput>() {
     override val year: Number = 24
     override val day: Number = 11
+
+    private val cache25: TCache25 = HashMap()
+    private val cache50: TCache50 = HashMap()
+
 
     private fun run25(input: Long): List<Long> {
         if (cache25.containsKey(input)) {

@@ -21,6 +21,11 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    maxHeapSize = "8g"
+    testLogging {
+        events("passed", "failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }
 kotlin {
     jvmToolchain(21)
@@ -31,7 +36,7 @@ application {
 }
 
 tasks.withType<JavaExec> {
-    if(name == "run") {
+    if (name == "run") {
         systemProperty("YEAR", System.getProperty("YEAR"))
         systemProperty("DAY", System.getProperty("DAY"))
     }
