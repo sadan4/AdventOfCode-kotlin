@@ -2,10 +2,9 @@ package zip.sadan.solutions.y26.d9
 
 import zip.sadan.Solution
 import zip.sadan.util.collections.list.toCharList
-import zip.sadan.util.direction.Direction
-import zip.sadan.util.twoD.Coord
+import zip.sadan.util.input.UseFile
 import zip.sadan.util.twoD.RectangularGrid
-import java.io.File
+import zip.sadan.util.twoD.RectangularGrid.Companion.forEachWithCoord
 
 private typealias TInput = List<String>
 
@@ -16,35 +15,35 @@ private enum class Trace {
     Horizontal,
 
     /**
-     * F connects to the tile below it and the tile to the right.
+     * ┏
      */
     F,
 
     /**
-     * 7 connects to the tile below it and the tile to the left.
+     * ┓
      */
     _7,
 
     /**
-     * L connects to the tile above it and the tile to the right.
+     * ┗
      */
     L,
 
     /**
-     * J connects to the tile above it and the tile to the left.
+     * ┛
      */
     J
     ;
 
     override fun toString(): String = when (this) {
-        Obstruction -> "#"
+        Obstruction -> "▓"
         Damaged -> "."
-        Vertical -> "|"
-        Horizontal -> "-"
-        F -> "F"
-        _7 -> "7"
-        L -> "L"
-        J -> "J"
+        Vertical -> "┃"
+        Horizontal -> "━"
+        F -> "┏"
+        _7 -> "┓"
+        L -> "┗"
+        J -> "┛"
     }
 
     companion object {
@@ -63,6 +62,9 @@ private enum class Trace {
 }
 
 private class Board(t: List<List<Trace>>) : RectangularGrid<Trace>(t) {
+    init {
+        spaceOutput = false
+    }
     /**
      * returns true if [c] *can* form a connection to the node in [inDir]
      */
@@ -99,7 +101,17 @@ class Code : Solution<TInput>() {
 
     override fun part1(input: TInput): Any? {
         val g = input.parse();
-        println("width: ${g.width}, height: ${g.height}")
+        println(g)
+        while (true) {
+            var didChange = false;
+            g.forEachWithCoord { coord, trace ->
+                // nehbigous that want connections
+                // nehbigous that could possibly accept connecgtions
+            }
+            if (!didChange) {
+                break;
+            }
+        }
         // iterate over every square.
         // for each square, list neibhors that can connect.
         // if num==2, make connection

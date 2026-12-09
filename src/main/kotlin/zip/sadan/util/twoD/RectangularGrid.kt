@@ -20,6 +20,8 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
     public val width
         get() = arr[0].size
 
+    protected var spaceOutput: Boolean = true
+
     init {
         require(arr.isNotEmpty()) { "Grid must have at least one row" }
         require(arr[0].isNotEmpty()) { "Grid must have at least one column" }
@@ -104,7 +106,7 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
                 }
             }
             .joinToString("\n") {
-                it.joinToString(" ") {
+                it.joinToString(if (spaceOutput) " " else "") {
                     it.padEnd(longest)
                 }
             }
@@ -129,7 +131,7 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
                 .toString()
         }
         return toRet.joinToString("\n") {
-            it.joinToString(" ") {
+            it.joinToString(if (spaceOutput) " " else "") {
                 it.padEnd(longest)
             }
         }
