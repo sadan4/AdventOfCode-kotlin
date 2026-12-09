@@ -45,23 +45,21 @@ class Code : Solution<TInput>() {
     @Solved("1072")
     override fun part1(input: TInput): Any? {
         val g = buildGraph(input);
-        val distMap = HashMap<Int, ArrayList<Int>>();
-        for (c in g.corners()) {
-            g.bfs(c) { node, depth ->
-                distMap
-                    .getOrPut(node.v) {
-                        ArrayList(4)
-                    }
-                    .add(depth)
-                null
+        val distMaps = arrayOfNulls<IntArray>(3);
+        for ([idx, c] in g
+            .corners()
+            .dropLast(1)
+            .withIndex()) {
+            distMaps[idx] = g.makeDistMap(c);
+        }
+        @Suppress("UNCHECKED_CAST")
+        distMaps as Array<IntArray>;
+        for (i in g.indices) {
+            if (distMaps[0][i] == distMaps[1][i] && distMaps[1][i] == distMaps[2][i]) {
+                return g.indexedNodes!![i].v
             }
         }
-        return distMap
-            .entries
-            .first { [_, v] ->
-                v.allEqual()
-            }
-            .key
+        return -1
     }
 
     @Solved("(31, 38)")
