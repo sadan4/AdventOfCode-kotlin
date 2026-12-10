@@ -1,12 +1,6 @@
 package zip.sadan.solutions.y26.d9
 
 import zip.sadan.Solution
-import zip.sadan.solutions.y26.d9.Tile.Trace.F
-import zip.sadan.solutions.y26.d9.Tile.Trace.Horizontal
-import zip.sadan.solutions.y26.d9.Tile.Trace.J
-import zip.sadan.solutions.y26.d9.Tile.Trace.L
-import zip.sadan.solutions.y26.d9.Tile.Trace.Vertical
-import zip.sadan.solutions.y26.d9.Tile.Trace._7
 import zip.sadan.util.collections.list.toCharList
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.direction.Linear
@@ -111,12 +105,12 @@ private sealed interface Tile {
         fun parse(c: Char): Tile = when (c) {
             '#' -> Obstruction
             '.' -> Damaged
-            '|' -> Vertical
-            '-' -> Horizontal
-            'F' -> F
-            '7' -> _7
-            'L' -> L
-            'J' -> J
+            '|' -> Trace.Vertical
+            '-' -> Trace.Horizontal
+            'F' -> Trace.F
+            '7' -> Trace._7
+            'L' -> Trace.L
+            'J' -> Trace.J
             else -> error("invalid char: $c")
         }
     }
