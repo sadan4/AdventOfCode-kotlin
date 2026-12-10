@@ -379,6 +379,7 @@ class Code : Solution<TInput>() {
                         g[cur] = Tile.Damaged;
                         continue@outer;
                     }
+                    @Suppress("NON_TAIL_RECURSIVE_CALL")
                     if (solveBacktracking(c, d.compliment(), depth + 1)) {
                         return true
                     }
