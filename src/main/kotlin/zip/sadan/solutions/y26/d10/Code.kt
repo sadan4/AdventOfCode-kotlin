@@ -93,19 +93,26 @@ class Code : Solution<TInput>() {
                 grid
                     .buildGraphs()
                     .sumOf { graph ->
-                        graph.reduce { a, b, c ->
-                            (a.v.x == b.v.x && b.v.x == c.v.x)
-                                || (a.v.y == b.v.y && b.v.y == c.v.y)
-                        }
+                        // graph.reduce { a, b, c ->
+                        //     (a.v.x == b.v.x && b.v.x == c.v.x)
+                        //         || (a.v.y == b.v.y && b.v.y == c.v.y)
+                        // }
                         val start = graph.first {
                             grid[it.v] == Tile.Robot
                         }
-                        val end = graph.first {
-                            grid[it.v] == Tile.Shelter
-                        }
-                        val posMap = graph.dijkstra(start);
-                        val r = posMap[end]!!;
-                        r.toLong()
+                        // val end = graph.first {
+                        //     grid[it.v] == Tile.Shelter
+                        // }
+                        // val posMap = graph.dijkstra(start);
+                        // val r = posMap[end]!!;
+                        // r.toLong()
+                        graph.bfs(start) { node, depth ->
+                            if (grid[node.v] == Tile.Shelter) {
+                                depth
+                            } else {
+                                null
+                            }
+                        }!!.toLong()
                     }
             }
             .product()
