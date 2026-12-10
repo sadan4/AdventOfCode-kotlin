@@ -39,5 +39,6 @@ tasks.withType<JavaExec> {
     if (name == "run") {
         systemProperty("YEAR", System.getProperty("YEAR"))
         systemProperty("DAY", System.getProperty("DAY"))
+        jvmArgs("-Xmx16g", "-Xss8m", "-XX:+HeapDumpOnOutOfMemoryError", "-Dfile.encoding=UTF-8")
     }
 }

@@ -284,11 +284,15 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
         this[b] = tmp;
     }
 
-    public fun allCoords(): List<Coord> = (0..<arr.size).flatMap { y ->
-        (0..<arr[0].size).map { x ->
-            Coord(x, y)
+    public fun allCoords(): Sequence<Coord> = (0..<arr.size)
+        .asSequence()
+        .flatMap { y ->
+            (0..<arr[0].size)
+                .asSequence()
+                .map { x ->
+                    Coord(x, y)
+                }
         }
-    }
 
 //    public inline fun forEachWithCoord(fn: this<T>.(Coord, T) -> Unit) {
 //        allCoords().forEach {
