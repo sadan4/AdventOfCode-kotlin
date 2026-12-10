@@ -165,7 +165,7 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
 
     fun coordsOfLine(at: Coord, direction: Coord): Iterable<Coord> {
         val (x, y) = at
-        val (sx, sy) = direction
+        val [sx, sy] = direction
         val height = this.height - 1.0;
         val width = this.width - 1.0
         return at lineTo (at + Coord(

@@ -29,6 +29,9 @@ tasks.test {
 }
 kotlin {
     jvmToolchain(21)
+    compilerOptions {
+        freeCompilerArgs.add("-Xfull-value-classes")
+    }
 }
 
 application {

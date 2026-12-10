@@ -5,13 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d10/Code.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d10/input.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d10/test1.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/ReductionPredicate.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/iterator/product.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/iterator/product.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/window2d.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/list/window2d.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/twoD/Coord.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/twoD/Coord.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/twoD/RectangularGrid.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/twoD/RectangularGrid.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,62 +99,65 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000020920522383" />
-      <entry key="S2" value="1.0533524881305876" />
-      <entry key="S5" value="1.4600513840429044" />
-      <entry key="S10" value="2.0245314707578963" />
-      <entry key="S30" value="4.54078050335145" />
-      <entry key="S60" value="8.760032372183138" />
-      <entry key="M2" value="16.93537169694627" />
-      <entry key="M5" value="53.009713834764625" />
-      <entry key="M10" value="125.91931652453039" />
-      <entry key="M15" value="200.36764316137382" />
-      <entry key="M30" value="408.71513890302464" />
-      <entry key="H1" value="732.9345246686194" />
-      <entry key="H2" value="1200.9166619297114" />
-      <entry key="H4" value="1888.2132988594237" />
-      <entry key="D1" value="6288.138492390122" />
-      <entry key="W1" value="10939.741674030172" />
+      <entry key="MS100" value="1.0003199202646138" />
+      <entry key="MS500" value="1.1999900320831882" />
+      <entry key="S2" value="1.6687319723860914" />
+      <entry key="S5" value="1.8513523099383336" />
+      <entry key="S10" value="1.934465882667575" />
+      <entry key="S30" value="2.9753254718299167" />
+      <entry key="S60" value="5.480452579347252" />
+      <entry key="M2" value="11.168577908389205" />
+      <entry key="M5" value="38.45847749245581" />
+      <entry key="M10" value="103.21390618393363" />
+      <entry key="M15" value="174.12936167724007" />
+      <entry key="M30" value="380.1165022605876" />
+      <entry key="H1" value="707.8524478787044" />
+      <entry key="H2" value="1182.386483161303" />
+      <entry key="H4" value="1876.2980856828738" />
+      <entry key="D1" value="6287.2580289814205" />
+      <entry key="W1" value="10949.289754116033" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.997898690823724E-248" />
-      <entry key="S2" value="1.8781452227212165E-62" />
-      <entry key="S5" value="3.0733298785829024E-25" />
-      <entry key="S10" value="7.832602942445617E-13" />
-      <entry key="S30" value="1.4868564038470646E-4" />
-      <entry key="S60" value="0.018684735774214214" />
-      <entry key="M2" value="0.23074445287834858" />
-      <entry key="M5" value="1.301506019000014" />
-      <entry key="M10" value="3.100902228908592" />
-      <entry key="M15" value="4.890556793324549" />
-      <entry key="M30" value="10.35260272913942" />
-      <entry key="H1" value="20.912822206730986" />
-      <entry key="H2" value="39.781038505727956" />
-      <entry key="H4" value="68.54117982071345" />
-      <entry key="D1" value="213.8554407271994" />
-      <entry key="W1" value="349.60144118466684" />
+      <entry key="MS500" value="5.768364548388615E-109" />
+      <entry key="S2" value="8.714915384206163E-28" />
+      <entry key="S5" value="1.5000800347372533E-11" />
+      <entry key="S10" value="3.890834072347119E-6" />
+      <entry key="S30" value="0.018314943959889873" />
+      <entry key="S60" value="0.1771861760818396" />
+      <entry key="M2" value="0.6270977412968529" />
+      <entry key="M5" value="1.9008076067260913" />
+      <entry key="M10" value="3.8114787777259864" />
+      <entry key="M15" value="5.647197377483835" />
+      <entry key="M30" value="11.150195687425422" />
+      <entry key="H1" value="21.751004263753686" />
+      <entry key="H2" value="40.69913096491409" />
+      <entry key="H4" value="69.61813949003421" />
+      <entry key="D1" value="215.38023124022362" />
+      <entry key="W1" value="351.49067551688995" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.299068596850281E-4" />
-      <entry key="MS500" value="0.23586004167136632" />
-      <entry key="S2" value="0.7328938775467185" />
-      <entry key="S5" value="1.2567172311090185" />
-      <entry key="S10" value="1.8752398454126347" />
-      <entry key="S30" value="4.4395181216430215" />
-      <entry key="S60" value="8.698084797738892" />
-      <entry key="M2" value="17.09609034949413" />
-      <entry key="M5" value="54.21576755519694" />
-      <entry key="M10" value="128.90126505186032" />
-      <entry key="M15" value="205.13088050248356" />
-      <entry key="M30" value="418.93781034009686" />
-      <entry key="H1" value="753.7306372965298" />
-      <entry key="H2" value="1240.6022034512216" />
-      <entry key="H4" value="1956.6804445386113" />
-      <entry key="D1" value="6501.954633060551" />
-      <entry key="W1" value="11289.333512094714" />
+      <entry key="MS100" value="0.0010010865053736286" />
+      <entry key="MS500" value="0.33431531237799467" />
+      <entry key="S2" value="1.2450307359819173" />
+      <entry key="S5" value="1.650849494389284" />
+      <entry key="S10" value="1.8278465115071145" />
+      <entry key="S30" value="2.9475876474612344" />
+      <entry key="S60" value="5.619019715748029" />
+      <entry key="M2" value="11.753773208550223" />
+      <entry key="M5" value="40.29244576769781" />
+      <entry key="M10" value="106.92933550914276" />
+      <entry key="M15" value="179.66688166059024" />
+      <entry key="M30" value="391.1463060745434" />
+      <entry key="H1" value="729.4909530157344" />
+      <entry key="H2" value="1222.9916947175213" />
+      <entry key="H4" value="1945.8427023460254" />
+      <entry key="D1" value="6502.598969211239" />
+      <entry key="W1" value="11300.770818439176" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
@@ -169,69 +170,69 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "CidrDebugProfileConversion": "true",
-    "CidrDebugProfileConversion262": "true",
-    "Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor": "Debug",
-    "Gradle.Build aoc.executor": "Run",
-    "Gradle.DigitTest.counts digits.executor": "Debug",
-    "Gradle.DigitTest.executor": "Run",
-    "Gradle.DigitTest.leftFoldDigits with radix.executor": "Run",
-    "Gradle.IntRangeMapTest.equal values merge when the new range ends inside an existing range.executor": "Debug",
-    "Gradle.IntRangeMapTest.executor": "Run",
-    "Gradle.IntRangeMapTest.inserting at the edge of existing range.executor": "Run",
-    "Gradle.IntRangeMapTest.inserting into middle of existing range.executor": "Run",
-    "Gradle.IntRangeMapTest.iterator yields ranges in order.executor": "Debug",
-    "Gradle.IntRangeMapTest.overwriting ranges.executor": "Run",
-    "Gradle.IntRangeMapTest.string repr.executor": "Debug",
-    "Gradle.RangeMapTest.basic lookup works.executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d10.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d4.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d5.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d6.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d7.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d8.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.solutions.y26.d9.CodeKt.main()].executor": "Debug",
-    "Gradle.aoc [:zip.sadan.util.collections.set.RangeSetKt.main()].executor": "Run",
-    "Gradle.aoc [test].executor": "Run",
-    "Gradle.day 1.executor": "Debug",
-    "Gradle.day 15.executor": "Debug",
-    "Gradle.day 2.executor": "Debug",
-    "Gradle.day 3.executor": "Debug",
-    "Gradle.day 6.executor": "Debug",
-    "Gradle.debug day.executor": "Debug",
-    "Kotlin.CodeKt (1).executor": "Profiler#1",
-    "Kotlin.CodeKt (3).executor": "Profiler#1",
-    "Kotlin.CodeKt.executor": "Profiler#1",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor": "Project Files",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/meyer/dev/kt/aoc",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "pnpm",
-    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "advanced.settings",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "/nix/store/vq6m89vv2y3k3iq2yv65apa2f89q1p94-intellij-idea-2026.3.0.1/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
+    &quot;Gradle.AdventOfCode-kotlin [:zip.sadan.MainKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.Build aoc.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.DigitTest.counts digits.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.DigitTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.DigitTest.leftFoldDigits with radix.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IntRangeMapTest.equal values merge when the new range ends inside an existing range.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.IntRangeMapTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IntRangeMapTest.inserting at the edge of existing range.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IntRangeMapTest.inserting into middle of existing range.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IntRangeMapTest.iterator yields ranges in order.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.IntRangeMapTest.overwriting ranges.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IntRangeMapTest.string repr.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.RangeMapTest.basic lookup works.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d10.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d4.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d5.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d6.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d7.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d8.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.solutions.y26.d9.CodeKt.main()].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.aoc [:zip.sadan.util.collections.set.RangeSetKt.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.aoc [test].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.day 1.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 15.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 2.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 3.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.day 6.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.debug day.executor&quot;: &quot;Debug&quot;,
+    &quot;Kotlin.CodeKt (1).executor&quot;: &quot;Profiler#1&quot;,
+    &quot;Kotlin.CodeKt (3).executor&quot;: &quot;Profiler#1&quot;,
+    &quot;Kotlin.CodeKt.executor&quot;: &quot;Profiler#1&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SearchEverywhere.PersistedScope.SymbolSearchEverywhereContributor&quot;: &quot;Project Files&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/meyer/dev/kt/aoc&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;pnpm&quot;,
+    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;advanced.settings&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/nix/store/vq6m89vv2y3k3iq2yv65apa2f89q1p94-intellij-idea-2026.3.0.1/intellij-idea/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -251,7 +252,7 @@
       <recent name="zip.sadan.util.twoD" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.CodeKt (4)">
+  <component name="RunManager" selected="Kotlin.CodeKt (3)">
     <configuration name="aoc [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -340,8 +341,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Kotlin.CodeKt (4)" />
         <item itemvalue="Kotlin.CodeKt (3)" />
+        <item itemvalue="Kotlin.CodeKt (4)" />
         <item itemvalue="Gradle.aoc [test]" />
         <item itemvalue="Kotlin.CodeKt" />
         <item itemvalue="Kotlin.CodeKt (2)" />

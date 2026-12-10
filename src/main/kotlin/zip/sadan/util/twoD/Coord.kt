@@ -9,7 +9,7 @@ import kotlin.math.hypot
 import kotlin.math.sign
 
 
-class Coord(val x: Int, val y: Int) {
+value class Coord(val x: Int, val y: Int) {
 
     constructor(a: Int) : this(a, a)
     constructor(a: Pair<Int, Int>) : this(a.first, a.second)
@@ -160,7 +160,7 @@ class Coord(val x: Int, val y: Int) {
     }
 
     private fun canGoTo(other: Coord): Boolean {
-        val (ox, oy) = other
+        val [ox, oy] = other
         if ((ox - x) * (oy - y) == 0) return true
         if (ox == 0 || oy == 0) return true
         return abs(ox / oy) == abs(x / y)
@@ -170,7 +170,7 @@ class Coord(val x: Int, val y: Int) {
         if (!canGoTo(other)) {
             throw IllegalArgumentException("with lineTo, the other coord must be reachable with intervals of 1 from this coord")
         }
-        val (ox, oy) = this - other
+        val [ox, oy] = this - other
         if (ox == 0 && oy == 0) return CoordIterator.empty
         val t = closestButNotZero(ox, oy)
         val dx = -ox.sign
@@ -186,7 +186,7 @@ class Coord(val x: Int, val y: Int) {
         if (!canGoTo(other)) {
             throw IllegalArgumentException("with rangeTo, the other coord must be reachable with intervals of 1 from this coord")
         }
-        val (ox, oy) = this - other
+        val [ox, oy] = this - other
         if (ox == 0 && oy == 0) return CoordIterator.empty
         val t = closestButNotZero(ox, oy)
         val dx = -ox.sign
@@ -208,7 +208,7 @@ class Coord(val x: Int, val y: Int) {
         if (!canGoTo(other)) {
             throw IllegalArgumentException("with rangeUntil, the other coord must be reachable with intervals of 1 from this coord")
         }
-        val (ox, oy) = this - other
+        val [ox, oy] = this - other
         if (ox == 0 && oy == 0) return CoordIterator.empty
         val t = closestButNotZero(ox, oy)
         val dx = -ox.sign
@@ -224,7 +224,7 @@ class Coord(val x: Int, val y: Int) {
      * returns an iterable of all the coords bewteen this one, assuming they made a 2d window
      */
     infix fun to(bl: Coord): CIterator {
-        val (ox, oy) = bl
+        val [ox, oy] = bl
         val count = with(this) {
             val size = this - bl;
             size.x.toLong() * size.y.toLong();
@@ -245,24 +245,6 @@ class Coord(val x: Int, val y: Int) {
     }
 
     fun distanceTo(other: Coord): Double = hypot((x - other.x).toDouble(), (y - other.y).toDouble())
-
-    override fun equals(other: Any?): Boolean {
-        if (this === other) return true
-        if (javaClass != other?.javaClass) return false
-
-        other as Coord
-
-        if (x != other.x) return false
-        if (y != other.y) return false
-
-        return true
-    }
-
-    override fun hashCode(): Int {
-        var result = x
-        result = 31 * result + y
-        return result
-    }
 }
 
 typealias MGrid<T> = MutableList<MutableList<T>>
