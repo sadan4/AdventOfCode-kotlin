@@ -1,5 +1,7 @@
 package zip.sadan.util.collections.graph
 
+import java.util.PriorityQueue
+
 /**
  * A graph keyed by node value: each [N] maps to a [Node].
  */
@@ -235,4 +237,115 @@ abstract class Graph<N> : Collection<Node<N>> {
      */
     override val size: Int
         get() = nodes.size
+
+    /**
+     * reduce the graph based on the ReductionPredicate
+     */
+    private fun doReduce(p: ReductionPredicate<N>): Boolean {
+        val it = nodes.iterator();
+        var didChange = false;
+        while (it.hasNext()) {
+            val n = it.next();
+            if (n.relatedEdges.size != 2 || n.relatedEdges.any { it.isLoop() }) {
+                continue;
+            }
+            val (a, c) = if (this is DirectedGraph<N>) {
+                listOf(
+                    n
+                        .parents()
+                        .single(),
+                    n
+                        .children()
+                        .single()
+                )
+            } else {
+                check(this is UndirectedGraph<N>);
+                n
+                    .relatedNodes()
+                    .toList()
+            }
+            if (p.canReduce(a, n, c)) {
+                didChange = true;
+                var totalWeight = 0.0;
+                for (e in n.relatedEdges) {
+                    a.relatedEdges -= e;
+                    c.relatedEdges -= e;
+                    totalWeight += e.weight;
+                    this.edges -= e;
+                }
+                this.nodeMap.remove(n.v);
+                it.remove();
+                connect(a.v, c.v, totalWeight);
+            }
+        }
+        return didChange;
+    }
+
+    fun reduce(p: ReductionPredicate<N>) {
+        var loop = true;
+        while (loop) {
+            loop = doReduce(p);
+        }
+    }
+
+    private data class DijkstraPqEntry<N>(val node: Node<N>, val p: Double) : Comparable<DijkstraPqEntry<N>> {
+        override fun compareTo(other: DijkstraPqEntry<N>): Int = this.p.compareTo(other.p);
+    }
+
+    private data class Path<N>(var parent: Node<N>?, var distance: Double);
+
+    /**
+     * dagre impl is insane, fix
+     */
+    // FIXME: directed vs undirected
+    // this impl is only for undirected
+    fun dijkstra(source: Node<N>): Map<Node<N>, Double> {
+        val pq = PriorityQueue<DijkstraPqEntry<N>>();
+        val recentPriority = mutableMapOf<Node<N>, Double>();
+        val results = mutableMapOf<Node<N>, Path<N>>();
+        lateinit var v: Node<N>;
+        lateinit var vEntry: Path<N>;
+        fun enqueue(e: DijkstraPqEntry<N>) {
+            pq.add(e);
+            recentPriority[e.node] = e.p;
+        }
+
+        fun updateNeighbors(edge: Edge<N>) {
+            val w = if (edge.from !== v) edge.from else edge.to;
+            val wEntry = results[w]!!;
+            val weight = edge.weight;
+            val distance = vEntry.distance + weight;
+            require(weight >= 0) {
+                "dijkstra does nota allow negative edge weights: $edge"
+            }
+
+            if (distance < wEntry.distance) {
+                wEntry.distance = distance;
+                wEntry.parent = v;
+                enqueue(DijkstraPqEntry(w, distance));
+            }
+        }
+        for (v in nodes) {
+            val distance = if (v === source) 0.0 else Double.POSITIVE_INFINITY;
+            results[v] = Path(null, distance);
+            enqueue(DijkstraPqEntry(v, distance));
+        }
+        while (pq.isNotEmpty()) {
+            val tmp = pq.poll();
+            v = tmp.node;
+            if (recentPriority[v]!! != tmp.p) {
+                continue;
+            }
+            val entry = results[v]!!;
+            // this smells
+            if (entry.distance == Double.POSITIVE_INFINITY) {
+                break;
+            }
+            vEntry = entry;
+            v.relatedEdges.forEach(::updateNeighbors)
+        }
+        return results.mapValues {
+            it.value.distance
+        }
+    }
 }

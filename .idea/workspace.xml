@@ -5,8 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d10/Code.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d10/input.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d10/test1.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/ReductionPredicate.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d9/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d9/Code.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/iterator/product.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/iterator/product.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,6 +66,7 @@
         <option value="Class" />
         <option value="Kotlin JUnit5 Test Class" />
         <option value="Kotlin File" />
+        <option value="Kotlin Interface" />
         <option value="Kotlin Class" />
       </list>
     </option>
@@ -95,61 +101,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000067888" />
-      <entry key="MS500" value="1.0061245381521822" />
-      <entry key="S2" value="1.5969328432423904" />
-      <entry key="S5" value="3.5263789827839713" />
-      <entry key="S10" value="6.209872213019702" />
-      <entry key="S30" value="15.645141146721844" />
-      <entry key="S60" value="27.267123225209076" />
-      <entry key="M2" value="43.06107136970685" />
-      <entry key="M5" value="72.54900586268772" />
-      <entry key="M10" value="112.27009972067664" />
-      <entry key="M15" value="147.90373375126555" />
-      <entry key="M30" value="242.49811228649742" />
-      <entry key="H1" value="421.3829074994423" />
-      <entry key="H2" value="755.7398012619612" />
-      <entry key="H4" value="1328.87062667347" />
-      <entry key="D1" value="5538.402689758824" />
-      <entry key="W1" value="9969.296500682607" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000020920522383" />
+      <entry key="S2" value="1.0533524881305876" />
+      <entry key="S5" value="1.4600513840429044" />
+      <entry key="S10" value="2.0245314707578963" />
+      <entry key="S30" value="4.54078050335145" />
+      <entry key="S60" value="8.760032372183138" />
+      <entry key="M2" value="16.93537169694627" />
+      <entry key="M5" value="53.009713834764625" />
+      <entry key="M10" value="125.91931652453039" />
+      <entry key="M15" value="200.36764316137382" />
+      <entry key="M30" value="408.71513890302464" />
+      <entry key="H1" value="732.9345246686194" />
+      <entry key="H2" value="1200.9166619297114" />
+      <entry key="H4" value="1888.2132988594237" />
+      <entry key="D1" value="6288.138492390122" />
+      <entry key="W1" value="10939.741674030172" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.6881140343247104E-104" />
-      <entry key="S5" value="9.083244261116788E-42" />
-      <entry key="S10" value="6.45100885984177E-21" />
-      <entry key="S30" value="5.387455019247682E-7" />
-      <entry key="S60" value="0.0016391433714887963" />
-      <entry key="M2" value="0.09076650087113675" />
-      <entry key="M5" value="1.0984555191013945" />
-      <entry key="M10" value="3.005384091949099" />
-      <entry key="M15" value="4.632982930702772" />
-      <entry key="M30" value="9.037471375461994" />
-      <entry key="H1" value="18.302118157618892" />
-      <entry key="H2" value="35.204164566672574" />
-      <entry key="H4" value="60.32217354465371" />
-      <entry key="D1" value="196.16588274541954" />
-      <entry key="W1" value="324.0141180633364" />
+      <entry key="MS500" value="1.997898690823724E-248" />
+      <entry key="S2" value="1.8781452227212165E-62" />
+      <entry key="S5" value="3.0733298785829024E-25" />
+      <entry key="S10" value="7.832602942445617E-13" />
+      <entry key="S30" value="1.4868564038470646E-4" />
+      <entry key="S60" value="0.018684735774214214" />
+      <entry key="M2" value="0.23074445287834858" />
+      <entry key="M5" value="1.301506019000014" />
+      <entry key="M10" value="3.100902228908592" />
+      <entry key="M15" value="4.890556793324549" />
+      <entry key="M30" value="10.35260272913942" />
+      <entry key="H1" value="20.912822206730986" />
+      <entry key="H2" value="39.781038505727956" />
+      <entry key="H4" value="68.54117982071345" />
+      <entry key="D1" value="213.8554407271994" />
+      <entry key="W1" value="349.60144118466684" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.751203256426535E-9" />
-      <entry key="MS500" value="0.02195395903162353" />
-      <entry key="S2" value="0.8455380781124342" />
-      <entry key="S5" value="2.9877626271949222" />
-      <entry key="S10" value="5.754625101981569" />
-      <entry key="S30" value="15.253767436666454" />
-      <entry key="S60" value="26.935041171661254" />
-      <entry key="M2" value="42.894706203298554" />
-      <entry key="M5" value="73.48461667433419" />
-      <entry key="M10" value="115.15598698331141" />
-      <entry key="M15" value="152.43371890526717" />
-      <entry key="M30" value="251.45265082406732" />
-      <entry key="H1" value="439.6139370362613" />
-      <entry key="H2" value="790.8821520782334" />
-      <entry key="H4" value="1389.1405433119987" />
-      <entry key="D1" value="5734.534229610511" />
-      <entry key="W1" value="10293.301920927717" />
+      <entry key="MS100" value="7.299068596850281E-4" />
+      <entry key="MS500" value="0.23586004167136632" />
+      <entry key="S2" value="0.7328938775467185" />
+      <entry key="S5" value="1.2567172311090185" />
+      <entry key="S10" value="1.8752398454126347" />
+      <entry key="S30" value="4.4395181216430215" />
+      <entry key="S60" value="8.698084797738892" />
+      <entry key="M2" value="17.09609034949413" />
+      <entry key="M5" value="54.21576755519694" />
+      <entry key="M10" value="128.90126505186032" />
+      <entry key="M15" value="205.13088050248356" />
+      <entry key="M30" value="418.93781034009686" />
+      <entry key="H1" value="753.7306372965298" />
+      <entry key="H2" value="1240.6022034512216" />
+      <entry key="H4" value="1956.6804445386113" />
+      <entry key="D1" value="6501.954633060551" />
+      <entry key="W1" value="11289.333512094714" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -180,6 +186,7 @@
     "Gradle.IntRangeMapTest.overwriting ranges.executor": "Run",
     "Gradle.IntRangeMapTest.string repr.executor": "Debug",
     "Gradle.RangeMapTest.basic lookup works.executor": "Debug",
+    "Gradle.aoc [:zip.sadan.solutions.y26.d10.CodeKt.main()].executor": "Debug",
     "Gradle.aoc [:zip.sadan.solutions.y26.d3.CodeKt.main()].executor": "Debug",
     "Gradle.aoc [:zip.sadan.solutions.y26.d4.CodeKt.main()].executor": "Debug",
     "Gradle.aoc [:zip.sadan.solutions.y26.d5.CodeKt.main()].executor": "Debug",
@@ -244,7 +251,7 @@
       <recent name="zip.sadan.util.twoD" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.CodeKt (3)">
+  <component name="RunManager" selected="Kotlin.CodeKt (4)">
     <configuration name="aoc [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -295,13 +302,6 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="CodeKt (1)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d6.CodeKt" />
-      <module name="aoc.main" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="CodeKt (2)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d7.CodeKt" />
       <module name="aoc.main" />
@@ -311,6 +311,13 @@
     </configuration>
     <configuration name="CodeKt (3)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d9.CodeKt" />
+      <module name="aoc.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CodeKt (4)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d10.CodeKt" />
       <module name="aoc.main" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -326,18 +333,18 @@
     <list>
       <item itemvalue="Gradle.debug day" />
       <item itemvalue="Gradle.aoc [test]" />
+      <item itemvalue="Kotlin.CodeKt (4)" />
       <item itemvalue="Kotlin.CodeKt (3)" />
       <item itemvalue="Kotlin.CodeKt" />
       <item itemvalue="Kotlin.CodeKt (2)" />
-      <item itemvalue="Kotlin.CodeKt (1)" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Kotlin.CodeKt (4)" />
         <item itemvalue="Kotlin.CodeKt (3)" />
         <item itemvalue="Gradle.aoc [test]" />
         <item itemvalue="Kotlin.CodeKt" />
         <item itemvalue="Kotlin.CodeKt (2)" />
-        <item itemvalue="Kotlin.CodeKt (1)" />
       </list>
     </recent_temporary>
   </component>
@@ -425,6 +432,16 @@
           <properties class="java.lang.StackOverflowError" package="java.lang" />
           <option name="timeStamp" value="52" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/graph/Graph.kt</url>
+          <line>333</line>
+          <option name="timeStamp" value="65" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d10/Code.kt</url>
+          <line>107</line>
+          <option name="timeStamp" value="68" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
