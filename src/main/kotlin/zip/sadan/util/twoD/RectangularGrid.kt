@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalContracts::class)
+
 package zip.sadan.util.twoD
 
 import zip.sadan.util.collections.list.isSquare
@@ -5,6 +7,9 @@ import zip.sadan.util.debug.ColoredString
 import zip.sadan.util.direction.IHasShift
 import zip.sadan.util.collections.iterator.lazilyMap
 import java.util.Stack
+import kotlin.contracts.ExperimentalContracts
+import kotlin.contracts.InvocationKind
+import kotlin.contracts.contract
 import kotlin.math.abs
 
 typealias TGrid<T> = List<List<T>>
@@ -327,6 +332,9 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
 
     companion object {
         inline fun <T, R : RectangularGrid<T>> R.forEachWithCoord(fn: R.(Coord, T) -> Unit) {
+            contract {
+                callsInPlace(fn)
+            }
             allCoords().forEach {
                 fn(it, this[it])
             }

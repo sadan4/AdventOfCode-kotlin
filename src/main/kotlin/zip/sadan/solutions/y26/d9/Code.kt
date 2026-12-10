@@ -2,9 +2,14 @@ package zip.sadan.solutions.y26.d9
 
 import zip.sadan.Solution
 import zip.sadan.util.collections.list.toCharList
+import zip.sadan.util.debug.Solved
+import zip.sadan.util.direction.Linear
 import zip.sadan.util.input.UseFile
+import zip.sadan.util.input.makeLines
+import zip.sadan.util.twoD.Coord
 import zip.sadan.util.twoD.RectangularGrid
 import zip.sadan.util.twoD.RectangularGrid.Companion.forEachWithCoord
+import kotlin.collections.map
 
 private typealias TInput = List<String>
 
@@ -46,6 +51,30 @@ private enum class Trace {
         J -> "┛"
     }
 
+    fun baseTime(): Long = when (this) {
+        Obstruction -> 0
+        Damaged -> 0
+        Vertical -> 2
+        Horizontal -> 3
+        F -> 5
+        _7 -> 7
+        L -> 11
+        J -> 13
+    }
+
+    fun relatedDirs(): Array<Linear>? = when (this) {
+        Obstruction -> null
+        Damaged -> null
+        Vertical -> arrayOf(Linear.N, Linear.S)
+
+        Horizontal -> arrayOf(Linear.E, Linear.W)
+
+        F -> arrayOf(Linear.S.compliment(), Linear.E)
+        _7 -> arrayOf(Linear.S.compliment(), Linear.W)
+        L -> arrayOf(Linear.N.compliment(), Linear.E)
+        J -> arrayOf(Linear.N.compliment(), Linear.W)
+    }
+
     companion object {
         fun parse(c: Char): Trace = when (c) {
             '#' -> Obstruction
@@ -58,6 +87,23 @@ private enum class Trace {
             'J' -> J
             else -> error("invalid char: $c")
         }
+
+        val connectingTraces = arrayOf(Vertical, Horizontal, F, _7, L, J);
+
+        fun forDirs(dirs: Collection<Linear>): Trace? {
+            if (dirs.size != 2) {
+                return null;
+            }
+            for (t in connectingTraces) {
+                if (t
+                        .relatedDirs()!!
+                        .all(dirs::contains)
+                ) {
+                    return t
+                }
+            }
+            return null
+        }
     }
 }
 
@@ -65,28 +111,15 @@ private class Board(t: List<List<Trace>>) : RectangularGrid<Trace>(t) {
     init {
         spaceOutput = false
     }
-    /**
-     * returns true if [c] *can* form a connection to the node in [inDir]
-     */
-//    fun canConnectTo(c: Coord, inDir: Direction): Boolean {
-//        require(inDir == Direction.N || inDir == Direction.E || inDir == Direction.S || inDir == Direction.S) {
-//            "invalid dir: $inDir"
-//        }
-//        if (c + inDir !in this) {
-//            return false;
-//        }
-//    }
-//
-//    fun canAcceptFrom(c: Coord, inDir: Direction): Boolean = when (this[c]) {
-//        Trace.Obstruction -> false
-//        Trace.Damaged -> true // ???
-//        Trace.Vertical -> inDir == Direction.N || inDir == Direction.S
-//        Trace.Horizontal -> inDir == Direction.E || inDir == Direction.W
-//        Trace.F -> inDir == Direction.S || inDir == Direction.E
-//        Trace._7 -> inDir == Direction.S || inDir == Direction.W
-//        Trace.L -> inDir == Direction.N || inDir == Direction.E
-//        Trace.J -> inDir == Direction.N || inDir == Direction.W
-//    }
+
+    fun canAcceptFrom(c: Coord, inDir: Linear): Boolean = this[c]
+        .relatedDirs()
+        ?.contains(inDir) ?: false
+
+    fun score(): Long = allCoords().sumOf {
+        val coeff = 1 + it.x * 1000 + it.y;
+        coeff * this[it].baseTime()
+    }
 }
 
 class Code : Solution<TInput>() {
@@ -99,24 +132,64 @@ class Code : Solution<TInput>() {
             .map(Trace::parse)
     })
 
+    @Solved("8027335701")
     override fun part1(input: TInput): Any? {
         val g = input.parse();
-        println(g)
         while (true) {
             var didChange = false;
+            // TODO: linked hashset faster if we keep it over multiple iterations?
             g.forEachWithCoord { coord, trace ->
+                if (this[coord] != Trace.Damaged) {
+                    return@forEachWithCoord
+                }
                 // nehbigous that want connections
-                // nehbigous that could possibly accept connecgtions
+                val wantConnection = coord
+                    .linearNeighborsWithDir()
+                    .filter { [_, coord] ->
+                        coord in g
+                    }
+                    .filter { [dir, coord] ->
+                        g.canAcceptFrom(coord, dir.compliment())
+                    }
+                    .map {
+                        it.first
+                    }
+                val couldConnect = coord
+                    .linearNeighborsWithDir()
+                    .filter { [_, coord] ->
+                        coord in g
+                    }
+                    .filter { [dir, coord] ->
+                        g.canAcceptFrom(coord, dir.compliment()) || g[coord] == Trace.Damaged
+                    }
+                    .map {
+                        it.first
+                    }
+                if (wantConnection.size == 2) {
+                    Trace
+                        .forDirs(wantConnection)
+                        ?.let {
+                            if (g[coord] != it) {
+                                didChange = true
+                                g[coord] = it
+                            }
+                        }
+                } else if (couldConnect.size == 2) {
+                    Trace
+                        .forDirs(couldConnect)
+                        ?.let {
+                            if (g[coord] != it) {
+                                didChange = true
+                                g[coord] = it
+                            }
+                        }
+                }
             }
             if (!didChange) {
                 break;
             }
         }
-        // iterate over every square.
-        // for each square, list neibhors that can connect.
-        // if num==2, make connection
-        // repeat until nothing has changed
-        return ""
+        return g.score()
     }
 
     override fun part2(input: TInput): Any? {
