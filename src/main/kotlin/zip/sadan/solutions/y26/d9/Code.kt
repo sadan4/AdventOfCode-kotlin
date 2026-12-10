@@ -70,18 +70,26 @@ private sealed interface Tile {
             J -> 13
         }
 
-        fun relatedDirs(): Array<Linear> = when (this) {
-            Vertical -> arrayOf(Linear.N, Linear.S)
+        fun relatedDirs(): List<Linear> = when (this) {
+            Vertical -> Vertical_related
 
-            Horizontal -> arrayOf(Linear.E, Linear.W)
+            Horizontal -> Horizontal_related
 
-            F -> arrayOf(Linear.S.compliment(), Linear.E)
-            _7 -> arrayOf(Linear.S.compliment(), Linear.W)
-            L -> arrayOf(Linear.N.compliment(), Linear.E)
-            J -> arrayOf(Linear.N.compliment(), Linear.W)
+            F -> F_related
+            _7 -> _7_related
+            L -> L_related
+            J -> J_related
         }
 
         companion object {
+            val Vertical_related = listOf(Linear.N, Linear.S);
+
+            val Horizontal_related = listOf(Linear.E, Linear.W);
+
+            val F_related = listOf(Linear.S.compliment(), Linear.E);
+            val _7_related = listOf(Linear.S.compliment(), Linear.W)
+            val L_related = listOf(Linear.N.compliment(), Linear.E);
+            val J_related = listOf(Linear.N.compliment(), Linear.W);
             fun forDirs(dirs: Collection<Linear>): Trace? {
                 if (dirs.size != 2) {
                     return null;
@@ -119,15 +127,27 @@ private class Board(t: List<List<Tile>>) : RectangularGrid<Tile>(t) {
         spaceOutput = false
     }
 
+    private fun Coord.denseIndex(): Int = y * width + x
+
+    private val networkBuffer = ArrayList<Coord>();
     fun isOneNetwork(new: Coord, old: Coord): Boolean {
-        val seen = hashSetOf(new, old);
-        val stack = arrayListOf(new);
+        val seen = BooleanArray(width * height);
+        seen[new.denseIndex()] = true;
+        seen[old.denseIndex()] = true;
+        val stack = networkBuffer;
+        stack.add(new);
         var foundStart = false;
         var nd = 0;
         while (stack.isNotEmpty()) {
             val c = stack.removeLast();
-            if (this[c] === Tile.Damaged) {
+            var cIsDamaged = false;
+            var cDirs = emptyList<Linear>();
+            val cv = this[c];
+            if (cv === Tile.Damaged) {
+                cIsDamaged = true;
                 ++nd;
+            } else {
+                cDirs = (cv as Tile.Trace).relatedDirs();
             }
             if (c == Coord.ZERO) {
                 foundStart = true;
@@ -135,15 +155,16 @@ private class Board(t: List<List<Tile>>) : RectangularGrid<Tile>(t) {
             }
             for (d in Linear.entries) {
                 val c2 = c + d;
-                if (c2 !in this || c2 in seen) {
+                if (c2 !in this || seen[c2.denseIndex()]) {
                     continue;
                 }
-                if (canConnect(c, d) && canConnect(c2, d.compliment())) {
-                    seen += c2;
+                if ((cIsDamaged || cDirs[0] === d || cDirs[1] === d) && canConnect(c2, d.compliment())) {
+                    seen[c2.denseIndex()] = true;
                     stack += c2;
                 }
             }
         }
+        stack.clear();
         return foundStart && nd == count(Tile.Damaged)
     }
 
