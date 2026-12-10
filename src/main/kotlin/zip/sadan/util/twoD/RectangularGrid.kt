@@ -2,13 +2,11 @@
 
 package zip.sadan.util.twoD
 
-import zip.sadan.util.collections.list.isSquare
 import zip.sadan.util.debug.ColoredString
 import zip.sadan.util.direction.IHasShift
 import zip.sadan.util.collections.iterator.lazilyMap
 import java.util.Stack
 import kotlin.contracts.ExperimentalContracts
-import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 import kotlin.math.abs
 
@@ -19,24 +17,27 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
 
     constructor(arr: TGrid<T>) : this(arr, Coord(0, 0))
 
-    public val height
-        get() = arr.size
-
-    public val width
-        get() = arr[0].size
-
-    protected var spaceOutput: Boolean = true
-
     init {
         require(arr.isNotEmpty()) { "Grid must have at least one row" }
         require(arr[0].isNotEmpty()) { "Grid must have at least one column" }
+        require(arr.all { it.size == arr[0].size }) { "All grid rows must have the same width" }
     }
 
-    private val arr: MutableList<MutableList<T>> = arr
-        .map {
-            it.toMutableList()
-        }
-        .toMutableList()
+    public val height = arr.size
+
+    public val width = arr[0].size
+
+    protected var spaceOutput: Boolean = true
+
+    @Suppress("UNCHECKED_CAST")
+    private val arr: Array<T> = arr
+        .flatten()
+        .toTypedArray<Any?>() as Array<T>;
+
+    fun Coord.denseIndex(): Int = y * width + x
+
+    fun denseIndexToCoord(denseIndex: Int): Coord = Coord(denseIndex % width, denseIndex / width)
+
     override val size: Int
         get() = width * height
 
@@ -100,60 +101,44 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
 
     override fun contains(element: T): Boolean = getPosOf(element) != null
 
-    override fun toString(): String {
-        var longest = 0
-        return arr
-            .map {
-                it.map {
-                    val s = it.toString()
-                    if (s.length > longest) longest = s.length
-                    s
-                }
-            }
-            .joinToString("\n") {
-                it.joinToString(if (spaceOutput) " " else "") {
+    private fun formatCells(cells: List<String>, longest: Int = cells.maxOf(String::length)): String {
+        return cells
+            .chunked(width)
+            .joinToString("\n") { row ->
+                row.joinToString(if (spaceOutput) " " else "") {
                     it.padEnd(longest)
                 }
             }
     }
 
+    override fun toString(): String = formatCells(arr.map { it.toString() })
+
     fun formatHlPrint(coords: Iterable<Coord>): String {
-        var longest = 0
-        val toRet = arr
-            .map {
-                it
-                    .map {
-                        val s = it.toString()
-                        if (s.length > longest) longest = s.length
-                        s
-                    }
-                    .toMutableList()
-            }
+        val cells = arr
+            .map { it.toString() }
             .toMutableList()
+        val longest = cells.maxOf { it.length }
         coords.forEach { c ->
-            toRet[c] = ColoredString(toRet[c])
+            val i = c.denseIndex()
+            cells[i] = ColoredString(cells[i].padEnd(longest))
                 .setForegroundColor(255, 0, 124)
                 .toString()
         }
-        return toRet.joinToString("\n") {
-            it.joinToString(if (spaceOutput) " " else "") {
-                it.padEnd(longest)
-            }
-        }
+        return formatCells(cells, longest)
     }
 
 
     public val rootItem: T
-        get() = arr[rootCoord.x][rootCoord.y]
+        get() = this[rootCoord]
 
     public val rootChord
         get() = rootCoord
 
 
-    public fun isSquare(): Boolean = arr.isSquare()
+    public fun isSquare(): Boolean = width == height
 
     public fun toSquareGrid(): SquareGrid<T> {
-        return SquareGrid(arr)
+        return SquareGrid(rows().toList())
     }
 
     /**
@@ -190,7 +175,7 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
     }
 
     fun coordsUntil(at: Coord, direction: IHasShift, el: T): CIterator = coordsUntil(at, direction) {
-        arr[it] == el
+        this[it] == el
     }
 
     /**
@@ -212,57 +197,43 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
         return at lineTo cur
     }
 
-    fun replace(at: Coord, value: T) = arr.set(at, value)
+    fun replace(at: Coord, value: T) {
+        this[at] = value
+    }
 
     fun replaceRadius(at: Coord, radius: Int, value: T) = replace2D(at - Coord(radius), at + Coord(radius), value)
 
     fun replace2D(TL: Coord, BR: Coord, value: T) {
         for (y in TL.y..BR.y) {
             for (x in TL.x..BR.x) {
-                arr[y][x] = value
+                this[Coord(x, y)] = value
             }
         }
     }
 
-    fun replaceAll(at: List<Coord>, value: T) = at.map {
-        arr.set(it, value)
+    fun replaceAll(at: List<Coord>, value: T) = at.forEach {
+        this[it] = value
     }
 
-    fun mapAll(at: List<Coord>, fn: (T) -> T) = at.map {
-        arr.set(it, fn(arr[it]))
+    fun mapAll(at: List<Coord>, fn: (T) -> T) = at.forEach {
+        this[it] = fn(this[it])
     }
 
     fun getPosOf(value: T): Coord? {
-        arr.forEachIndexed { y, row ->
-            row.forEachIndexed { x, el ->
-                if (el == value) return Coord(x, y)
-            }
-        }
-        return null
+        val i = arr.indexOf(value)
+        return if (i == -1) null else denseIndexToCoord(i)
     }
 
-    fun getAll(value: T): List<Coord> {
-        val toRet = mutableListOf<Coord>()
-        arr.forEachIndexed { y, row ->
-            row.forEachIndexed { x, el ->
-                if (el == value) toRet.add(Coord(x, y))
-            }
-        }
-        return toRet
-    }
+    fun getAll(value: T): List<Coord> = arr.indices
+        .filter { arr[it] == value }
+        .map { denseIndexToCoord(it) }
 
-    fun count(value: T): Int = arr
-        .toList()
-        .sumOf {
-            it.count {
-                it == value
-            }
-        }
+    fun count(value: T): Int = arr.count { it == value }
 
     fun isOnEdge(at: Coord): Boolean = at.x == 0 || at.y == 0 || at.x == width - 1 || at.y == height - 1
 
     fun clone(): RectangularGrid<T> {
-        return RectangularGrid(arr.map { it.toList() }, rootCoord)
+        return RectangularGrid(rows().toList(), rootCoord)
     }
 
     public operator fun contains(c: Coord): Boolean {
@@ -271,11 +242,14 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
         return true
     }
 
-    public operator fun get(index: Int): List<T> = arr[index]
+    public operator fun get(index: Int): List<T> = arr
+        .asList()
+        .subList(index * width, (index + 1) * width)
 
-    public operator fun get(c: Coord): T = arr[c.y][c.x]
+    fun getDense(c: Int): T = arr[c];
+    public operator fun get(c: Coord): T = arr[c.denseIndex()];
     public operator fun set(c: Coord, value: T) {
-        arr[c.y][c.x] = value
+        arr[c.denseIndex()] = value
     }
 
     public open fun swap(a: Coord, b: Coord) {
@@ -284,10 +258,10 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
         this[b] = tmp;
     }
 
-    public fun allCoords(): Sequence<Coord> = (0..<arr.size)
+    public fun allCoords(): Sequence<Coord> = (0..<height)
         .asSequence()
         .flatMap { y ->
-            (0..<arr[0].size)
+            (0..<width)
                 .asSequence()
                 .map { x ->
                     Coord(x, y)
@@ -319,8 +293,13 @@ open class RectangularGrid<T>(arr: TGrid<T>, val rootCoord: Coord) : Collection<
         }
     }
 
-    public fun rows(): List<List<T>> {
-        return arr
+    public fun rows(): Sequence<List<T>> = sequence {
+        var i = 0;
+        val l = arr.asList();
+        while (i < arr.size) {
+            yield(l.subList(i, i + width))
+            i += width
+        }
     }
 
     fun edgeCoords(): Sequence<Coord> = sequence {

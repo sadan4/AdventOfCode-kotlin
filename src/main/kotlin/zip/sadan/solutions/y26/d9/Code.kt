@@ -121,8 +121,6 @@ private class Board(t: List<List<Tile>>) : RectangularGrid<Tile>(t) {
         spaceOutput = false
     }
 
-    private fun Coord.denseIndex(): Int = y * width + x
-
     private val networkBuffer = ArrayList<Coord>();
     fun isOneNetwork(new: Coord, old: Coord): Boolean {
         val seen = BooleanArray(width * height);
