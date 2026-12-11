@@ -5,7 +5,7 @@ import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.nanoseconds
 
 
-fun runWithInstance(today: Solution<*>) {
+fun runWithInstance(today: Solution<*>): Int {
     val warmupJit = System.getenv("WARMUP_JIT") ?: "";
     if (warmupJit == "1") {
         repeat(10) {
@@ -46,7 +46,7 @@ fun runWithInstance(today: Solution<*>) {
             println("Part 2 failed solution checks, ${today.didPart2Fail}")
         }
     }
-    exitProcess(status);
+    return status
 }
 
 fun main() {
@@ -60,5 +60,5 @@ fun main() {
         .forName("zip.sadan.solutions.y$year.d$day.Code")
         .getDeclaredConstructor()
         .newInstance() as Solution<*>
-    runWithInstance(today)
+    exitProcess(runWithInstance(today))
 }

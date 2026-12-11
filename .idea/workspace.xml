@@ -5,9 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a2c3906-1af5-453e-8a57-de76130f3cfe" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d11/Code.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d11/input.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d11/test1.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/Interval.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Main.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/Main.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d9/Code.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/solutions/y26/d9/Code.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/twoD/RectangularGrid.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/twoD/RectangularGrid.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/collections/map/RangeMap.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/z3/Z3Context.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/zip/sadan/util/math/z3/Z3Context.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,60 +105,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0003280408842075" />
-      <entry key="S2" value="1.1521730858479131" />
-      <entry key="S5" value="1.8435151074560476" />
-      <entry key="S10" value="3.041794072862331" />
-      <entry key="S30" value="6.603989531653446" />
-      <entry key="S60" value="10.548081100288272" />
-      <entry key="M2" value="17.901437584879986" />
-      <entry key="M5" value="32.667110671262385" />
-      <entry key="M10" value="43.8065468564265" />
-      <entry key="M15" value="51.98814602229082" />
-      <entry key="M30" value="96.3314983499032" />
-      <entry key="H1" value="280.90591619760403" />
-      <entry key="H2" value="721.5645419936257" />
-      <entry key="H4" value="1470.618656028058" />
-      <entry key="D1" value="6081.258036350022" />
-      <entry key="W1" value="10992.504662469943" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000000129" />
+      <entry key="S5" value="1.0000057958439612" />
+      <entry key="S10" value="1.0054810103668603" />
+      <entry key="S30" value="1.651338384860762" />
+      <entry key="S60" value="4.183815039249399" />
+      <entry key="M2" value="12.146756874275045" />
+      <entry key="M5" value="39.8895801921981" />
+      <entry key="M10" value="94.75893595794447" />
+      <entry key="M15" value="152.78841721888324" />
+      <entry key="M30" value="306.26789577658343" />
+      <entry key="H1" value="524.3497567409278" />
+      <entry key="H2" value="882.7956322296576" />
+      <entry key="H4" value="1583.4008553438814" />
+      <entry key="D1" value="6406.1581005204725" />
+      <entry key="W1" value="11794.830711870469" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="7.790220674602497E-255" />
-      <entry key="S2" value="2.9708959384527988E-64" />
-      <entry key="S5" value="3.882889004047227E-26" />
-      <entry key="S10" value="1.970504758696924E-13" />
-      <entry key="S30" value="5.8191447815937794E-5" />
-      <entry key="S60" value="0.007628334573373666" />
-      <entry key="M2" value="0.08739188157328924" />
-      <entry key="M5" value="0.3973712086196163" />
-      <entry key="M10" value="0.8081214021642009" />
-      <entry key="M15" value="1.2264229153549715" />
-      <entry key="M30" value="2.977724880634791" />
-      <entry key="H1" value="9.09695317031534" />
-      <entry key="H2" value="25.190570737228654" />
-      <entry key="H4" value="54.727702067533535" />
-      <entry key="D1" value="208.9173176963295" />
-      <entry key="W1" value="353.7651793241085" />
+      <entry key="MS500" value="2.526331110484291E-208" />
+      <entry key="S2" value="1.2607530821780203E-52" />
+      <entry key="S5" value="1.7603992996577936E-21" />
+      <entry key="S10" value="4.634665699378192E-11" />
+      <entry key="S30" value="5.14373510137796E-4" />
+      <entry key="S60" value="0.03278849146712912" />
+      <entry key="M2" value="0.3074985564336322" />
+      <entry key="M5" value="1.6477106569639466" />
+      <entry key="M10" value="4.1220803051696535" />
+      <entry key="M15" value="6.467328949163577" />
+      <entry key="M30" value="11.930598715840254" />
+      <entry key="H1" value="18.877377582047707" />
+      <entry key="H2" value="30.554804748936718" />
+      <entry key="H4" value="56.063848044191346" />
+      <entry key="D1" value="218.7931841122687" />
+      <entry key="W1" value="380.2564265749241" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4236953606213485E-5" />
-      <entry key="MS500" value="0.10736644697054133" />
-      <entry key="S2" value="0.6693670481995139" />
-      <entry key="S5" value="1.529856889982504" />
-      <entry key="S10" value="2.8091451309711455" />
-      <entry key="S30" value="6.45525149164402" />
-      <entry key="S60" value="10.44181878351246" />
-      <entry key="M2" value="17.896379580008134" />
-      <entry key="M5" value="32.99926598230558" />
-      <entry key="M10" value="44.57092991452801" />
-      <entry key="M15" value="53.17938785496888" />
-      <entry key="M30" value="99.27575949527883" />
-      <entry key="H1" value="289.9554261973981" />
-      <entry key="H2" value="746.6957846098215" />
-      <entry key="H4" value="1525.2874583236576" />
-      <entry key="D1" value="6290.137067348866" />
-      <entry key="W1" value="11346.260149285295" />
+      <entry key="MS100" value="0.12158186842653569" />
+      <entry key="MS500" value="0.6561056272959804" />
+      <entry key="S2" value="0.9000019297935203" />
+      <entry key="S5" value="0.9587374304033384" />
+      <entry key="S10" value="0.9843452295864252" />
+      <entry key="S30" value="1.6350545780828007" />
+      <entry key="S60" value="4.188300579645193" />
+      <entry key="M2" value="12.405455926693069" />
+      <entry key="M5" value="41.46704273276968" />
+      <entry key="M10" value="98.79281549386941" />
+      <entry key="M15" value="159.15869086543822" />
+      <entry key="M30" value="318.1002582394555" />
+      <entry key="H1" value="543.1438118968559" />
+      <entry key="H2" value="913.280564448045" />
+      <entry key="H4" value="1639.4022884868175" />
+      <entry key="D1" value="6624.910834226551" />
+      <entry key="W1" value="12175.076705221472" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -250,7 +257,7 @@
       <recent name="zip.sadan.util.twoD" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.CodeKt (3)">
+  <component name="RunManager" selected="Kotlin.CodeKt (1)">
     <configuration name="aoc [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -301,8 +308,8 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="CodeKt (2)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d7.CodeKt" />
+    <configuration name="CodeKt (1)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="zip.sadan.solutions.y26.d11.CodeKt" />
       <module name="aoc.main" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -332,18 +339,18 @@
     <list>
       <item itemvalue="Gradle.debug day" />
       <item itemvalue="Gradle.aoc [test]" />
+      <item itemvalue="Kotlin.CodeKt (1)" />
       <item itemvalue="Kotlin.CodeKt (4)" />
       <item itemvalue="Kotlin.CodeKt (3)" />
       <item itemvalue="Kotlin.CodeKt" />
-      <item itemvalue="Kotlin.CodeKt (2)" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Kotlin.CodeKt (1)" />
         <item itemvalue="Kotlin.CodeKt (3)" />
         <item itemvalue="Kotlin.CodeKt (4)" />
         <item itemvalue="Gradle.aoc [test]" />
         <item itemvalue="Kotlin.CodeKt" />
-        <item itemvalue="Kotlin.CodeKt (2)" />
       </list>
     </recent_temporary>
   </component>

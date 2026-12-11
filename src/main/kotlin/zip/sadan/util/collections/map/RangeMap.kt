@@ -37,6 +37,10 @@ open class RangeMap<K, V>
     fun isEmpty(): Boolean = map.isEmpty();
     fun isNotEmpty(): Boolean = !isEmpty();
 
+    fun clear() {
+        map.clear();
+    }
+
     operator fun get(k: K): V? = map.floorEntry(k)?.value?.getOrNull();
 
     operator fun contains(k: K): Boolean {

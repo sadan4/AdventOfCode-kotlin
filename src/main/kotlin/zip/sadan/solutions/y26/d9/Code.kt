@@ -4,7 +4,6 @@ import zip.sadan.Solution
 import zip.sadan.util.collections.list.toCharList
 import zip.sadan.util.debug.Solved
 import zip.sadan.util.direction.Linear
-import zip.sadan.util.input.UseFile
 import zip.sadan.util.twoD.Coord
 import zip.sadan.util.twoD.RectangularGrid
 import zip.sadan.util.twoD.RectangularGrid.Companion.forEachWithCoord
@@ -24,27 +23,13 @@ private sealed interface Tile {
     abstract override fun toString(): String;
 
     enum class Trace : Tile {
-        Vertical, Horizontal,
-
-        /**
-         * ┏
-         */
+        Vertical,
+        Horizontal,
         F,
-
-        /**
-         * ┓
-         */
         _7,
-
-        /**
-         * ┗
-         */
         L,
-
-        /**
-         * ┛
-         */
-        J;
+        J
+        ;
 
         override fun toString(): String = when (this) {
             Vertical -> "┃"
@@ -76,27 +61,21 @@ private sealed interface Tile {
         }
 
         companion object {
-            val Vertical_related = listOf(Linear.N, Linear.S);
+            val Vertical_related = [Linear.N, Linear.S];
+            val Horizontal_related = [Linear.E, Linear.W];
+            val F_related = [Linear.S.compliment(), Linear.E];
+            val _7_related = [Linear.S.compliment(), Linear.W]
+            val L_related = [Linear.N.compliment(), Linear.E];
+            val J_related = [Linear.N.compliment(), Linear.W];
 
-            val Horizontal_related = listOf(Linear.E, Linear.W);
-
-            val F_related = listOf(Linear.S.compliment(), Linear.E);
-            val _7_related = listOf(Linear.S.compliment(), Linear.W)
-            val L_related = listOf(Linear.N.compliment(), Linear.E);
-            val J_related = listOf(Linear.N.compliment(), Linear.W);
-            fun forDirs(dirs: Collection<Linear>): Trace? {
-                if (dirs.size != 2) {
-                    return null;
-                }
+            fun forDirs(a: Linear, b: Linear): Trace {
                 for (t in Trace.entries) {
-                    if (t
-                            .relatedDirs()
-                            .all(dirs::contains)
-                    ) {
-                        return t
+                    val rd = t.relatedDirs()
+                    if (rd.contains(a) && rd.contains(b)) {
+                        return t;
                     }
                 }
-                return null
+                error("unreachable")
             }
         }
     }
@@ -224,8 +203,8 @@ class Code : Solution<TInput>() {
                     }
                 if (wantConnection.size == 2) {
                     Tile.Trace
-                        .forDirs(wantConnection)
-                        ?.let {
+                        .forDirs(wantConnection[0], wantConnection[1])
+                        .let {
                             if (g[coord] != it) {
                                 didChange = true
                                 g[coord] = it
@@ -233,8 +212,8 @@ class Code : Solution<TInput>() {
                         }
                 } else if (couldConnect.size == 2) {
                     Tile.Trace
-                        .forDirs(couldConnect)
-                        ?.let {
+                        .forDirs(couldConnect[0], couldConnect[1])
+                        .let {
                             if (g[coord] != it) {
                                 didChange = true
                                 g[coord] = it
@@ -284,8 +263,8 @@ class Code : Solution<TInput>() {
                     }
                 if (wantConnection.size == 2) {
                     Tile.Trace
-                        .forDirs(wantConnection)
-                        ?.let {
+                        .forDirs(wantConnection[0], wantConnection[1])
+                        .let {
                             if (g[coord] != it) {
                                 didChange = true
                                 g[coord] = it
@@ -293,8 +272,8 @@ class Code : Solution<TInput>() {
                         }
                 } else if (couldConnect.size == 2) {
                     Tile.Trace
-                        .forDirs(couldConnect)
-                        ?.let {
+                        .forDirs(couldConnect[0], couldConnect[1])
+                        .let {
                             if (g[coord] != it) {
                                 didChange = true
                                 g[coord] = it
@@ -340,8 +319,7 @@ class Code : Solution<TInput>() {
                     ) {
                         continue;
                     }
-                    val newCTile = Tile.Trace.forDirs(listOf(comingFrom, d))!!;
-                    g[cur] = newCTile;
+                    g[cur] = Tile.Trace.forDirs(comingFrom, d);
                     for (d2 in Linear.entries) {
                         val c2 = cur + d2;
                         if (c2 !in g) {
@@ -403,8 +381,7 @@ class Code : Solution<TInput>() {
                         d != backDir && c in g && g.canAcceptFrom(c, d.compliment())
                     }
                 for ([d, c] in candidates) {
-                    val newCTile = Tile.Trace.forDirs(listOf(backDir, d))!!;
-                    g[cur] = newCTile;
+                    g[cur] = Tile.Trace.forDirs(backDir, d);
                     if (solveBacktracking(c, d.compliment(), 0)) {
                         return true
                     }
