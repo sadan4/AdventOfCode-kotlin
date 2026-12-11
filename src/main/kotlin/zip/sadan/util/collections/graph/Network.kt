@@ -1,9 +1,5 @@
 package zip.sadan.util.collections.graph
 
-import java.util.Spliterator
-import java.util.function.Consumer
-import java.util.function.IntFunction
-import java.util.stream.Stream
 import kotlin.collections.emptySet
 
 class Network<N>(val nodes: Set<Node<N>>) : Collection<Node<N>> {
@@ -17,14 +13,6 @@ class Network<N>(val nodes: Set<Node<N>>) : Collection<Node<N>> {
     override fun iterator(): Iterator<Node<N>> = nodes.iterator()
 
     override fun containsAll(elements: Collection<Node<N>>): Boolean = nodes.containsAll(elements);
-
-    override fun parallelStream(): Stream<Node<N>> = nodes.parallelStream();
-
-    override fun spliterator(): Spliterator<Node<N>?> = nodes.spliterator();
-
-    override fun stream(): Stream<Node<N>> = nodes.stream();
-
-    override fun forEach(action: Consumer<in Node<N>>?) = nodes.forEach(action);
 
     override fun hashCode(): Int = nodes.hashCode();
 
