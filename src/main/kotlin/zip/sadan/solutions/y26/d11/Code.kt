@@ -125,7 +125,5 @@ class Code : Solution<TInput>() {
 }
 
 private fun main() {
-    repeat(20) {
-        zip.sadan.runWithInstance(Code())
-    }
+    zip.sadan.runWithInstance(Code())
 }
