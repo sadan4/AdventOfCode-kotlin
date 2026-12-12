@@ -141,8 +141,8 @@ class RangeMapTest {
                 "map[$i] = $v"
             }
         }
-        assert(map[2] == null);
-        assert(map[6] == null);
+        check(map[2] == null);
+        check(map[6] == null);
     }
 
     @Test

@@ -1,41 +1,32 @@
 package zip.sadan.solutions.y26.d11
 
-import com.microsoft.z3.Expr
-import com.microsoft.z3.RealSort
-import com.microsoft.z3.Status
 import zip.sadan.Solution
 import zip.sadan.util.collections.set.RangeSet
 import zip.sadan.util.debug.Solved
-import zip.sadan.util.input.UseFile
 import zip.sadan.util.math.Interval
 import zip.sadan.util.math.Interval.Companion.intersect
-import zip.sadan.util.math.Interval.Companion.minus
-import zip.sadan.util.math.z3.z3
 import zip.sadan.util.regex.capture
-import java.io.File
-import kotlin.ranges.rangeTo
 
 private typealias TInput = List<String>
 
 private sealed interface Cond {
     fun check(acc: Long): Boolean;
+    fun split(): Pair<Interval, Interval?>;
     data class Gt(val than: Long) : Cond {
         override fun check(acc: Long): Boolean = acc > than;
+        override fun split() =
+            Interval(this.than + 1..Long.MAX_VALUE) to Interval(Long.MIN_VALUE..this.than)
     }
 
     data class Lt(val than: Long) : Cond {
         override fun check(acc: Long): Boolean = acc < than;
+        override fun split(): Pair<Interval, Interval?> =
+            Interval(Long.MIN_VALUE..<this.than) to Interval(this.than..Long.MAX_VALUE)
     }
 
     object Default : Cond {
         override fun check(acc: Long): Boolean = true
-
-    }
-
-    fun split(): Pair<Interval, Interval?> = when (this) {
-        Default -> Interval(Long.MIN_VALUE..Long.MAX_VALUE) to null
-        is Gt -> Interval(this.than + 1..Long.MAX_VALUE) to Interval(Long.MIN_VALUE..this.than)
-        is Lt -> Interval(Long.MIN_VALUE..<this.than) to Interval(this.than..Long.MAX_VALUE)
+        override fun split() = Interval(Long.MIN_VALUE..Long.MAX_VALUE) to null
     }
 }
 
@@ -104,26 +95,21 @@ class Code : Solution<TInput>() {
 
     @Solved("133540831879376")
     override fun part2(input: TInput): Any? {
-        val rules = input.parse()
-
         var ivls = RangeSet(listOf(2026L..2026L));
-        for (rule in rules.asReversed()) {
-            val [consequent, alternate] = rule.cond.split()
-            val next = RangeSet<Long>();
-            for (r in ivls.ranges()) {
-                val r2 = rule.mkb4(r) intersect consequent
-                if (!r2.isEmpty()) {
-                    next += r2
-                }
-                if (alternate != null) {
-                    val r2 = r intersect alternate;
-                    if (!r2.isEmpty()) {
-                        next += r2
+        input
+            .parse()
+            .asReversed()
+            .forEach { rule ->
+                val [consequent, alternate] = rule.cond.split()
+                val next = RangeSet<Long>();
+                for (r in ivls.ranges()) {
+                    next += rule.mkb4(r) intersect consequent
+                    if (alternate != null) {
+                        next += r intersect alternate
                     }
                 }
+                ivls = next;
             }
-            ivls = next;
-        }
         return ivls
             .ranges()
             .sumOf {

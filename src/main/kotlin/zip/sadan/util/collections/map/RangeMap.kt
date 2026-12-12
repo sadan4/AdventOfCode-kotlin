@@ -52,87 +52,44 @@ open class RangeMap<K, V>
     operator fun set(rng: OpenEndRange<K>, v: V) {
         val s = rng.start;
         val e = rng.endExclusive;
-        var isEndStartOfOtherRange = false;
-        var shouldMergeWithPrevious = false;
-        // we don't have to handle if (s in map) (general case)
-        // case 1: map[s].isMarker -> end will still be marked by our start value
-        // case 2: !map[s].isMarker -> s is the start of a range, we would fully overwrite it, rewriting the end is handled by below
-        run {
-            val pe = map.lowerEntry(s);
-            if (pe != null && !pe.value.isMarker && pe.value.value == v) {
-                shouldMergeWithPrevious = true;
-            }
-        }
-        if (e in map) {
-            val ev = map[e]!!;
-            val removeInclusive = if (!ev.isMarker) {
-                // say the map looks like this
-                // [5..10]
-                // and we are inserting something from 3..<5
-                // we will use the starting marker for 5..10 as the ending marker for 3..<5
-                // so we shouldn't delete it when making room for this entry
-                isEndStartOfOtherRange = true;
-                ev.value == v
-            } else {
-                // say the map looks like this
-                // [5..<10]
-                // and we are inserting something from 3..<10
-                // we need to also delete the ending marker for 5..10
-                true
-            }
-            if (removeInclusive) {
-                removeAllIn(s..e)
-            } else {
-                removeAllIn(s..<e)
-            }
-        } else if (e in this && this[e] == v) {
-            // if rng is 3..5 and we are inserting into 4..10
-            // we still have to clear everything in 3..5
-            removeAllIn(s..e)
-            isEndStartOfOtherRange = true;
-        } else {
-            // inserting into an existing range
-            val pe = map.lowerEntry(e);
-            val ne = map.higherEntry(e);
-            if (pe != null) {
-                // setting 1..2 in a map that already has a mapping for 1..10
-                if (!pe.value.isMarker) {
-                    map[e] = pe.value;
-                    isEndStartOfOtherRange = true;
-                }
-                // setting 4..5 in a map that already has 1..8
-                // we don't have to add an ending marker for 1..<4 because the starting marker for 4 handles it
-            } else {
-                check(ne == null || !ne.value.isMarker) {
-                    "first map entry is a marker"
-                }
-            }
-            removeAllIn(s..<e);
+        if (s >= e) return;
+
+        // say the map looks like this
+        // [1..<5 -> a]
+        // and we are setting 3..<8 to a
+        // we extend 1..<5 instead of adding a new starting marker at 3
+        val pe = map.lowerEntry(s);
+        val shouldMergeWithPrevious = pe != null && !pe.value.isMarker && pe.value.value == v;
+
+        val fe = map.floorEntry(e);
+        val endMarker: Marker<V>? = when {
+            // say the map looks like this
+            // [1..<5]
+            // and we are setting 3..<8
+            // nothing covers 8, so 3..<8 needs its own ending marker
+            fe == null || fe.value.isMarker -> Marker.empty()
+            // say the map looks like this
+            // [5..<10 -> a]
+            // and we are setting 3..<7 to a
+            // 7 is already covered by a, so 3..<7 merges into it and we don't need a key at 7
+            fe.value.value == v -> null
+            // setting 1..<3 to b in a map that already has 1..<10 -> a
+            // we need a starting marker for a at 3
+            else -> fe.value
+        };
+
+        // if we are merging right we also have to delete the starting marker at e
+        // [5..<10 -> a], setting 3..<5 to a, we delete 5 so we get 3..<10
+        map.subMap(s, true, e, endMarker == null).clear();
+        // say the map looks like this
+        // [5..<10]
+        // and we are inserting something from 3..<5
+        // the starting marker for 5..<10 is already our ending marker, so we leave it alone
+        if (endMarker != null && fe?.key != e) {
+            map[e] = endMarker;
         }
         if (!shouldMergeWithPrevious) {
             map[s] = Marker(v);
-        }
-        if (!isEndStartOfOtherRange) {
-            map[e] = Marker.empty();
-        }
-    }
-
-    private fun removeAllIn(rng: OpenEndRange<K>) {
-        map.remove(rng.start);
-        map
-            .lowerKey(rng.endExclusive)
-            ?.let {
-                removeAllIn(rng.start..it)
-            }
-    }
-
-    private fun removeAllIn(rng: ClosedRange<K>) {
-        val s = rng.start;
-        var e: K? = rng.endInclusive;
-        map.remove(s);
-        while (e != null && e > s) {
-            map.remove(e);
-            e = map.lowerKey(e);
         }
     }
 
